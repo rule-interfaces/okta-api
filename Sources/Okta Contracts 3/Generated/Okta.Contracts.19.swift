@@ -82,7 +82,7 @@ extension OktaContracts3.Api.V1.EmailDomains.Delete: HTTP.Acknowledged {
         .delete
         "api/v1/email-domains"
         \.emailDomainId
-        HTTP.Query.form(OktaContracts3.Api.V1.EmailDomains.Request.DeleteQuery.self).atLeast(1, "expand") { $0.expand?.elements.count }
+        HTTP.Query.form(OktaContracts3.Api.V1.EmailDomains.Request.DeleteQuery.self).minimum(1, "expand") { $0.expand?.elements.count }
     }
 }
 
