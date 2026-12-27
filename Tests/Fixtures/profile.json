@@ -1,0 +1,1747 @@
+{
+  "namespace": "Okta",
+  "module": "Okta",
+  "steps": {
+    "/api/v1/agentPools/{poolId}": "agentPools",
+    "/api/v1/agentPools/{poolId}/updates/{updateId}": "updates",
+    "/api/v1/api-tokens/{apiTokenId}": "apiTokens",
+    "/api/v1/apps/{appId}": "apps",
+    "/api/v1/apps/{appId}/credentials/csrs/{csrId}": "csrs",
+    "/api/v1/apps/{appId}/credentials/jwks/{keyId}": "jwks",
+    "/api/v1/apps/{appId}/credentials/keys/{keyId}": "keys",
+    "/api/v1/apps/{appId}/credentials/secrets/{secretId}": "secrets",
+    "/api/v1/apps/{appId}/features/{featureName}": "features",
+    "/api/v1/apps/{appId}/federated-claims/{claimId}": "federatedClaims",
+    "/api/v1/apps/{appId}/grants/{grantId}": "grants",
+    "/api/v1/apps/{appId}/group-push/mappings/{mappingId}": "mappings",
+    "/api/v1/apps/{appId}/groups/{groupId}": "groups",
+    "/api/v1/apps/{appId}/interclient-allowed-apps/{allowedAppId}": "interclientAllowedApps",
+    "/api/v1/apps/{appId}/policies/{policyId}": "policies",
+    "/api/v1/apps/{appId}/tokens/{tokenId}": "tokens",
+    "/api/v1/apps/{appId}/users/{userId}": "users",
+    "/api/v1/apps/{appName}/{appId}": "appInstances",
+    "/api/v1/authenticators/{authenticatorId}": "authenticators",
+    "/api/v1/authenticators/{authenticatorId}/aaguids/{aaguid}": "aaguids",
+    "/api/v1/authenticators/{authenticatorId}/methods/{methodType}": "methods",
+    "/api/v1/authorizationServers/{authServerId}": "authorizationServers",
+    "/api/v1/authorizationServers/{authServerId}/associatedServers/{associatedServerId}": "associatedServers",
+    "/api/v1/authorizationServers/{authServerId}/claims/{claimId}": "claims",
+    "/api/v1/authorizationServers/{authServerId}/clients/{clientId}": "clients",
+    "/api/v1/authorizationServers/{authServerId}/clients/{clientId}/tokens/{tokenId}": "tokens",
+    "/api/v1/authorizationServers/{authServerId}/credentials/keys/{keyId}": "keys",
+    "/api/v1/authorizationServers/{authServerId}/policies/{policyId}": "policies",
+    "/api/v1/authorizationServers/{authServerId}/policies/{policyId}/rules/{ruleId}": "rules",
+    "/api/v1/authorizationServers/{authServerId}/resourceservercredentials/keys/{keyId}": "keys",
+    "/api/v1/authorizationServers/{authServerId}/scopes/{scopeId}": "scopes",
+    "/api/v1/behaviors/{behaviorId}": "behaviors",
+    "/api/v1/brands/{brandId}": "brands",
+    "/api/v1/brands/{brandId}/templates/email/{templateName}": "email",
+    "/api/v1/brands/{brandId}/templates/email/{templateName}/customizations/{customizationId}": "customizations",
+    "/api/v1/brands/{brandId}/themes/{themeId}": "themes",
+    "/api/v1/brands/{brandId}/well-known-uris/{path}": "wellKnownUris",
+    "/api/v1/captchas/{captchaId}": "captchas",
+    "/api/v1/device-assurances/{deviceAssuranceId}": "deviceAssurances",
+    "/api/v1/device-integrations/{deviceIntegrationId}": "deviceIntegrations",
+    "/api/v1/device-posture-checks/{postureCheckId}": "devicePostureChecks",
+    "/api/v1/devices/{deviceId}": "devices",
+    "/api/v1/devices/{deviceId}/os-accounts/{osAccountId}": "osAccounts",
+    "/api/v1/directories/{appInstanceId}": "directories",
+    "/api/v1/directories/{appInstanceId}/groups/{groupId}": "groups",
+    "/api/v1/directories/{appInstanceId}/groups/{groupId}/query/{resultId}": "query",
+    "/api/v1/domains/{domainId}": "domains",
+    "/api/v1/dr/status/{domain}": "status",
+    "/api/v1/email-domains/{emailDomainId}": "emailDomains",
+    "/api/v1/email-servers/{emailServerId}": "emailServers",
+    "/api/v1/eventHooks/{eventHookId}": "eventHooks",
+    "/api/v1/features/{featureId}": "features",
+    "/api/v1/features/{featureId}/{lifecycle}": "featureLifecycle",
+    "/api/v1/first-party-app-settings/{appName}": "firstPartyAppSettings",
+    "/api/v1/groups/rules/{groupRuleId}": "rules",
+    "/api/v1/groups/{groupId}": "groups",
+    "/api/v1/groups/{groupId}/owners/{ownerId}": "owners",
+    "/api/v1/groups/{groupId}/roles/{roleAssignmentId}": "roles",
+    "/api/v1/groups/{groupId}/roles/{roleAssignmentId}/targets/catalog/apps/{appName}": "app",
+    "/api/v1/groups/{groupId}/roles/{roleAssignmentId}/targets/catalog/apps/{appName}/{appId}": "appInstance",
+    "/api/v1/groups/{groupId}/roles/{roleAssignmentId}/targets/groups/{targetGroupId}": "group",
+    "/api/v1/groups/{groupId}/users/{userId}": "users",
+    "/api/v1/hook-keys/public/{keyId}": "public",
+    "/api/v1/hook-keys/{id}": "hookKeys",
+    "/api/v1/iam/governance/bundles/{bundleId}": "bundles",
+    "/api/v1/iam/governance/bundles/{bundleId}/entitlements/{entitlementId}": "entitlements",
+    "/api/v1/iam/resource-sets/{resourceSetIdOrLabel}": "resourceSets",
+    "/api/v1/iam/resource-sets/{resourceSetIdOrLabel}/bindings/{roleIdOrLabel}": "bindings",
+    "/api/v1/iam/resource-sets/{resourceSetIdOrLabel}/bindings/{roleIdOrLabel}/members/{memberId}": "members",
+    "/api/v1/iam/resource-sets/{resourceSetIdOrLabel}/resources/{resourceId}": "resources",
+    "/api/v1/iam/roles/{roleIdOrLabel}": "roles",
+    "/api/v1/iam/roles/{roleIdOrLabel}/permissions/{permissionType}": "permissions",
+    "/api/v1/identity-sources/{identitySourceId}": "identitySources",
+    "/api/v1/identity-sources/{identitySourceId}/groups/{groupOrExternalId}": "groups",
+    "/api/v1/identity-sources/{identitySourceId}/groups/{groupOrExternalId}/membership/{memberExternalId}": "membership",
+    "/api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}": "sessions",
+    "/api/v1/identity-sources/{identitySourceId}/users/{externalId}": "users",
+    "/api/v1/idps/credentials/keys/{kid}": "keys",
+    "/api/v1/idps/{idpId}": "idps",
+    "/api/v1/idps/{idpId}/credentials/csrs/{idpCsrId}": "csrs",
+    "/api/v1/idps/{idpId}/credentials/keys/{kid}": "keys",
+    "/api/v1/idps/{idpId}/users/{userId}": "users",
+    "/api/v1/inlineHooks/{inlineHookId}": "inlineHooks",
+    "/api/v1/logStreams/{logStreamId}": "logStreams",
+    "/api/v1/mappings/{mappingId}": "mappings",
+    "/api/v1/meta/schemas/apps/{appId}": "apps",
+    "/api/v1/meta/schemas/logStream/{logStreamType}": "logStream",
+    "/api/v1/meta/schemas/user/linkedObjects/{linkedObjectName}": "linkedObjects",
+    "/api/v1/meta/schemas/user/{schemaId}": "user",
+    "/api/v1/meta/types/user/{typeId}": "user",
+    "/api/v1/meta/uischemas/{id}": "uischemas",
+    "/api/v1/org/contacts/{contactType}": "contacts",
+    "/api/v1/org/factors/yubikey_token/tokens/{tokenId}": "tokens",
+    "/api/v1/org/privacy/oktaSupport/cases/{caseNumber}": "cases",
+    "/api/v1/policies/{policyId}": "policies",
+    "/api/v1/policies/{policyId}/mappings/{mappingId}": "mappings",
+    "/api/v1/policies/{policyId}/rules/{ruleId}": "rules",
+    "/api/v1/principal-rate-limits/{principalRateLimitId}": "principalRateLimits",
+    "/api/v1/push-providers/{pushProviderId}": "pushProviders",
+    "/api/v1/realm-assignments/{assignmentId}": "realmAssignments",
+    "/api/v1/realms/{realmId}": "realms",
+    "/api/v1/roles/{roleRef}": "roles",
+    "/api/v1/roles/{roleRef}/subscriptions/{notificationType}": "subscriptions",
+    "/api/v1/security-events-providers/{securityEventProviderId}": "securityEventsProviders",
+    "/api/v1/sessions/{sessionId}": "sessions",
+    "/api/v1/telephony-providers/{customTelephonyProviderId}": "telephonyProviders",
+    "/api/v1/templates/sms/{templateId}": "sms",
+    "/api/v1/trustedOrigins/{trustedOriginId}": "trustedOrigins",
+    "/api/v1/users/{userId}": "users",
+    "/api/v1/users/{userId}/authenticator-enrollments/{enrollmentId}": "authenticatorEnrollments",
+    "/api/v1/users/{userId}/clients/{clientId}": "clients",
+    "/api/v1/users/{userId}/clients/{clientId}/tokens/{tokenId}": "tokens",
+    "/api/v1/users/{userId}/factors/{factorId}": "factors",
+    "/api/v1/users/{userId}/factors/{factorId}/transactions/{transactionId}": "transactions",
+    "/api/v1/users/{userId}/grants/{grantId}": "grants",
+    "/api/v1/users/{userId}/linkedObjects/{relationshipName}": "linkedObject",
+    "/api/v1/users/{userId}/linkedObjects/{relationshipName}/{primaryUserId}": "primaryUser",
+    "/api/v1/users/{userId}/roles/{roleAssignmentId}": "roles",
+    "/api/v1/users/{userId}/roles/{roleAssignmentId}/governance/{grantId}": "governance",
+    "/api/v1/users/{userId}/roles/{roleAssignmentId}/targets/catalog/apps/{appName}": "app",
+    "/api/v1/users/{userId}/roles/{roleAssignmentId}/targets/catalog/apps/{appName}/{appId}": "appInstance",
+    "/api/v1/users/{userId}/roles/{roleAssignmentId}/targets/groups/{groupId}": "group",
+    "/api/v1/users/{userId}/subscriptions/{notificationType}": "subscriptions",
+    "/api/v1/zones/{zoneId}": "zones",
+    "/integrations/api/v1/api-services/{apiServiceId}": "apiServices",
+    "/integrations/api/v1/api-services/{apiServiceId}/credentials/secrets/{secretId}": "secrets",
+    "/oauth2/v1/clients/{clientId}": "clients",
+    "/oauth2/v1/clients/{clientId}/roles/{roleAssignmentId}": "roles",
+    "/oauth2/v1/clients/{clientId}/roles/{roleAssignmentId}/targets/catalog/apps/{appName}": "app",
+    "/oauth2/v1/clients/{clientId}/roles/{roleAssignmentId}/targets/catalog/apps/{appName}/{appId}": "appInstance",
+    "/oauth2/v1/clients/{clientId}/roles/{roleAssignmentId}/targets/groups/{groupId}": "group",
+    "/privileged-access/api/v1/okta-service-accounts/{id}": "oktaServiceAccounts",
+    "/privileged-access/api/v1/service-accounts/{id}": "serviceAccounts",
+    "/webauthn-registration/api/v1/users/{userId}": "users",
+    "/webauthn-registration/api/v1/users/{userId}/enrollments/{authenticatorEnrollmentId}": "enrollments"
+  },
+  "operations": {
+    "POST /api/v1/apps/{appId}/connections/default/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/apps/{appId}/connections/default/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/apps/{appId}/credentials/csrs/{csrId}/lifecycle/publish": "callAsFunction",
+    "POST /api/v1/apps/{appId}/credentials/jwks/{keyId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/apps/{appId}/credentials/jwks/{keyId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/apps/{appId}/credentials/keys/generate": "callAsFunction",
+    "POST /api/v1/apps/{appId}/credentials/secrets/{secretId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/apps/{appId}/credentials/secrets/{secretId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/apps/{appId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/apps/{appId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/authenticators/{authenticatorId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/authenticators/{authenticatorId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/authenticators/{authenticatorId}/methods/{methodType}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/authenticators/{authenticatorId}/methods/{methodType}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/authorizationServers/{authServerId}/credentials/lifecycle/keyRotate": "callAsFunction",
+    "POST /api/v1/authorizationServers/{authServerId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/authorizationServers/{authServerId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/authorizationServers/{authServerId}/policies/{policyId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/authorizationServers/{authServerId}/policies/{policyId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/authorizationServers/{authServerId}/policies/{policyId}/rules/{ruleId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/authorizationServers/{authServerId}/policies/{policyId}/rules/{ruleId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/authorizationServers/{authServerId}/resourceservercredentials/keys/{keyId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/authorizationServers/{authServerId}/resourceservercredentials/keys/{keyId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/behaviors/{behaviorId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/behaviors/{behaviorId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/device-integrations/{deviceIntegrationId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/device-integrations/{deviceIntegrationId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/devices/{deviceId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/devices/{deviceId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/devices/{deviceId}/lifecycle/suspend": "callAsFunction",
+    "POST /api/v1/devices/{deviceId}/lifecycle/unsuspend": "callAsFunction",
+    "POST /api/v1/directories/{appInstanceId}/groups/modify": "callAsFunction",
+    "POST /api/v1/dr/failback": "callAsFunction",
+    "POST /api/v1/dr/failover": "callAsFunction",
+    "POST /api/v1/eventHooks/{eventHookId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/eventHooks/{eventHookId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/eventHooks/{eventHookId}/lifecycle/verify": "callAsFunction",
+    "POST /api/v1/groups/rules/{groupRuleId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/groups/rules/{groupRuleId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/iam/governance/optIn": "callAsFunction",
+    "POST /api/v1/iam/governance/optOut": "callAsFunction",
+    "POST /api/v1/idps/{idpId}/credentials/csrs/{idpCsrId}/lifecycle/publish": "callAsFunction",
+    "POST /api/v1/idps/{idpId}/credentials/keys/generate": "callAsFunction",
+    "POST /api/v1/idps/{idpId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/idps/{idpId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/inlineHooks/{inlineHookId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/inlineHooks/{inlineHookId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/logStreams/{logStreamId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/logStreams/{logStreamId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/org/email/bounces/remove-list": "callAsFunction",
+    "POST /api/v1/org/preferences/hideEndUserFooter": "callAsFunction",
+    "POST /api/v1/org/preferences/showEndUserFooter": "callAsFunction",
+    "POST /api/v1/org/privacy/aerial/grant": "callAsFunction",
+    "POST /api/v1/org/privacy/aerial/revoke": "callAsFunction",
+    "POST /api/v1/org/privacy/oktaCommunication/optIn": "callAsFunction",
+    "POST /api/v1/org/privacy/oktaCommunication/optOut": "callAsFunction",
+    "POST /api/v1/org/privacy/oktaSupport/extend": "callAsFunction",
+    "POST /api/v1/org/privacy/oktaSupport/grant": "callAsFunction",
+    "POST /api/v1/org/privacy/oktaSupport/revoke": "callAsFunction",
+    "POST /api/v1/policies/simulate": "callAsFunction",
+    "POST /api/v1/policies/{policyId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/policies/{policyId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/policies/{policyId}/rules/{ruleId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/policies/{policyId}/rules/{ruleId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/realm-assignments/{assignmentId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/realm-assignments/{assignmentId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/security-events-providers/{securityEventProviderId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/security-events-providers/{securityEventProviderId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/sessions/{sessionId}/lifecycle/refresh": "callAsFunction",
+    "POST /api/v1/telephony-providers/{customTelephonyProviderId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/telephony-providers/{customTelephonyProviderId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/trustedOrigins/{trustedOriginId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/trustedOrigins/{trustedOriginId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/users/{userId}/credentials/change_password": "callAsFunction",
+    "POST /api/v1/users/{userId}/credentials/change_recovery_question": "callAsFunction",
+    "POST /api/v1/users/{userId}/credentials/forgot_password": "callAsFunction",
+    "POST /api/v1/users/{userId}/credentials/forgot_password_recovery_question": "callAsFunction",
+    "POST /api/v1/users/{userId}/factors/{factorId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/users/{userId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/users/{userId}/lifecycle/deactivate": "callAsFunction",
+    "POST /api/v1/users/{userId}/lifecycle/expire_password": "callAsFunction",
+    "POST /api/v1/users/{userId}/lifecycle/expire_password_with_temp_password": "callAsFunction",
+    "POST /api/v1/users/{userId}/lifecycle/reactivate": "callAsFunction",
+    "POST /api/v1/users/{userId}/lifecycle/reset_factors": "callAsFunction",
+    "POST /api/v1/users/{userId}/lifecycle/reset_password": "callAsFunction",
+    "POST /api/v1/users/{userId}/lifecycle/suspend": "callAsFunction",
+    "POST /api/v1/users/{userId}/lifecycle/unlock": "callAsFunction",
+    "POST /api/v1/users/{userId}/lifecycle/unsuspend": "callAsFunction",
+    "POST /api/v1/zones/{zoneId}/lifecycle/activate": "callAsFunction",
+    "POST /api/v1/zones/{zoneId}/lifecycle/deactivate": "callAsFunction",
+    "POST /integrations/api/v1/api-services/{apiServiceId}/credentials/secrets/{secretId}/lifecycle/activate": "callAsFunction",
+    "POST /integrations/api/v1/api-services/{apiServiceId}/credentials/secrets/{secretId}/lifecycle/deactivate": "callAsFunction",
+    "POST /webauthn-registration/api/v1/activate": "callAsFunction",
+    "POST /webauthn-registration/api/v1/enroll": "callAsFunction",
+    "POST /webauthn-registration/api/v1/initiate-fulfillment-request": "callAsFunction",
+    "POST /webauthn-registration/api/v1/send-pin": "callAsFunction"
+  },
+  "corrections": {
+    "paths": {
+      "/api/v1/authenticators/{authenticatorId}/methods/{webAuthnMethodType}/verify-rp-id-domain": null,
+      "/api/v1/authenticators/{authenticatorId}/methods/{methodType}/verify-rp-id-domain": {
+        "parameters": [
+          {
+            "name": "authenticatorId",
+            "description": "`id` of the authenticator",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "methodType",
+            "description": "Type of authenticator method",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/AuthenticatorMethodTypeWebAuthn"
+            }
+          }
+        ],
+        "post": {
+          "summary": "Verify a Relying Party ID domain",
+          "description": "Verifies the [Relying Party identifier (RP ID)](https://www.w3.org/TR/webauthn/#relying-party-identifier) domain for the specified Passkey (FIDO2 WebAuthn) authenticator and the specific `webauthn` authenticator method",
+          "operationId": "verifyRpIdDomain",
+          "responses": {
+            "204": {
+              "description": "No Content"
+            },
+            "400": {
+              "$ref": "#/components/responses/ErrorApiValidationFailed400"
+            },
+            "403": {
+              "$ref": "#/components/responses/ErrorAccessDenied403"
+            },
+            "404": {
+              "$ref": "#/components/responses/ErrorResourceNotFound404"
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.authenticators.manage"
+              ]
+            }
+          ],
+          "tags": [
+            "Authenticator"
+          ]
+        }
+      },
+      "/api/v1/users/{id}": null,
+      "/api/v1/users/{userId}": {
+        "parameters": [
+          {
+            "name": "userId",
+            "description": "An ID, login, or login shortname (as long as the shortname is unambiguous) of an existing Okta user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "get": {
+          "summary": "Retrieve a user",
+          "description": "Retrieves a user from your Okta org.\n\nYou can substitute `me` for the `id` to fetch the current user linked to an API token or session cookie.\n * The request returns the user linked to the API token that is specified in the Authorization header, not the user linked to the active session. Details of the admin user who granted the API token is returned.\n * When the end user has an active Okta session, it is typically a CORS request from the browser. Therefore, it's possible to retrieve the current user without the Authorization header.\n\nWhen fetching a user by `login` or `login shortname`, [URL encode](https://developer.mozilla.org/en-US/docs/Glossary/Percent-encoding) the request parameter to ensure that special characters are escaped properly. Logins with a `/` character can only be fetched by `id` due to URL issues with escaping the `/` character. If you don't know a user's ID, you can use the [List all users](/openapi/okta-management/management/user/listusers) endpoint to find it.\n\n> **Note:** Some browsers block third-party cookies by default, which disrupts Okta functionality in certain flows. See [Mitigate the impact of third-party cookie deprecation](https://help.okta.com/okta_help.htm?type=oie&id=ext-third-party-cookies).",
+          "operationId": "getUser",
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "in": "header",
+              "description": "Specifies the media type of the resource. Optional `okta-response` value can be included for performance optimization.\n\nComplex DelAuth configurations may degrade performance when fetching specific parts of the response, and passing this parameter can omit these parts, bypassing the bottleneck.\n\nEnum values for `okta-response`:\n  * `omitCredentials`: Omits the credentials subobject from the response.\n  * `omitCredentialsLinks`: Omits the following HAL links from the response: Update password, Change recovery question, Start forgot password flow, Reset password, Reset factors, Unlock.\n  * `omitTransitioningToStatus`: Omits the `transitioningToStatus` field from the response.",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "expand",
+              "in": "query",
+              "description": "An optional parameter to include metadata in the `_embedded` attribute. Valid values: `blocks` or <x-lifecycle class=\"ea\"></x-lifecycle> `classification`.",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Success",
+              "headers": {
+                "Etag": {
+                  "description": "An HTTP entity tag (`ETag`) is an identifier for a specific version of a resource. See [Conditional Requests and Entity Tags](/#conditional-requests-and-entity-tags).",
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              },
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/UserGetSingleton"
+                  }
+                }
+              }
+            },
+            "403": {
+              "description": "Forbidden",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              }
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.read"
+              ]
+            }
+          ],
+          "tags": [
+            "User"
+          ]
+        },
+        "post": {
+          "summary": "Update a user",
+          "description": "Updates a user's profile or credentials with partial update semantics.\n\n> **Important:** Use the `POST` method for partial updates. Unspecified properties are set to null with `PUT`.\n\n`profile` and `credentials` can be updated independently or together with a single request.\n\n> **Notes:**\n> * Currently, the user type of a user can only be changed using a full replacement `PUT` operation. If the request parameters of a partial update include the `type` element from the user object,\nthe value must match the existing type of the user. Only admins are permitted to change the user type of a user; end users are not allowed to change their own user type.\n>\n> * To update a current user's profile with partial semantics, you can use the `/api/v1/users/me` endpoint. But, a user can only update profile properties that they have write access for. Within the profile, if the user tries to update the primary or the secondary email IDs, verification emails are sent to those email IDs, and the fields are updated only upon verification.\n>\n> * You can update user profiles of users in the `DEPROVISIONED` status if you have the **Edit Deactivated User Profile Updates** option turned on in the Admin Console. See [deactivated user profiles](https://help.okta.com/okta_help.htm?type=oie&id=edit-deactivated-users).\n\nIf you are using this endpoint to set a password, it sets a password without validating existing user credentials. This is an administrative operation. For operations that validate credentials, refer to the [Reset password](https://developer.okta.com/docs/api/openapi/okta-management/management/usercred/resetpassword), [Start forgot password flow](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/UserCred/#tag/UserCred/operation/forgotPassword), and [Update password](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/UserCred/#tag/UserCred/operation/changePassword) endpoints.",
+          "operationId": "updateUser",
+          "parameters": [
+            {
+              "name": "strict",
+              "in": "query",
+              "schema": {
+                "type": "boolean"
+              },
+              "description": "If true, validates against minimum age and history password policy"
+            },
+            {
+              "name": "If-Match",
+              "in": "header",
+              "required": false,
+              "description": "The ETag value of the user's expected current state. This becomes a conditional request used for concurrency control. See [Conditional Requests and Entity Tags](/#conditional-requests-and-entity-tags).",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "x-codegen-request-body-name": "user",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateUserRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "Success",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Bad Request",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              }
+            },
+            "403": {
+              "description": "Forbidden",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              }
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.manage"
+              ]
+            }
+          ],
+          "tags": [
+            "User"
+          ]
+        },
+        "put": {
+          "summary": "Replace a user",
+          "description": "Replaces a user's profile, credentials, or both using strict-update semantics.\n\nAll profile properties must be specified when updating a user's profile with a `PUT` method. Any property not specified in the request is deleted.\n> **Important:** Don't use a `PUT` method for partial updates.",
+          "operationId": "replaceUser",
+          "parameters": [
+            {
+              "name": "strict",
+              "in": "query",
+              "description": "If `true`, validates against minimum age and history password policy",
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "If-Match",
+              "in": "header",
+              "required": false,
+              "description": "The ETag value of the user's expected current state. This becomes a conditional request used for concurrency control. See [Conditional Requests and Entity Tags](/#conditional-requests-and-entity-tags).",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "x-codegen-request-body-name": "user",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateUserRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "Success",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Bad Request",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              }
+            },
+            "403": {
+              "description": "Forbidden",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              }
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.manage"
+              ]
+            }
+          ],
+          "tags": [
+            "User"
+          ]
+        },
+        "delete": {
+          "summary": "Delete a user",
+          "description": "Deletes a user permanently. This operation can only be performed on users that have a `DEPROVISIONED` status.\n\n> **Warning:** This action can't be recovered!\n\nThis operation on a user that hasn't been deactivated causes that user to be deactivated. A second delete operation is required to delete the user.\n\n> **Note:** You can also perform user deletion asynchronously. To invoke asynchronous user deletion, pass an HTTP header `Prefer: respond-async` with the request.\n\nThis header is also supported by user deactivation, which is performed if the delete endpoint is invoked on a user that hasn't been deactivated.",
+          "operationId": "deleteUser",
+          "parameters": [
+            {
+              "name": "sendEmail",
+              "in": "query",
+              "description": "Sends a deactivation email to the admin if `true`",
+              "schema": {
+                "type": "boolean",
+                "default": false
+              }
+            },
+            {
+              "name": "Prefer",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "respond-async"
+                ]
+              }
+            }
+          ],
+          "responses": {
+            "204": {
+              "description": "No Content",
+              "content": {}
+            },
+            "400": {
+              "description": "Bad Request",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              }
+            },
+            "403": {
+              "description": "Forbidden",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              }
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.manage"
+              ]
+            }
+          ],
+          "tags": [
+            "User"
+          ]
+        }
+      },
+      "/api/v1/users/{id}/appLinks": null,
+      "/api/v1/users/{userId}/appLinks": {
+        "parameters": [
+          {
+            "name": "userId",
+            "description": "An ID, login, or login shortname (as long as the shortname is unambiguous) of an existing Okta user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "get": {
+          "summary": "List all assigned app links",
+          "description": "Lists all app links for all direct or indirect (through group membership) assigned apps\n\n> **Note:** To list all apps in an org, use the [List all applications endpoint in the Applications API](/openapi/okta-management/management/tags/application/other/listapplications).",
+          "operationId": "listAppLinks",
+          "responses": {
+            "200": {
+              "description": "Success",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/AssignedAppLink"
+                    }
+                  }
+                }
+              }
+            },
+            "403": {
+              "$ref": "#/components/responses/ErrorAccessDenied403"
+            },
+            "404": {
+              "$ref": "#/components/responses/ErrorResourceNotFound404"
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.read"
+              ]
+            }
+          ],
+          "tags": [
+            "UserResources"
+          ]
+        }
+      },
+      "/api/v1/users/{id}/blocks": null,
+      "/api/v1/users/{userId}/blocks": {
+        "parameters": [
+          {
+            "name": "userId",
+            "description": "An ID, login, or login shortname (as long as the shortname is unambiguous) of an existing Okta user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "get": {
+          "summary": "List all user blocks",
+          "description": "Lists information about how the user is blocked from accessing their account",
+          "operationId": "listUserBlocks",
+          "responses": {
+            "200": {
+              "description": "Success",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/UserBlock"
+                    }
+                  }
+                }
+              }
+            },
+            "403": {
+              "$ref": "#/components/responses/ErrorAccessDenied403"
+            },
+            "404": {
+              "$ref": "#/components/responses/ErrorResourceNotFound404"
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.read"
+              ]
+            }
+          ],
+          "tags": [
+            "User"
+          ]
+        }
+      },
+      "/api/v1/users/{id}/groups": null,
+      "/api/v1/users/{userId}/groups": {
+        "parameters": [
+          {
+            "name": "userId",
+            "description": "An ID, login, or login shortname (as long as the shortname is unambiguous) of an existing Okta user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "get": {
+          "summary": "List all groups",
+          "description": "Lists all groups of which the user is a member\n> **Note:** To list all groups in your org, use the [List all groups endpoints in the Groups API](/openapi/okta-management/management/group/listgroups).",
+          "operationId": "listUserGroups",
+          "responses": {
+            "200": {
+              "description": "Success",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Group"
+                    }
+                  }
+                }
+              }
+            },
+            "403": {
+              "$ref": "#/components/responses/ErrorAccessDenied403"
+            },
+            "404": {
+              "$ref": "#/components/responses/ErrorResourceNotFound404"
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.read"
+              ]
+            }
+          ],
+          "tags": [
+            "UserResources"
+          ]
+        }
+      },
+      "/api/v1/users/{id}/idps": null,
+      "/api/v1/users/{userId}/idps": {
+        "parameters": [
+          {
+            "name": "userId",
+            "description": "An ID, login, or login shortname (as long as the shortname is unambiguous) of an existing Okta user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "get": {
+          "summary": "List all IdPs for user",
+          "description": "Lists the identity providers (IdPs) associated with the user",
+          "operationId": "listUserIdentityProviders",
+          "responses": {
+            "200": {
+              "description": "Success",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/IdentityProvider"
+                    }
+                  }
+                }
+              }
+            },
+            "403": {
+              "$ref": "#/components/responses/ErrorAccessDenied403"
+            },
+            "404": {
+              "$ref": "#/components/responses/ErrorResourceNotFound404"
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.read"
+              ]
+            }
+          ],
+          "tags": [
+            "IdentityProviderUsers"
+          ]
+        }
+      },
+      "/api/v1/users/{id}/lifecycle/activate": null,
+      "/api/v1/users/{userId}/lifecycle/activate": {
+        "parameters": [
+          {
+            "name": "userId",
+            "description": "An ID, login, or login shortname (as long as the shortname is unambiguous) of an existing Okta user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "post": {
+          "summary": "Activate a user",
+          "description": "Activates a user.\n\nPerform this operation only on users with a `STAGED` or `DEPROVISIONED` status. Activation of a user is an asynchronous operation.\n* The user has the `transitioningToStatus` property with an `ACTIVE` value during activation. This indicates that the user hasn't completed the asynchronous operation.\n* The user has an `ACTIVE` status when the activation process completes.\n\nUsers who don't have a password must complete the welcome flow by visiting the activation link to complete the transition to `ACTIVE` status.\n\n> **Note:** If you want to send a branded user activation email, change the subdomain of your request to the custom domain that's associated with the brand.\n> For example, change `subdomain.okta.com` to `custom.domain.one`. See [Multibrand and custom domains](https://developer.okta.com/docs/concepts/brands/#multibrand-and-custom-domains).\n\n> **Note:** If you have optional password enabled, visiting the activation link is optional for users who aren't required to enroll a password.\n> See [Create user with optional password](/openapi/okta-management/management/user/create-user-with-optional-password#user/Create-user-with-optional-password).\n\n> **Legal disclaimer**\n> After a user is added to the Okta directory, they receive an activation email. As part of signing up for this service,\n> you agreed not to use Okta's service/product to spam and/or send unsolicited messages.\n> Please refrain from adding unrelated accounts to the directory as Okta is not responsible for, and disclaims any and all\n> liability associated with, the activation email's content. You, and you alone, bear responsibility for the emails sent to any recipients.",
+          "operationId": "activateUser",
+          "parameters": [
+            {
+              "name": "sendEmail",
+              "in": "query",
+              "description": "Sends an activation email to the user if `true`",
+              "required": false,
+              "schema": {
+                "type": "boolean",
+                "default": true
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Success",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/UserActivationToken"
+                  }
+                }
+              }
+            },
+            "403": {
+              "$ref": "#/components/responses/ErrorAccessDenied403"
+            },
+            "404": {
+              "$ref": "#/components/responses/ErrorResourceNotFound404"
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.manage"
+              ]
+            }
+          ],
+          "tags": [
+            "UserLifecycle"
+          ]
+        }
+      },
+      "/api/v1/users/{id}/lifecycle/deactivate": null,
+      "/api/v1/users/{userId}/lifecycle/deactivate": {
+        "parameters": [
+          {
+            "name": "userId",
+            "description": "An ID, login, or login shortname (as long as the shortname is unambiguous) of an existing Okta user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "post": {
+          "summary": "Deactivate a user",
+          "description": "Deactivates a user.\n\nPerform this operation only on users that do not have a `DEPROVISIONED` status.\n* The user's `transitioningToStatus` property is `DEPROVISIONED` during deactivation to indicate that the user hasn't completed the asynchronous operation.\n* The user's status is `DEPROVISIONED` when the deactivation process is complete.\n\n> **Important:** Deactivating a user is a **destructive** operation. The user is deprovisioned from all assigned apps, which might destroy their data such as email or files.\n**This action cannot be recovered!**\n\nYou can also perform user deactivation asynchronously. To invoke asynchronous user deactivation, pass an HTTP header `Prefer: respond-async` with the request.\n\n> **Note:** Users with the `DEPROVISIONED` status won't have their profiles updated when running the [Update a user](/openapi/okta-management/management/user/updateuser) endpoint unless you have the **Edit Deactived User Profile Updates** option turned on in the Admin Console. See [Edit deactivated user profiles](https://help.okta.com/okta_help.htm?type=oie&id=edit-deactivated-users).",
+          "operationId": "deactivateUser",
+          "parameters": [
+            {
+              "name": "sendEmail",
+              "in": "query",
+              "description": "Sends a deactivation email to the admin if `true`",
+              "schema": {
+                "type": "boolean",
+                "default": false
+              }
+            },
+            {
+              "name": "Prefer",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "respond-async"
+                ]
+              },
+              "description": "Request asynchronous processing"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {}
+            },
+            "403": {
+              "$ref": "#/components/responses/ErrorAccessDenied403"
+            },
+            "404": {
+              "$ref": "#/components/responses/ErrorResourceNotFound404"
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.manage"
+              ]
+            }
+          ],
+          "tags": [
+            "UserLifecycle"
+          ]
+        }
+      },
+      "/api/v1/users/{id}/lifecycle/expire_password": null,
+      "/api/v1/users/{userId}/lifecycle/expire_password": {
+        "parameters": [
+          {
+            "name": "userId",
+            "description": "An ID, login, or login shortname (as long as the shortname is unambiguous) of an existing Okta user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "post": {
+          "summary": "Expire the password",
+          "description": "Expires the password. This operation transitions the user status to `PASSWORD_EXPIRED` so that the user must change their password the next time that they sign in.\n<br>\nIf you have integrated Okta with your on-premises Active Directory (AD), then setting a user's password as expired in Okta also expires the password in AD.\nWhen the user tries to sign in to Okta, delegated authentication finds the password-expired status in AD,\nand the user is presented with the password-expired page where they can change their password.\n\n> **Note:** The Okta account management policy doesn't support the `/users/{id}/lifecycle/expire_password` endpoint. See [Configure an Okta account management policy](https://developer.okta.com/docs/guides/okta-account-management-policy/main/).",
+          "operationId": "expirePassword",
+          "responses": {
+            "200": {
+              "description": "Success",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                }
+              }
+            },
+            "403": {
+              "$ref": "#/components/responses/ErrorAccessDenied403"
+            },
+            "404": {
+              "$ref": "#/components/responses/ErrorResourceNotFound404"
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.manage"
+              ]
+            }
+          ],
+          "tags": [
+            "UserCred"
+          ]
+        }
+      },
+      "/api/v1/users/{id}/lifecycle/expire_password_with_temp_password": null,
+      "/api/v1/users/{userId}/lifecycle/expire_password_with_temp_password": {
+        "parameters": [
+          {
+            "name": "userId",
+            "description": "An ID, login, or login shortname (as long as the shortname is unambiguous) of an existing Okta user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "post": {
+          "summary": "Expire the password with a temporary password",
+          "description": "Expires the password and resets the user's password to a temporary password. This operation transitions the user status to `PASSWORD_EXPIRED` so that the user must change their password the next time that they sign in.\nThe user's password is reset to a temporary password that's returned, and then the user's password is expired.\nIf `revokeSessions` is included in the request with a value of `true`, the user's current outstanding sessions are revoked and require re-authentication.\n\nIf you have integrated Okta with your on-premises Active Directory (AD), then setting a user's password as expired in Okta also expires the password in AD.\nWhen the user tries to sign in to Okta, delegated authentication finds the password-expired status in AD, and the user is presented with the password-expired page where they can change their password.",
+          "operationId": "expirePasswordWithTempPassword",
+          "parameters": [
+            {
+              "name": "revokeSessions",
+              "in": "query",
+              "description": "Revokes the user's existing sessions if `true`",
+              "required": false,
+              "schema": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Success",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/tempPassword"
+                  }
+                }
+              }
+            },
+            "403": {
+              "$ref": "#/components/responses/ErrorAccessDenied403"
+            },
+            "404": {
+              "$ref": "#/components/responses/ErrorResourceNotFound404"
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.manage"
+              ]
+            }
+          ],
+          "tags": [
+            "UserCred"
+          ]
+        }
+      },
+      "/api/v1/users/{id}/lifecycle/reactivate": null,
+      "/api/v1/users/{userId}/lifecycle/reactivate": {
+        "parameters": [
+          {
+            "name": "userId",
+            "description": "An ID, login, or login shortname (as long as the shortname is unambiguous) of an existing Okta user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "post": {
+          "summary": "Reactivate a user",
+          "description": "Reactivates a user.\n\nPerform this operation only on users with a `PROVISIONED` or `RECOVERY` [status](/openapi/okta-management/management/user/listusers#user/listusers/t=response&c=200&path=status).\nThis operation restarts the activation workflow if for some reason the user activation wasn't completed when using the `activationToken` from [Activate User](/openapi/okta-management/management/userlifecycle/activateuser).\n\nUsers that don't have a password must complete the flow by completing the [Reset password](/openapi/okta-management/management/usercred/resetpassword) flow and MFA enrollment steps to transition the user to `ACTIVE` status.\n\nIf `sendEmail` is `false`, returns an activation link for the user to set up their account. The activation token can be used to create a custom activation link.",
+          "operationId": "reactivateUser",
+          "parameters": [
+            {
+              "name": "sendEmail",
+              "in": "query",
+              "description": "Sends an activation email to the user if `true`",
+              "schema": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Success",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/UserActivationToken"
+                  }
+                }
+              }
+            },
+            "403": {
+              "$ref": "#/components/responses/ErrorAccessDenied403"
+            },
+            "404": {
+              "$ref": "#/components/responses/ErrorResourceNotFound404"
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.manage"
+              ]
+            }
+          ],
+          "tags": [
+            "UserLifecycle"
+          ]
+        }
+      },
+      "/api/v1/users/{id}/lifecycle/reset_factors": null,
+      "/api/v1/users/{userId}/lifecycle/reset_factors": {
+        "parameters": [
+          {
+            "name": "userId",
+            "description": "An ID, login, or login shortname (as long as the shortname is unambiguous) of an existing Okta user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "post": {
+          "summary": "Reset the factors",
+          "description": "Resets all factors for the specified user. All MFA factor enrollments return to the unenrolled state. The user's status remains `ACTIVE`. This link is present only if the user is currently enrolled in one or more MFA factors.",
+          "operationId": "resetFactors",
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {}
+            },
+            "403": {
+              "$ref": "#/components/responses/ErrorAccessDenied403"
+            },
+            "404": {
+              "$ref": "#/components/responses/ErrorResourceNotFound404"
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.manage"
+              ]
+            }
+          ],
+          "tags": [
+            "UserLifecycle"
+          ]
+        }
+      },
+      "/api/v1/users/{id}/lifecycle/reset_password": null,
+      "/api/v1/users/{userId}/lifecycle/reset_password": {
+        "parameters": [
+          {
+            "name": "userId",
+            "description": "An ID, login, or login shortname (as long as the shortname is unambiguous) of an existing Okta user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "post": {
+          "summary": "Reset a password",
+          "description": "Resets a password. Generates a one-time token (OTT) that you can use to reset a user's password. You can automatically email the OTT link to the user or return the OTT to the API caller and distribute using a custom flow.\n\nThis operation transitions the user to the `RECOVERY` status. The user is then not able to sign in or initiate a forgot password flow until they complete the reset flow.\n\nThis operation provides an option to delete all the user's sessions. However, if the request is made in the context of a session owned by the specified user, that session isn't cleared.\n> **Note:** You can also use this API to convert a user with the Okta credential provider to use a federated provider. After this conversion, the user can't directly sign in with a password.\n> To convert a federated user back to an Okta user, use the default API call.\n\nIf an email address is associated with multiple users, keep in mind the following to ensure a successful password recovery lookup:\n  * Okta no longer includes deactivated users in the lookup.\n  * The lookup searches sign-in IDs first, then primary email addresses, and then secondary email addresses.\n  If `sendEmail` is `false`, returns a link for the user to reset their password.",
+          "operationId": "resetPassword",
+          "parameters": [
+            {
+              "name": "sendEmail",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "revokeSessions",
+              "description": "Revokes all user sessions, except for the current session, if set to `true`",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Success",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResetPasswordToken"
+                  }
+                }
+              }
+            },
+            "403": {
+              "$ref": "#/components/responses/ErrorAccessDenied403"
+            },
+            "404": {
+              "$ref": "#/components/responses/ErrorResourceNotFound404"
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.manage"
+              ]
+            }
+          ],
+          "tags": [
+            "UserCred"
+          ]
+        }
+      },
+      "/api/v1/users/{id}/lifecycle/suspend": null,
+      "/api/v1/users/{userId}/lifecycle/suspend": {
+        "parameters": [
+          {
+            "name": "userId",
+            "description": "An ID, login, or login shortname (as long as the shortname is unambiguous) of an existing Okta user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "post": {
+          "summary": "Suspend a user",
+          "description": "Suspends a user. Perform this operation only on users with an `ACTIVE` status. The user has a `SUSPENDED` status when the process completes.\n\nSuspended users can't sign in to Okta. They can only be unsuspended or deactivated. Their group and app assignments are retained.",
+          "operationId": "suspendUser",
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {}
+            },
+            "400": {
+              "$ref": "#/components/responses/ErrorMissingRequiredParameter400"
+            },
+            "403": {
+              "$ref": "#/components/responses/ErrorAccessDenied403"
+            },
+            "404": {
+              "$ref": "#/components/responses/ErrorResourceNotFound404"
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.manage"
+              ]
+            }
+          ],
+          "tags": [
+            "UserLifecycle"
+          ]
+        }
+      },
+      "/api/v1/users/{id}/lifecycle/unlock": null,
+      "/api/v1/users/{userId}/lifecycle/unlock": {
+        "parameters": [
+          {
+            "name": "userId",
+            "description": "An ID, login, or login shortname (as long as the shortname is unambiguous) of an existing Okta user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "post": {
+          "summary": "Unlock a user",
+          "description": "Unlocks a user with a `LOCKED_OUT` status or unlocks a user with an `ACTIVE` status that's blocked from unknown devices. Unlocked users have an `ACTIVE` status and can sign in with their current password.\n> **Note:** This operation works with Okta-sourced users. It doesn't support directory-sourced accounts such as Active Directory.",
+          "operationId": "unlockUser",
+          "responses": {
+            "200": {
+              "description": "Success",
+              "content": {}
+            },
+            "403": {
+              "$ref": "#/components/responses/ErrorAccessDenied403"
+            },
+            "404": {
+              "$ref": "#/components/responses/ErrorResourceNotFound404"
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.manage"
+              ]
+            }
+          ],
+          "tags": [
+            "UserLifecycle"
+          ]
+        }
+      },
+      "/api/v1/users/{id}/lifecycle/unsuspend": null,
+      "/api/v1/users/{userId}/lifecycle/unsuspend": {
+        "parameters": [
+          {
+            "name": "userId",
+            "description": "An ID, login, or login shortname (as long as the shortname is unambiguous) of an existing Okta user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "post": {
+          "summary": "Unsuspend a user",
+          "description": "Unsuspends a user and returns them to the `ACTIVE` state. This operation can only be performed on users that have a `SUSPENDED` status.",
+          "operationId": "unsuspendUser",
+          "responses": {
+            "200": {
+              "description": "Success",
+              "content": {}
+            },
+            "400": {
+              "$ref": "#/components/responses/ErrorMissingRequiredParameter400"
+            },
+            "403": {
+              "$ref": "#/components/responses/ErrorAccessDenied403"
+            },
+            "404": {
+              "$ref": "#/components/responses/ErrorResourceNotFound404"
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.manage"
+              ]
+            }
+          ],
+          "tags": [
+            "UserLifecycle"
+          ]
+        }
+      },
+      "/api/v1/users/{userIdOrLogin}/linkedObjects/{primaryRelationshipName}/{primaryUserId}": null,
+      "/api/v1/users/{userId}/linkedObjects/{relationshipName}/{primaryUserId}": {
+        "parameters": [
+          {
+            "name": "userId",
+            "description": "If for the `self` link, this is the ID of the user for whom you want to get the primary user ID. If for the `associated` relation, this is the user ID or login value of the user assigned the associated relationship.\n\nThis can be `me` to represent the current session user.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "relationshipName",
+            "description": "Name of the `primary` relationship being assigned",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "primaryUserId",
+            "description": "User ID to be assigned to the `primary` relationship for the `associated` user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "put": {
+          "summary": "Assign a linked object value for primary",
+          "description": "Assigns the first user as the `associated` and the second user as the `primary` for the specified relationship.\n\nIf the first user is already associated with a different `primary` for this relationship, the previous link is removed. A linked object relationship can specify only one primary user for an associated user.",
+          "operationId": "assignLinkedObjectValueForPrimary",
+          "responses": {
+            "204": {
+              "description": "Success",
+              "content": {}
+            },
+            "403": {
+              "$ref": "#/components/responses/ErrorAccessDenied403"
+            },
+            "404": {
+              "$ref": "#/components/responses/ErrorResourceNotFound404"
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "oauth2": [
+                "okta.users.manage"
+              ]
+            }
+          ],
+          "tags": [
+            "UserLinkedObject"
+          ]
+        }
+      },
+      "/api/v1/users/{userIdOrLogin}/linkedObjects/{relationshipName}": null,
+      "/api/v1/users/{userId}/linkedObjects/{relationshipName}": {
+        "parameters": [
+          {
+            "name": "userId",
+            "description": "If for the `self` link, this is the ID of the user for whom you want to get the primary user ID. If for the `associated` relation, this is the user ID or login value of the user assigned the associated relationship.\n\nThis can be `me` to represent the current session user.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "relationshipName",
+            "description": "Name of the `primary` or `associated` relationship being queried",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "get": {
+          "summary": "List the primary or all of the associated linked object values",
+          "description": "Lists either the `self` link for the primary user or all associated users in the relationship specified by `relationshipName`. If the specified user isn't associated in any relationship, an empty array is returned.\n\nUse `me` instead of `id` to specify the current session user.",
+          "operationId": "listLinkedObjectsForUser",
+          "responses": {
+            "200": {
+              "description": "Success",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/ResponseLinks"
+                    }
+                  }
+                }
+              }
+            },
+            "403": {
+              "$ref": "#/components/responses/ErrorAccessDenied403"
+            },
+            "404": {
+              "$ref": "#/components/responses/ErrorResourceNotFound404"
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.read"
+              ]
+            }
+          ],
+          "tags": [
+            "UserLinkedObject"
+          ]
+        },
+        "delete": {
+          "summary": "Delete a linked object value",
+          "description": "Deletes any existing relationship between the `associated` and `primary` user. For the `associated` user, this is specified by the ID. The `primary` name specifies the relationship.\n\nThe operation is successful if the relationship is deleted. The operation is also successful if the specified user isn't in the `associated` relationship for any instance of the specified `primary` and thus, no relationship is found.",
+          "operationId": "deleteLinkedObjectForUser",
+          "responses": {
+            "204": {
+              "description": "No Content",
+              "content": {}
+            },
+            "403": {
+              "$ref": "#/components/responses/ErrorAccessDenied403"
+            },
+            "404": {
+              "$ref": "#/components/responses/ErrorResourceNotFound404"
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.users.manage"
+              ]
+            }
+          ],
+          "tags": [
+            "UserLinkedObject"
+          ]
+        }
+      },
+      "/api/v1/users/{userId}/roles/{roleIdOrEncodedRoleId}/targets": null,
+      "/api/v1/users/{userId}/roles/{roleAssignmentId}/targets": {
+        "parameters": [
+          {
+            "name": "userId",
+            "description": "ID of an existing Okta user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roleAssignmentId",
+            "description": "The `id` of the role or Base32 encoded `id` of the role name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "get": {
+          "summary": "Retrieve a role target by assignment type",
+          "description": "Retrieves all role targets for an `APP_ADMIN`, `USER_ADMIN`, `HELP_DESK_ADMIN`, or `GROUP_MEMBERSHIP_ADMIN` role assignment to an admin user by user or group assignment type.\nIf the role isn't scoped to specific group targets or any app targets, an empty array `[]` is returned.\n",
+          "operationId": "getRoleTargetsByUserIdAndRoleId",
+          "parameters": [
+            {
+              "name": "assignmentType",
+              "description": "Specifies the assignment type of the user",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "USER",
+                  "GROUP"
+                ]
+              }
+            },
+            {
+              "name": "after",
+              "in": "query",
+              "schema": {
+                "type": "string"
+              },
+              "description": "The cursor to use for pagination. It is an opaque string that specifies your current location in the list and is obtained from the `Link` response header. See [Pagination](https://developer.okta.com/docs/api/#pagination) and [Link header](https://developer.okta.com/docs/api/#link-header)."
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 200,
+                "default": 20
+              },
+              "description": "A limit on the number of objects to return"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Success",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/RoleTarget"
+                    }
+                  }
+                }
+              }
+            },
+            "403": {
+              "$ref": "#/components/responses/ErrorAccessDenied403"
+            },
+            "404": {
+              "$ref": "#/components/responses/ErrorResourceNotFound404"
+            },
+            "429": {
+              "$ref": "#/components/responses/ErrorTooManyRequests429"
+            }
+          },
+          "security": [
+            {
+              "apiToken": []
+            },
+            {
+              "oauth2": [
+                "okta.roles.read"
+              ]
+            }
+          ],
+          "tags": [
+            "RoleBTargetAdmin"
+          ]
+        }
+      },
+      "/api/v1/apps/{appId}/sso/saml/metadata": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "text/xml": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {}
+    }
+  }
+}

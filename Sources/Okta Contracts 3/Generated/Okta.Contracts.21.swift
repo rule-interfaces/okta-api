@@ -1,0 +1,28 @@
+public import HTTP
+public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
+public import Interface
+import JSON
+public import Okta_Types
+
+extension OktaContracts3.Api.V1.EventHooks.Lifecycle {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct Activate: Activate.Interface, Sendable {
+        public protocol Interface {
+            func callAsFunction(eventHookId: String) async throws(Okta.Failure) -> Okta.EventHook
+        }
+    }
+}
+
+extension OktaContracts3.Api.V1.EventHooks.Lifecycle.Activate: HTTP.Interface {}
+
+extension OktaContracts3.Api.V1.EventHooks.Lifecycle.Activate.Run: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v1/eventHooks"
+        \.eventHookId
+        "lifecycle/activate"
+    }
+}
