@@ -109,7 +109,11 @@ extension OktaContracts1.Api.V1.Apps.Credentials.Jwks.Reply.List {
     public static var coder: Okta.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true { return .any(try Okta.OAuth2ClientJsonSigningKeyResponse.coder.parse(json: json)) }
+                if json.isObject {
+                    do throws(JSON.Error) {
+                        return .any(try Okta.OAuth2ClientJsonSigningKeyResponse.coder.parse(json: json))
+                    } catch {}
+                }
                 if json.isObject { return .oAuth2ClientJsonEncryptionKeyResponse(try Okta.OAuth2ClientJsonEncryptionKeyResponse.coder.parse(json: json)) }
                 return .other(json)
             },
@@ -151,7 +155,11 @@ extension OktaContracts1.Api.V1.Apps.Credentials.Jwks.Reply.Create {
     public static var coder: Okta.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true { return .any(try Okta.OAuth2ClientJsonSigningKeyResponse.coder.parse(json: json)) }
+                if json.isObject {
+                    do throws(JSON.Error) {
+                        return .any(try Okta.OAuth2ClientJsonSigningKeyResponse.coder.parse(json: json))
+                    } catch {}
+                }
                 if json.isObject { return .oAuth2ClientJsonEncryptionKeyResponse(try Okta.OAuth2ClientJsonEncryptionKeyResponse.coder.parse(json: json)) }
                 return .other(json)
             },
@@ -170,7 +178,11 @@ extension OktaContracts1.Api.V1.Apps.Credentials.Jwks.Reply.Get {
     public static var coder: Okta.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true { return .any(try Okta.OAuth2ClientJsonSigningKeyResponse.coder.parse(json: json)) }
+                if json.isObject {
+                    do throws(JSON.Error) {
+                        return .any(try Okta.OAuth2ClientJsonSigningKeyResponse.coder.parse(json: json))
+                    } catch {}
+                }
                 if json.isObject { return .oAuth2ClientJsonEncryptionKeyResponse(try Okta.OAuth2ClientJsonEncryptionKeyResponse.coder.parse(json: json)) }
                 return .other(json)
             },

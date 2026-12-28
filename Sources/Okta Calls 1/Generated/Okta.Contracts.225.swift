@@ -19,4 +19,12 @@ extension Okta.Path.Api.V1.AppsStep.Credentials.CsrsStep.Lifecycle.Publish {
     public func callAsFunction(_ request: [Byte]) async throws(Okta.Failure) -> Okta.JsonWebKey {
         try await self.contract.api.v1.apps.credentials.csrs.lifecycle.publish(appId: self.appId, csrId: self.csrId, request)
     }
+
+    public func pkixCert(_ request: [Byte]) async throws(Okta.Failure) -> Okta.JsonWebKey {
+        try await self.contract.api.v1.apps.credentials.csrs.lifecycle.publish.pkixCert(appId: self.appId, csrId: self.csrId, request)
+    }
+
+    public func pemFile(_ request: [Byte]) async throws(Okta.Failure) -> Okta.JsonWebKey {
+        try await self.contract.api.v1.apps.credentials.csrs.lifecycle.publish.pemFile(appId: self.appId, csrId: self.csrId, request)
+    }
 }

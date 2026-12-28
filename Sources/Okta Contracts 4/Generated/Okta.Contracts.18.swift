@@ -257,7 +257,11 @@ extension OktaContracts4.Api.V1.InlineHooks.Request.ExecuteBody {
                         return .telephonyRequestExecute(try Okta.TelephonyRequestExecute.coder.parse(json: json))
                     } catch {}
                 }
-                if true { return .any(try Okta.RegistrationInlineHookRequest.coder.parse(json: json)) }
+                if json.isObject {
+                    do throws(JSON.Error) {
+                        return .any(try Okta.RegistrationInlineHookRequest.coder.parse(json: json))
+                    } catch {}
+                }
                 if json.isObject {
                     do throws(JSON.Error) {
                         return .tokenRequest(try Okta.TokenRequest.coder.parse(json: json))

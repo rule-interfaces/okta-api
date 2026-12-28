@@ -273,9 +273,9 @@ extension Okta.WidgetConfiguration {
 extension Okta.WidgetConfiguration {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Theme: Hashable, Sendable, JSON.Coded {
-        public var tokens: Okta.WidgetConfigurationThemeTokens?
+        public var tokens: Okta.Indirect<Okta.WidgetConfigurationThemeTokens>?
 
-        public init(tokens: Okta.WidgetConfigurationThemeTokens? = nil) {
+        public init(tokens: Okta.Indirect<Okta.WidgetConfigurationThemeTokens>? = nil) {
             self.tokens = tokens
         }
     }

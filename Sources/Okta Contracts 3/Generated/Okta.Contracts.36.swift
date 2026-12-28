@@ -1,6 +1,7 @@
 public import Form
 public import Form_Macros
 public import HTTP
+import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -74,8 +75,7 @@ extension OktaContracts3.Api.V1.Groups.Roles.Targets.Catalog.Apps.ReplaceGroupId
         .put
         "api/v1/groups"
         \.groupId
-        "roles"
-        \.roleAssignmentId
+        HTTP.Segment.Value<String>(after: "roles")
         "targets/catalog/apps"
         \.appName
         \.appId
@@ -88,8 +88,7 @@ extension OktaContracts3.Api.V1.Groups.Roles.Targets.Catalog.Apps.DeleteGroupIdR
         .delete
         "api/v1/groups"
         \.groupId
-        "roles"
-        \.roleAssignmentId
+        HTTP.Segment.Value<String>(after: "roles")
         "targets/catalog/apps"
         \.appName
         \.appId

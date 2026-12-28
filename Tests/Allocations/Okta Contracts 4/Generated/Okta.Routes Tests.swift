@@ -19,6 +19,12 @@
             Self.record("OktaContracts4.Api.V1.Idps.Credentials.Csrs.Lifecycle.Publish.Run.route", expected: 4) {
                 Benchmark.consume(OktaContracts4.Api.V1.Idps.Credentials.Csrs.Lifecycle.Publish.Run.route)
             }
+            Self.record("OktaContracts4.Api.V1.Idps.Credentials.Csrs.Lifecycle.Publish.X509CaCert.route", expected: 4) {
+                Benchmark.consume(OktaContracts4.Api.V1.Idps.Credentials.Csrs.Lifecycle.Publish.X509CaCert.route)
+            }
+            Self.record("OktaContracts4.Api.V1.Idps.Credentials.Csrs.Lifecycle.Publish.PemFile.route", expected: 4) {
+                Benchmark.consume(OktaContracts4.Api.V1.Idps.Credentials.Csrs.Lifecycle.Publish.PemFile.route)
+            }
             Self.record("OktaContracts4.Api.V1.Idps.Credentials.Csrs.List.route", expected: 3) { Benchmark.consume(OktaContracts4.Api.V1.Idps.Credentials.Csrs.List.route) }
             Self.record("OktaContracts4.Api.V1.Idps.Credentials.Csrs.Create.route", expected: 3) { Benchmark.consume(OktaContracts4.Api.V1.Idps.Credentials.Csrs.Create.route) }
             Self.record("OktaContracts4.Api.V1.Idps.Credentials.Csrs.Get.route", expected: 3) { Benchmark.consume(OktaContracts4.Api.V1.Idps.Credentials.Csrs.Get.route) }
@@ -56,12 +62,12 @@
             Self.record("OktaContracts4.Api.V1.Mappings.Get.route", expected: 2) { Benchmark.consume(OktaContracts4.Api.V1.Mappings.Get.route) }
             Self.record("OktaContracts4.Api.V1.Mappings.Update.route", expected: 2) { Benchmark.consume(OktaContracts4.Api.V1.Mappings.Update.route) }
             Self.record("OktaContracts4.Api.V1.Meta.Schemas.Apps.Default.Get.route", expected: 3) { Benchmark.consume(OktaContracts4.Api.V1.Meta.Schemas.Apps.Default.Get.route) }
-            Self.record("OktaContracts4.Api.V1.Meta.Schemas.Apps.Default.Create.route", expected: 3) { Benchmark.consume(OktaContracts4.Api.V1.Meta.Schemas.Apps.Default.Create.route) }
-            Self.record("OktaContracts4.Api.V1.Meta.Schemas.Group.Default.Get.route", expected: 2) { Benchmark.consume(OktaContracts4.Api.V1.Meta.Schemas.Group.Default.Get.route) }
         }
 
         @Test
         func `Routes 2`() {
+            Self.record("OktaContracts4.Api.V1.Meta.Schemas.Apps.Default.Create.route", expected: 3) { Benchmark.consume(OktaContracts4.Api.V1.Meta.Schemas.Apps.Default.Create.route) }
+            Self.record("OktaContracts4.Api.V1.Meta.Schemas.Group.Default.Get.route", expected: 2) { Benchmark.consume(OktaContracts4.Api.V1.Meta.Schemas.Group.Default.Get.route) }
             Self.record("OktaContracts4.Api.V1.Meta.Schemas.Group.Default.Create.route", expected: 2) { Benchmark.consume(OktaContracts4.Api.V1.Meta.Schemas.Group.Default.Create.route) }
             Self.record("OktaContracts4.Api.V1.Meta.Schemas.LogStream.List.route", expected: 2) { Benchmark.consume(OktaContracts4.Api.V1.Meta.Schemas.LogStream.List.route) }
             Self.record("OktaContracts4.Api.V1.Meta.Schemas.LogStream.Get.route", expected: 2) { Benchmark.consume(OktaContracts4.Api.V1.Meta.Schemas.LogStream.Get.route) }
@@ -120,16 +126,16 @@
             Self.record("OktaContracts4.Api.V1.Org.Settings.AutoAssignAdminAppSetting.Get.route", expected: 3) {
                 Benchmark.consume(OktaContracts4.Api.V1.Org.Settings.AutoAssignAdminAppSetting.Get.route)
             }
+        }
+
+        @Test
+        func `Routes 3`() {
             Self.record("OktaContracts4.Api.V1.Org.Settings.AutoAssignAdminAppSetting.Create.route", expected: 3) {
                 Benchmark.consume(OktaContracts4.Api.V1.Org.Settings.AutoAssignAdminAppSetting.Create.route)
             }
             Self.record("OktaContracts4.Api.V1.Org.Settings.ClientPrivilegesSetting.Get.route", expected: 3) {
                 Benchmark.consume(OktaContracts4.Api.V1.Org.Settings.ClientPrivilegesSetting.Get.route)
             }
-        }
-
-        @Test
-        func `Routes 3`() {
             Self.record("OktaContracts4.Api.V1.Org.Settings.ClientPrivilegesSetting.Replace.route", expected: 3) {
                 Benchmark.consume(OktaContracts4.Api.V1.Org.Settings.ClientPrivilegesSetting.Replace.route)
             }

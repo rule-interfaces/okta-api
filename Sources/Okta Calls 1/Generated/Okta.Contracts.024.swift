@@ -1,6 +1,7 @@
 public import Form
 public import Form_Macros
 public import HTTP
+import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -74,8 +75,7 @@ extension OktaContracts.API.Oauth2.V1.Clients.Roles.Targets.Catalog.Apps.Replace
         .put
         "oauth2/v1/clients"
         \.clientId
-        "roles"
-        \.roleAssignmentId
+        HTTP.Segment.Value<String>(after: "roles")
         "targets/catalog/apps"
         \.appName
         \.appId
@@ -88,8 +88,7 @@ extension OktaContracts.API.Oauth2.V1.Clients.Roles.Targets.Catalog.Apps.DeleteC
         .delete
         "oauth2/v1/clients"
         \.clientId
-        "roles"
-        \.roleAssignmentId
+        HTTP.Segment.Value<String>(after: "roles")
         "targets/catalog/apps"
         \.appName
         \.appId

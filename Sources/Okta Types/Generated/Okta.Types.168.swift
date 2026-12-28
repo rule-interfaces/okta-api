@@ -17,7 +17,11 @@ extension Okta.OpenIdConnectApplicationSettingsClientKeys.Keys {
     public static var coder: Okta.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true { return .any(try Okta.OAuth2ClientJsonSigningKeyResponse.coder.parse(json: json)) }
+                if json.isObject {
+                    do throws(JSON.Error) {
+                        return .any(try Okta.OAuth2ClientJsonSigningKeyResponse.coder.parse(json: json))
+                    } catch {}
+                }
                 if json.isObject { return .oAuth2ClientJsonEncryptionKeyResponse(try Okta.OAuth2ClientJsonEncryptionKeyResponse.coder.parse(json: json)) }
                 return .other(json)
             },

@@ -20,4 +20,12 @@ extension Okta.Path.Api.V1.IdpsStep.Credentials.CsrsStep.Lifecycle.Publish {
     public func callAsFunction(_ request: [Byte]) async throws(Okta.Failure) -> Okta.IdPKeyCredential {
         try await self.contract.api.v1.idps.credentials.csrs.lifecycle.publish(idpId: self.idpId, idpCsrId: self.idpCsrId, request)
     }
+
+    public func x509CaCert(_ request: [Byte]) async throws(Okta.Failure) -> Okta.IdPKeyCredential {
+        try await self.contract.api.v1.idps.credentials.csrs.lifecycle.publish.x509CaCert(idpId: self.idpId, idpCsrId: self.idpCsrId, request)
+    }
+
+    public func pemFile(_ request: [Byte]) async throws(Okta.Failure) -> Okta.IdPKeyCredential {
+        try await self.contract.api.v1.idps.credentials.csrs.lifecycle.publish.pemFile(idpId: self.idpId, idpCsrId: self.idpCsrId, request)
+    }
 }

@@ -1,6 +1,7 @@
 public import Form
 public import Form_Macros
 public import HTTP
+import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -87,8 +88,7 @@ extension OktaContracts5.Api.V1.Users.Roles.Targets.Catalog.Apps.ReplaceUserIdRo
         .put
         "api/v1/users"
         \.userId
-        "roles"
-        \.roleAssignmentId
+        HTTP.Segment.Value<String>(after: "roles")
         "targets/catalog/apps"
         \.appName
         \.appId
@@ -101,8 +101,7 @@ extension OktaContracts5.Api.V1.Users.Roles.Targets.Catalog.Apps.DeleteUserIdRol
         .delete
         "api/v1/users"
         \.userId
-        "roles"
-        \.roleAssignmentId
+        HTTP.Segment.Value<String>(after: "roles")
         "targets/catalog/apps"
         \.appName
         \.appId

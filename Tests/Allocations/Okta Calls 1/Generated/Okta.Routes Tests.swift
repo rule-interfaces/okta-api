@@ -54,10 +54,10 @@
             Self.record("OktaContracts.API.Oauth2.V1.Clients.Roles.Targets.Catalog.Apps.DeleteClientIdRoleAssignmentIdAppName.route", expected: 4) {
                 Benchmark.consume(OktaContracts.API.Oauth2.V1.Clients.Roles.Targets.Catalog.Apps.DeleteClientIdRoleAssignmentIdAppName.route)
             }
-            Self.record("OktaContracts.API.Oauth2.V1.Clients.Roles.Targets.Catalog.Apps.ReplaceClientIdRoleAssignmentIdAppNameAppId.route", expected: 4) {
+            Self.record("OktaContracts.API.Oauth2.V1.Clients.Roles.Targets.Catalog.Apps.ReplaceClientIdRoleAssignmentIdAppNameAppId.route", expected: 3) {
                 Benchmark.consume(OktaContracts.API.Oauth2.V1.Clients.Roles.Targets.Catalog.Apps.ReplaceClientIdRoleAssignmentIdAppNameAppId.route)
             }
-            Self.record("OktaContracts.API.Oauth2.V1.Clients.Roles.Targets.Catalog.Apps.DeleteClientIdRoleAssignmentIdAppNameAppId.route", expected: 4) {
+            Self.record("OktaContracts.API.Oauth2.V1.Clients.Roles.Targets.Catalog.Apps.DeleteClientIdRoleAssignmentIdAppNameAppId.route", expected: 3) {
                 Benchmark.consume(OktaContracts.API.Oauth2.V1.Clients.Roles.Targets.Catalog.Apps.DeleteClientIdRoleAssignmentIdAppNameAppId.route)
             }
             Self.record("OktaContracts.API.Oauth2.V1.Clients.Roles.Targets.Groups.List.route", expected: 4) { Benchmark.consume(OktaContracts.API.Oauth2.V1.Clients.Roles.Targets.Groups.List.route) }

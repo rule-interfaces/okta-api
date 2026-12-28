@@ -37,6 +37,12 @@
             Self.record("OktaContracts1.Api.V1.Apps.Credentials.Csrs.Lifecycle.Publish.Run.route", expected: 4) {
                 Benchmark.consume(OktaContracts1.Api.V1.Apps.Credentials.Csrs.Lifecycle.Publish.Run.route)
             }
+            Self.record("OktaContracts1.Api.V1.Apps.Credentials.Csrs.Lifecycle.Publish.PkixCert.route", expected: 4) {
+                Benchmark.consume(OktaContracts1.Api.V1.Apps.Credentials.Csrs.Lifecycle.Publish.PkixCert.route)
+            }
+            Self.record("OktaContracts1.Api.V1.Apps.Credentials.Csrs.Lifecycle.Publish.PemFile.route", expected: 4) {
+                Benchmark.consume(OktaContracts1.Api.V1.Apps.Credentials.Csrs.Lifecycle.Publish.PemFile.route)
+            }
             Self.record("OktaContracts1.Api.V1.Apps.Credentials.Csrs.List.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Apps.Credentials.Csrs.List.route) }
             Self.record("OktaContracts1.Api.V1.Apps.Credentials.Csrs.Create.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Apps.Credentials.Csrs.Create.route) }
             Self.record("OktaContracts1.Api.V1.Apps.Credentials.Csrs.Get.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Apps.Credentials.Csrs.Get.route) }
@@ -68,12 +74,12 @@
             Self.record("OktaContracts1.Api.V1.Apps.Features.List.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Apps.Features.List.route) }
             Self.record("OktaContracts1.Api.V1.Apps.Features.Get.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Apps.Features.Get.route) }
             Self.record("OktaContracts1.Api.V1.Apps.Features.Replace.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Apps.Features.Replace.route) }
-            Self.record("OktaContracts1.Api.V1.Apps.FederatedClaims.List.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Apps.FederatedClaims.List.route) }
-            Self.record("OktaContracts1.Api.V1.Apps.FederatedClaims.Create.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Apps.FederatedClaims.Create.route) }
         }
 
         @Test
         func `Routes 2`() {
+            Self.record("OktaContracts1.Api.V1.Apps.FederatedClaims.List.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Apps.FederatedClaims.List.route) }
+            Self.record("OktaContracts1.Api.V1.Apps.FederatedClaims.Create.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Apps.FederatedClaims.Create.route) }
             Self.record("OktaContracts1.Api.V1.Apps.FederatedClaims.Get.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Apps.FederatedClaims.Get.route) }
             Self.record("OktaContracts1.Api.V1.Apps.FederatedClaims.Replace.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Apps.FederatedClaims.Replace.route) }
             Self.record("OktaContracts1.Api.V1.Apps.FederatedClaims.Delete.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Apps.FederatedClaims.Delete.route) }
@@ -119,17 +125,17 @@
             Self.record("OktaContracts1.Api.V1.Authenticators.Aaguids.Create.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Authenticators.Aaguids.Create.route) }
             Self.record("OktaContracts1.Api.V1.Authenticators.Aaguids.Get.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Authenticators.Aaguids.Get.route) }
             Self.record("OktaContracts1.Api.V1.Authenticators.Aaguids.Replace.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Authenticators.Aaguids.Replace.route) }
-            Self.record("OktaContracts1.Api.V1.Authenticators.Aaguids.Update.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Authenticators.Aaguids.Update.route) }
+            Self.record("OktaContracts1.Api.V1.Authenticators.Aaguids.Update.route", expected: 4) { Benchmark.consume(OktaContracts1.Api.V1.Authenticators.Aaguids.Update.route) }
             Self.record("OktaContracts1.Api.V1.Authenticators.Aaguids.Delete.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Authenticators.Aaguids.Delete.route) }
             Self.record("OktaContracts1.Api.V1.Authenticators.Lifecycle.Activate.Run.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Authenticators.Lifecycle.Activate.Run.route) }
-            Self.record("OktaContracts1.Api.V1.Authenticators.Lifecycle.Deactivate.Run.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Authenticators.Lifecycle.Deactivate.Run.route) }
-            Self.record("OktaContracts1.Api.V1.Authenticators.Methods.Lifecycle.Activate.Run.route", expected: 4) {
-                Benchmark.consume(OktaContracts1.Api.V1.Authenticators.Methods.Lifecycle.Activate.Run.route)
-            }
         }
 
         @Test
         func `Routes 3`() {
+            Self.record("OktaContracts1.Api.V1.Authenticators.Lifecycle.Deactivate.Run.route", expected: 3) { Benchmark.consume(OktaContracts1.Api.V1.Authenticators.Lifecycle.Deactivate.Run.route) }
+            Self.record("OktaContracts1.Api.V1.Authenticators.Methods.Lifecycle.Activate.Run.route", expected: 4) {
+                Benchmark.consume(OktaContracts1.Api.V1.Authenticators.Methods.Lifecycle.Activate.Run.route)
+            }
             Self.record("OktaContracts1.Api.V1.Authenticators.Methods.Lifecycle.Deactivate.Run.route", expected: 4) {
                 Benchmark.consume(OktaContracts1.Api.V1.Authenticators.Methods.Lifecycle.Deactivate.Run.route)
             }
