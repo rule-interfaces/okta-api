@@ -1,25 +1,26 @@
 public import Okta_Calls_1
 import Okta_Contracts_5
 public import Okta_Types
-public import Okta_Types_2
 
-extension Okta.Path.Api.V1.UsersStep.RolesStep {
-    public struct GovernanceStep: Sendable {
+extension Okta.Path.Api.V1.UsersStep.RolesStep.Targets {
+    public struct Group: Sendable {
         package let contract: OktaContracts.API
         package let userId: String
         package let roleAssignmentId: String
-        package let grantId: String
+        package let groupId: String
     }
 }
 
-extension Okta.Path.Api.V1.UsersStep.RolesStep {
-    public func governance(_ grantId: String) -> Okta.Path.Api.V1.UsersStep.RolesStep.GovernanceStep {
-        .init(contract: contract, userId: userId, roleAssignmentId: roleAssignmentId, grantId: grantId)
-    }
+extension Okta.Path.Api.V1.UsersStep.RolesStep.Targets {
+    public func group(_ groupId: String) -> Okta.Path.Api.V1.UsersStep.RolesStep.Targets.Group { .init(contract: contract, userId: userId, roleAssignmentId: roleAssignmentId, groupId: groupId) }
 }
 
-extension Okta.Path.Api.V1.UsersStep.RolesStep.GovernanceStep {
-    public func get() async throws(Okta.Failure) -> Okta.RoleGovernanceSource {
-        try await self.contract.api.v1.users.roles.governance.get(userId: self.userId, roleAssignmentId: self.roleAssignmentId, grantId: self.grantId)
+extension Okta.Path.Api.V1.UsersStep.RolesStep.Targets.Group {
+    public func replace() async throws(Okta.Failure) {
+        try await self.contract.api.v1.users.roles.targets.groups.replace(userId: self.userId, roleAssignmentId: self.roleAssignmentId, groupId: self.groupId)
+    }
+
+    public func delete() async throws(Okta.Failure) {
+        try await self.contract.api.v1.users.roles.targets.groups.delete(userId: self.userId, roleAssignmentId: self.roleAssignmentId, groupId: self.groupId)
     }
 }

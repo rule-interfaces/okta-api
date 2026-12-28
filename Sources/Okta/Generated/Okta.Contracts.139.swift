@@ -1,35 +1,24 @@
 public import Okta_Calls_1
-public import Okta_Contracts_5
+import Okta_Contracts_5
 public import Okta_Types
+public import Okta_Types_2
 
-extension Okta.Path.Api.V1 {
-    public struct SecurityEventsProvidersStep: Sendable {
+extension Okta.Path.Api.V1.RolesStep {
+    public struct SubscriptionsStep: Sendable {
         package let contract: OktaContracts.API
-        package let securityEventProviderId: String
+        package let roleRef: String
+        package let notificationType: String
     }
 }
 
-extension Okta.Path.Api.V1 {
-    public func securityEventsProviders(_ securityEventProviderId: String) -> Okta.Path.Api.V1.SecurityEventsProvidersStep {
-        .init(contract: contract, securityEventProviderId: securityEventProviderId)
-    }
+extension Okta.Path.Api.V1.RolesStep {
+    public func subscriptions(_ notificationType: String) -> Okta.Path.Api.V1.RolesStep.SubscriptionsStep { .init(contract: contract, roleRef: roleRef, notificationType: notificationType) }
 }
 
-extension Okta.Path.Api.V1.SecurityEventsProvidersStep {
-    public func get() async throws(Okta.Failure) -> Okta.SecurityEventsProviderResponse {
-        try await self.contract.api.v1.securityEventsProviders.get(securityEventProviderId: self.securityEventProviderId)
-    }
+extension Okta.Path.Api.V1.RolesStep.SubscriptionsStep {
+    public func get() async throws(Okta.Failure) -> Okta.Subscription { try await self.contract.api.v1.roles.subscriptions.get(roleRef: self.roleRef, notificationType: self.notificationType) }
 
-    public func replace(
-        name: String,
-        settings: OktaContracts5.Api.V1.SecurityEventsProviders.Request.Replace.Settings,
-        type: String
-    ) async throws(Okta.Failure) -> Okta.SecurityEventsProviderResponse {
-        try await self.contract.api.v1.securityEventsProviders.replace(
-            securityEventProviderId: self.securityEventProviderId,
-            OktaContracts5.Api.V1.SecurityEventsProviders.Request.Replace(name: name, settings: settings, type: type)
-        )
-    }
+    public func subscribe() async throws(Okta.Failure) { try await self.contract.api.v1.roles.subscriptions.subscribe(roleRef: self.roleRef, notificationType: self.notificationType) }
 
-    public func delete() async throws(Okta.Failure) { try await self.contract.api.v1.securityEventsProviders.delete(securityEventProviderId: self.securityEventProviderId) }
+    public func unsubscribe() async throws(Okta.Failure) { try await self.contract.api.v1.roles.subscriptions.unsubscribe(roleRef: self.roleRef, notificationType: self.notificationType) }
 }

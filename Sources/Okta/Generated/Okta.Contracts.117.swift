@@ -1,28 +1,23 @@
 public import Okta_Calls_1
-public import Okta_Contracts_4
+import Okta_Contracts_4
 public import Okta_Types
+public import Okta_Types_1
 
 extension Okta.Path.Api.V1 {
-    public struct PoliciesStep: Sendable {
+    public struct MappingsStep: Sendable {
         package let contract: OktaContracts.API
-        package let policyId: String
+        package let mappingId: String
     }
 }
 
 extension Okta.Path.Api.V1 {
-    public func policies(_ policyId: String) -> Okta.Path.Api.V1.PoliciesStep { .init(contract: contract, policyId: policyId) }
+    public func mappings(_ mappingId: String) -> Okta.Path.Api.V1.MappingsStep { .init(contract: contract, mappingId: mappingId) }
 }
 
-extension Okta.Path.Api.V1.PoliciesStep {
-    public func get(expand: String? = nil) async throws(Okta.Failure) -> OktaContracts4.Api.V1.Policies.Reply.Get {
-        try await self.contract.api.v1.policies.get(policyId: self.policyId, OktaContracts4.Api.V1.Policies.Request.GetQuery(expand: expand))
+extension Okta.Path.Api.V1.MappingsStep {
+    public func get() async throws(Okta.Failure) -> Okta.ProfileMapping { try await self.contract.api.v1.mappings.get(mappingId: self.mappingId) }
+
+    public func update(properties: Okta.ProfileMappingProperty) async throws(Okta.Failure) -> Okta.ProfileMapping {
+        try await self.contract.api.v1.mappings.update(mappingId: self.mappingId, OktaContracts4.Api.V1.Mappings.Request.Update(properties: properties))
     }
-
-    public func replace(_ request: OktaContracts4.Api.V1.Policies.Request.ReplaceBody) async throws(Okta.Failure) -> OktaContracts4.Api.V1.Policies.Reply.Replace {
-        try await self.contract.api.v1.policies.replace(policyId: self.policyId, request)
-    }
-
-    public func delete() async throws(Okta.Failure) { try await self.contract.api.v1.policies.delete(policyId: self.policyId) }
-
-    public func clone() async throws(Okta.Failure) -> OktaContracts4.Api.V1.Policies.Reply.Clone { try await self.contract.api.v1.policies.clone(policyId: self.policyId) }
 }

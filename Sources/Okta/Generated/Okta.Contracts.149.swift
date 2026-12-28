@@ -4,18 +4,18 @@ public import Okta_Types
 public import Okta_Types_2
 
 extension Okta.Path.Api.V1.TelephonyProvidersStep.Lifecycle {
-    public struct Deactivate: Sendable {
+    public struct Activate: Sendable {
         package let contract: OktaContracts.API
         package let customTelephonyProviderId: String
     }
 }
 
 extension Okta.Path.Api.V1.TelephonyProvidersStep.Lifecycle {
-    public var deactivate: Okta.Path.Api.V1.TelephonyProvidersStep.Lifecycle.Deactivate { .init(contract: contract, customTelephonyProviderId: customTelephonyProviderId) }
+    public var activate: Okta.Path.Api.V1.TelephonyProvidersStep.Lifecycle.Activate { .init(contract: contract, customTelephonyProviderId: customTelephonyProviderId) }
 }
 
-extension Okta.Path.Api.V1.TelephonyProvidersStep.Lifecycle.Deactivate {
+extension Okta.Path.Api.V1.TelephonyProvidersStep.Lifecycle.Activate {
     public func callAsFunction() async throws(Okta.Failure) -> Okta.CustomTelephonyProviderCredentialResponse {
-        try await self.contract.api.v1.telephonyProviders.lifecycle.deactivate(customTelephonyProviderId: self.customTelephonyProviderId)
+        try await self.contract.api.v1.telephonyProviders.lifecycle.activate(customTelephonyProviderId: self.customTelephonyProviderId)
     }
 }

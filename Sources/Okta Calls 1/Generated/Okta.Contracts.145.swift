@@ -38,7 +38,7 @@ extension Okta.Path.Api.V1.Org {
         links: Okta.OrgGeneralSettingLinks? = nil
     ) async throws(Okta.Failure) -> Okta.OrgSetting {
         try await self.contract.api.v1.org.create(
-            OktaContracts4.Api.V1.Org.Request.Create(
+            Self.createRequest(
                 address1: address1,
                 address2: address2,
                 city: city,
@@ -58,6 +58,49 @@ extension Okta.Path.Api.V1.Org {
                 website: website,
                 links: links
             )
+        )
+    }
+
+    @inline(never)
+    private static func createRequest(
+        address1: String? = nil,
+        address2: String? = nil,
+        city: String? = nil,
+        companyName: String? = nil,
+        country: String? = nil,
+        created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        endUserSupportHelpUrl: String? = nil,
+        expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        id: String? = nil,
+        lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        phoneNumber: String? = nil,
+        postalCode: String? = nil,
+        state: String? = nil,
+        status: OktaContracts4.Api.V1.Org.Request.Create.Status? = nil,
+        subdomain: String? = nil,
+        supportPhoneNumber: String? = nil,
+        website: String? = nil,
+        links: Okta.OrgGeneralSettingLinks? = nil
+    ) -> OktaContracts4.Api.V1.Org.Request.Create {
+        OktaContracts4.Api.V1.Org.Request.Create(
+            address1: address1,
+            address2: address2,
+            city: city,
+            companyName: companyName,
+            country: country,
+            created: created,
+            endUserSupportHelpUrl: endUserSupportHelpUrl,
+            expiresAt: expiresAt,
+            id: id,
+            lastUpdated: lastUpdated,
+            phoneNumber: phoneNumber,
+            postalCode: postalCode,
+            state: state,
+            status: status,
+            subdomain: subdomain,
+            supportPhoneNumber: supportPhoneNumber,
+            website: website,
+            links: links
         )
     }
 
@@ -82,7 +125,7 @@ extension Okta.Path.Api.V1.Org {
         links: Okta.OrgGeneralSettingLinks? = nil
     ) async throws(Okta.Failure) -> Okta.OrgSetting {
         try await self.contract.api.v1.org.replace(
-            OktaContracts4.Api.V1.Org.Request.Replace(
+            Self.replaceRequest(
                 address1: address1,
                 address2: address2,
                 city: city,
@@ -102,6 +145,49 @@ extension Okta.Path.Api.V1.Org {
                 website: website,
                 links: links
             )
+        )
+    }
+
+    @inline(never)
+    private static func replaceRequest(
+        address1: String? = nil,
+        address2: String? = nil,
+        city: String? = nil,
+        companyName: String? = nil,
+        country: String? = nil,
+        created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        endUserSupportHelpUrl: String? = nil,
+        expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        id: String? = nil,
+        lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        phoneNumber: String? = nil,
+        postalCode: String? = nil,
+        state: String? = nil,
+        status: OktaContracts4.Api.V1.Org.Request.Replace.Status? = nil,
+        subdomain: String? = nil,
+        supportPhoneNumber: String? = nil,
+        website: String? = nil,
+        links: Okta.OrgGeneralSettingLinks? = nil
+    ) -> OktaContracts4.Api.V1.Org.Request.Replace {
+        OktaContracts4.Api.V1.Org.Request.Replace(
+            address1: address1,
+            address2: address2,
+            city: city,
+            companyName: companyName,
+            country: country,
+            created: created,
+            endUserSupportHelpUrl: endUserSupportHelpUrl,
+            expiresAt: expiresAt,
+            id: id,
+            lastUpdated: lastUpdated,
+            phoneNumber: phoneNumber,
+            postalCode: postalCode,
+            state: state,
+            status: status,
+            subdomain: subdomain,
+            supportPhoneNumber: supportPhoneNumber,
+            website: website,
+            links: links
         )
     }
 }

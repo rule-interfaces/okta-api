@@ -4,18 +4,21 @@ public import Okta_Types
 public import Okta_Types_1
 
 extension Okta.Path.Api.V1.UsersStep.Lifecycle {
-    public struct Reactivate: Sendable {
+    public struct ExpirePasswordWithTempPassword: Sendable {
         package let contract: OktaContracts.API
         package let userId: String
     }
 }
 
 extension Okta.Path.Api.V1.UsersStep.Lifecycle {
-    public var reactivate: Okta.Path.Api.V1.UsersStep.Lifecycle.Reactivate { .init(contract: contract, userId: userId) }
+    public var expirePasswordWithTempPassword: Okta.Path.Api.V1.UsersStep.Lifecycle.ExpirePasswordWithTempPassword { .init(contract: contract, userId: userId) }
 }
 
-extension Okta.Path.Api.V1.UsersStep.Lifecycle.Reactivate {
-    public func callAsFunction(sendEmail: Bool? = nil) async throws(Okta.Failure) -> Okta.UserActivationToken {
-        try await self.contract.api.v1.users.lifecycle.reactivate(userId: self.userId, OktaContracts5.Api.V1.Users.Lifecycle.Reactivate.RequestValues.CallAsFunctionQuery(sendEmail: sendEmail))
+extension Okta.Path.Api.V1.UsersStep.Lifecycle.ExpirePasswordWithTempPassword {
+    public func callAsFunction(revokeSessions: Bool? = nil) async throws(Okta.Failure) -> Okta.TempPassword2 {
+        try await self.contract.api.v1.users.lifecycle.expirePasswordWithTempPassword(
+            userId: self.userId,
+            OktaContracts5.Api.V1.Users.Lifecycle.ExpirePasswordWithTempPassword.RequestValues.CallAsFunctionQuery(revokeSessions: revokeSessions)
+        )
     }
 }

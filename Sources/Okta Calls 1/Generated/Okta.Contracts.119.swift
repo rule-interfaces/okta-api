@@ -38,7 +38,7 @@ extension Okta.Path.Api.V1.Idps {
         links: OktaContracts4.Api.V1.Idps.Request.Create.Links? = nil
     ) async throws(Okta.Failure) -> Okta.IdentityProvider {
         try await self.contract.api.v1.idps.create(
-            OktaContracts4.Api.V1.Idps.Request.Create(
+            Self.createRequest(
                 created: created,
                 id: id,
                 issuerMode: issuerMode,
@@ -51,6 +51,35 @@ extension Okta.Path.Api.V1.Idps {
                 type: type,
                 links: links
             )
+        )
+    }
+
+    @inline(never)
+    private static func createRequest(
+        created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        id: String? = nil,
+        issuerMode: OktaContracts4.Api.V1.Idps.Request.Create.IssuerMode? = nil,
+        lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        name: String? = nil,
+        policy: Okta.IdentityProviderPolicy? = nil,
+        properties: Okta.IdentityProviderProperties? = nil,
+        protocol: OktaContracts4.Api.V1.Idps.Request.Create.ProtocolValue? = nil,
+        status: OktaContracts4.Api.V1.Idps.Request.Create.Status? = nil,
+        type: OktaContracts4.Api.V1.Idps.Request.Create.TypeValue? = nil,
+        links: OktaContracts4.Api.V1.Idps.Request.Create.Links? = nil
+    ) -> OktaContracts4.Api.V1.Idps.Request.Create {
+        OktaContracts4.Api.V1.Idps.Request.Create(
+            created: created,
+            id: id,
+            issuerMode: issuerMode,
+            lastUpdated: lastUpdated,
+            name: name,
+            policy: policy,
+            properties: properties,
+            protocol: `protocol`,
+            status: status,
+            type: type,
+            links: links
         )
     }
 }

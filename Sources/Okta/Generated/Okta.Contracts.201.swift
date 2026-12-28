@@ -1,23 +1,24 @@
 public import Okta_Calls_1
-public import Okta_Contracts_5
+import Okta_Contracts_5
 public import Okta_Types
+public import Okta_Types_2
 
 extension Okta.Path.Api.V1.UsersStep {
-    public struct RolesStep: Sendable {
+    public struct GrantsStep: Sendable {
         package let contract: OktaContracts.API
         package let userId: String
-        package let roleAssignmentId: String
+        package let grantId: String
     }
 }
 
 extension Okta.Path.Api.V1.UsersStep {
-    public func roles(_ roleAssignmentId: String) -> Okta.Path.Api.V1.UsersStep.RolesStep { .init(contract: contract, userId: userId, roleAssignmentId: roleAssignmentId) }
+    public func grants(_ grantId: String) -> Okta.Path.Api.V1.UsersStep.GrantsStep { .init(contract: contract, userId: userId, grantId: grantId) }
 }
 
-extension Okta.Path.Api.V1.UsersStep.RolesStep {
-    public func get() async throws(Okta.Failure) -> OktaContracts5.Api.V1.Users.Roles.Reply.Get {
-        try await self.contract.api.v1.users.roles.get(userId: self.userId, roleAssignmentId: self.roleAssignmentId)
+extension Okta.Path.Api.V1.UsersStep.GrantsStep {
+    public func get(expand: String? = nil) async throws(Okta.Failure) -> Okta.OAuth2ScopeConsentGrant {
+        try await self.contract.api.v1.users.grants.get(userId: self.userId, grantId: self.grantId, OktaContracts5.Api.V1.Users.Grants.Request.GetQuery(expand: expand))
     }
 
-    public func delete() async throws(Okta.Failure) { try await self.contract.api.v1.users.roles.delete(userId: self.userId, roleAssignmentId: self.roleAssignmentId) }
+    public func delete() async throws(Okta.Failure) { try await self.contract.api.v1.users.grants.delete(userId: self.userId, grantId: self.grantId) }
 }
