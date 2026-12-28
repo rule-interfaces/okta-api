@@ -5,70 +5,22 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RegistrationInlineHookSSRData: Hashable, Sendable, JSON.Coded {
-        @Named("eventType")
-        public var eventType: String?
-        @Named("requestType")
-        public var requestType: Okta.RegistrationInlineHookSSRData.RequestType?
-        public var source: String?
-        @Named("cloudEventVersion")
-        public var cloudEventVersion: String?
-        @Named("contentType")
-        public var contentType: String?
-        @Named("eventId")
-        public var eventId: String?
-        @Named("eventTime")
-        public var eventTime: String?
-        @Named("eventTypeVersion")
-        public var eventTypeVersion: String?
-        public var data: Okta.RegistrationInlineHookSSRData.Data?
+    public struct TelephonyRequestData: Hashable, Sendable, JSON.Coded {
+        public var context: Okta.TelephonyRequestData.Context?
+        @Named("messageProfile")
+        public var messageProfile: Okta.TelephonyRequestData.MessageProfile?
+        @Named("userProfile")
+        public var userProfile: Okta.TelephonyRequestData.UserProfile?
 
-        public init(
-            eventType: String? = nil,
-            requestType: Okta.RegistrationInlineHookSSRData.RequestType? = nil,
-            source: String? = nil,
-            cloudEventVersion: String? = nil,
-            contentType: String? = nil,
-            eventId: String? = nil,
-            eventTime: String? = nil,
-            eventTypeVersion: String? = nil,
-            data: Okta.RegistrationInlineHookSSRData.Data? = nil
-        ) {
-            self.eventType = eventType
-            self.requestType = requestType
-            self.source = source
-            self.cloudEventVersion = cloudEventVersion
-            self.contentType = contentType
-            self.eventId = eventId
-            self.eventTime = eventTime
-            self.eventTypeVersion = eventTypeVersion
-            self.data = data
+        public init(context: Okta.TelephonyRequestData.Context? = nil, messageProfile: Okta.TelephonyRequestData.MessageProfile? = nil, userProfile: Okta.TelephonyRequestData.UserProfile? = nil) {
+            self.context = context
+            self.messageProfile = messageProfile
+            self.userProfile = userProfile
         }
     }
 }
 
-extension Okta.RegistrationInlineHookSSRData.RequestType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "progressive.profile": .progressiveProfile
-            case "self.service.registration": .selfServiceRegistration
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .progressiveProfile: "progressive.profile"
-        case .selfServiceRegistration: "self.service.registration"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.RegistrationInlineHookSSRData.Data {
+extension Okta.TelephonyRequestData {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Context: Hashable, Sendable, JSON.Coded {
         public var request: Okta.InlineHookRequestObject?
@@ -79,26 +31,48 @@ extension Okta.RegistrationInlineHookSSRData.Data {
     }
 }
 
-extension Okta.RegistrationInlineHookSSRData {
-    public enum RequestType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case progressiveProfile
-        case selfServiceRegistration
-        case other(String)
+extension Okta.TelephonyRequestData {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct MessageProfile: Hashable, Sendable, JSON.Coded {
+        @Named("msgTemplate")
+        public var msgTemplate: String?
+        @Named("phoneNumber")
+        public var phoneNumber: String?
+        @Named("otpExpires")
+        public var otpExpires: String?
+        @Named("deliveryChannel")
+        public var deliveryChannel: String?
+        @Named("otpCode")
+        public var otpCode: String?
+        public var locale: String?
+
+        public init(msgTemplate: String? = nil, phoneNumber: String? = nil, otpExpires: String? = nil, deliveryChannel: String? = nil, otpCode: String? = nil, locale: String? = nil) {
+            self.msgTemplate = msgTemplate
+            self.phoneNumber = phoneNumber
+            self.otpExpires = otpExpires
+            self.deliveryChannel = deliveryChannel
+            self.otpCode = otpCode
+            self.locale = locale
+        }
     }
 }
 
-extension Okta.RegistrationInlineHookSSRData {
+extension Okta.TelephonyRequestData {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Data: Hashable, Sendable, JSON.Coded {
-        public var context: Okta.RegistrationInlineHookSSRData.Data.Context?
-        public var action: String?
-        @Named("userProfile")
-        public var userProfile: JSON?
+    public struct UserProfile: Hashable, Sendable, JSON.Coded {
+        @Named("firstName")
+        public var firstName: String?
+        @Named("lastName")
+        public var lastName: String?
+        public var login: String?
+        @Named("userId")
+        public var userId: String?
 
-        public init(context: Okta.RegistrationInlineHookSSRData.Data.Context? = nil, action: String? = nil, userProfile: JSON? = nil) {
-            self.context = context
-            self.action = action
-            self.userProfile = userProfile
+        public init(firstName: String? = nil, lastName: String? = nil, login: String? = nil, userId: String? = nil) {
+            self.firstName = firstName
+            self.lastName = lastName
+            self.login = login
+            self.userId = userId
         }
     }
 }

@@ -3,34 +3,28 @@ public import Okta_Types
 public import Okta_Types_1
 
 extension Okta.Path.WebauthnRegistration.Api.V1 {
-    public struct Activate: Sendable {
+    public struct Enroll: Sendable {
         package let contract: OktaContracts.API
     }
 }
 
 extension Okta.Path.WebauthnRegistration.Api.V1 {
-    public var activate: Okta.Path.WebauthnRegistration.Api.V1.Activate { .init(contract: contract) }
+    public var enroll: Okta.Path.WebauthnRegistration.Api.V1.Enroll { .init(contract: contract) }
 }
 
-extension Okta.Path.WebauthnRegistration.Api.V1.Activate {
+extension Okta.Path.WebauthnRegistration.Api.V1.Enroll {
     public func callAsFunction(
-        credResponses: [Okta.WebAuthnCredResponse]? = nil,
+        enrollmentRpIds: [String]? = nil,
         fulfillmentProvider: String? = nil,
-        pinResponseJwe: String? = nil,
-        serial: String? = nil,
         userId: String? = nil,
-        version: String? = nil,
-        yubicoSigningJwks: [Okta.ECKeyJWK]? = nil
-    ) async throws(Okta.Failure) -> Okta.EnrollmentActivationResponse {
-        try await self.contract.webauthnRegistration.api.v1.activate(
-            OktaContracts.API.WebauthnRegistration.Api.V1.Activate.RequestValues.CallAsFunction(
-                credResponses: credResponses,
+        yubicoTransportKeyJwk: Okta.ECKeyJWK? = nil
+    ) async throws(Okta.Failure) -> Okta.EnrollmentInitializationResponse {
+        try await self.contract.webauthnRegistration.api.v1.enroll(
+            OktaContracts.API.WebauthnRegistration.Api.V1.Enroll.RequestValues.CallAsFunction(
+                enrollmentRpIds: enrollmentRpIds,
                 fulfillmentProvider: fulfillmentProvider,
-                pinResponseJwe: pinResponseJwe,
-                serial: serial,
                 userId: userId,
-                version: version,
-                yubicoSigningJwks: yubicoSigningJwks
+                yubicoTransportKeyJwk: yubicoTransportKeyJwk
             )
         )
     }

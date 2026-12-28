@@ -1,25 +1,52 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogIpDetails: Hashable, Sendable, JSON.Coded {
-        @Named("asNumber")
-        public var asNumber: Int64?
-        @Named("asOrg")
-        public var asOrg: String?
-        public var domain: String?
-        @Named("ipServiceCategories")
-        public var ipServiceCategories: [Okta.LogIpServiceCategory]?
-        public var isp: String?
+    public struct LogUserBehavior: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var name: String?
+        public var result: Okta.LogUserBehavior.Result?
 
-        public init(asNumber: Int64? = nil, asOrg: String? = nil, domain: String? = nil, ipServiceCategories: [Okta.LogIpServiceCategory]? = nil, isp: String? = nil) {
-            self.asNumber = asNumber
-            self.asOrg = asOrg
-            self.domain = domain
-            self.ipServiceCategories = ipServiceCategories
-            self.isp = isp
+        public init(id: String? = nil, name: String? = nil, result: Okta.LogUserBehavior.Result? = nil) {
+            self.id = id
+            self.name = name
+            self.result = result
         }
+    }
+}
+
+extension Okta.LogUserBehavior.Result {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "UNKNOWN": .unknown
+            case "POSITIVE": .positive
+            case "NEGATIVE": .negative
+            case "BAD_REQUEST": .badRequest
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .unknown: "UNKNOWN"
+        case .positive: "POSITIVE"
+        case .negative: "NEGATIVE"
+        case .badRequest: "BAD_REQUEST"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.LogUserBehavior {
+    public enum Result: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case unknown
+        case positive
+        case negative
+        case badRequest
+        case other(String)
     }
 }

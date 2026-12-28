@@ -1,27 +1,22 @@
 public import Okta_Calls_1
-public import Okta_Contracts_4
+import Okta_Contracts_4
 public import Okta_Types
+public import Okta_Types_2
 
 extension Okta.Path.Api.V1.PoliciesStep {
-    public struct Rules: Sendable {
+    public struct MappingsStep: Sendable {
         package let contract: OktaContracts.API
         package let policyId: String
+        package let mappingId: String
     }
 }
 
 extension Okta.Path.Api.V1.PoliciesStep {
-    public var rules: Okta.Path.Api.V1.PoliciesStep.Rules { .init(contract: contract, policyId: policyId) }
+    public func mappings(_ mappingId: String) -> Okta.Path.Api.V1.PoliciesStep.MappingsStep { .init(contract: contract, policyId: policyId, mappingId: mappingId) }
 }
 
-extension Okta.Path.Api.V1.PoliciesStep.Rules {
-    public func list(limit: String? = nil) async throws(Okta.Failure) -> [OktaContracts4.Api.V1.Policies.Rules.Reply.List] {
-        try await self.contract.api.v1.policies.rules.list(policyId: self.policyId, OktaContracts4.Api.V1.Policies.Rules.Request.ListQuery(limit: limit))
-    }
+extension Okta.Path.Api.V1.PoliciesStep.MappingsStep {
+    public func get() async throws(Okta.Failure) -> Okta.PolicyMapping { try await self.contract.api.v1.policies.mappings.get(policyId: self.policyId, mappingId: self.mappingId) }
 
-    public func create(
-        _ query: OktaContracts4.Api.V1.Policies.Rules.Request.CreateQuery,
-        _ request: OktaContracts4.Api.V1.Policies.Rules.Request.CreateBody
-    ) async throws(Okta.Failure) -> OktaContracts4.Api.V1.Policies.Rules.Reply.Create {
-        try await self.contract.api.v1.policies.rules.create(policyId: self.policyId, query, request)
-    }
+    public func delete() async throws(Okta.Failure) { try await self.contract.api.v1.policies.mappings.delete(policyId: self.policyId, mappingId: self.mappingId) }
 }

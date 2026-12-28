@@ -4,15 +4,13 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OAuthClientSecretLinks: Hashable, Sendable, JSON.Coded {
-        public var activate: Okta.HrefObjectActivateLink?
-        public var deactivate: Okta.HrefObjectDeactivateLink?
-        public var delete: Okta.HrefObjectDeleteLink?
+    public struct CSRLinks: Hashable, Sendable, JSON.Coded {
+        public var publish: Okta.HrefCsrPublishLink?
+        public var `self`: Okta.HrefCsrSelfLink?
 
-        public init(activate: Okta.HrefObjectActivateLink? = nil, deactivate: Okta.HrefObjectDeactivateLink? = nil, delete: Okta.HrefObjectDeleteLink? = nil) {
-            self.activate = activate
-            self.deactivate = deactivate
-            self.delete = delete
+        public init(publish: Okta.HrefCsrPublishLink? = nil, self _self: Okta.HrefCsrSelfLink? = nil) {
+            self.publish = publish
+            self.`self` = _self
         }
     }
 }

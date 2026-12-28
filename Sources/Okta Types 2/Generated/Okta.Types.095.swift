@@ -5,7 +5,7 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TelephonyRequestExecute: Hashable, Sendable, JSON.Coded {
+    public struct PasswordImportRequestExecute: Hashable, Sendable, JSON.Coded {
         @Named("cloudEventVersion")
         public var cloudEventVersion: String?
         @Named("contentType")
@@ -16,11 +16,9 @@ extension Okta {
         public var eventTime: String?
         @Named("eventTypeVersion")
         public var eventTypeVersion: String?
-        public var data: Okta.TelephonyRequestData?
+        public var data: Okta.PasswordImportRequestData?
         @Named("eventType")
         public var eventType: String?
-        @Named("requestType")
-        public var requestType: String?
         public var source: String?
 
         public init(
@@ -29,9 +27,8 @@ extension Okta {
             eventId: String? = nil,
             eventTime: String? = nil,
             eventTypeVersion: String? = nil,
-            data: Okta.TelephonyRequestData? = nil,
+            data: Okta.PasswordImportRequestData? = nil,
             eventType: String? = nil,
-            requestType: String? = nil,
             source: String? = nil
         ) {
             self.cloudEventVersion = cloudEventVersion
@@ -41,7 +38,6 @@ extension Okta {
             self.eventTypeVersion = eventTypeVersion
             self.data = data
             self.eventType = eventType
-            self.requestType = requestType
             self.source = source
         }
     }

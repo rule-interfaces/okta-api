@@ -5,69 +5,43 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SchemeApplicationCredentials: Hashable, Sendable, JSON.Coded {
-        public var signing: Okta.ApplicationCredentialsSigning?
-        @Named("userNameTemplate")
-        public var userNameTemplate: Okta.ApplicationCredentialsUsernameTemplate?
-        public var password: Okta.PasswordCredential?
-        @Named("revealPassword")
-        public var revealPassword: Bool?
-        public var scheme: Okta.SchemeApplicationCredentials.Scheme?
-        @Named("userName")
-        public var userName: String?
+    public struct ApplicationLinks: Hashable, Sendable, JSON.Coded {
+        @Named("accessPolicy")
+        public var accessPolicy: Okta.AccessPolicyLink?
+        public var activate: Okta.HrefObjectActivateLink?
+        @Named("appLinks")
+        public var appLinks: [Okta.HrefObject]?
+        public var deactivate: Okta.HrefObjectDeactivateLink?
+        public var groups: Okta.GroupsLink?
+        public var help: Okta.HelpLink?
+        public var logo: [Okta.HrefObject]?
+        public var metadata: Okta.MetadataLink?
+        public var `self`: Okta.HrefObjectSelfLink?
+        public var users: Okta.UsersLink?
 
+        @inline(never)
         public init(
-            signing: Okta.ApplicationCredentialsSigning? = nil,
-            userNameTemplate: Okta.ApplicationCredentialsUsernameTemplate? = nil,
-            password: Okta.PasswordCredential? = nil,
-            revealPassword: Bool? = nil,
-            scheme: Okta.SchemeApplicationCredentials.Scheme? = nil,
-            userName: String? = nil
+            accessPolicy: Okta.AccessPolicyLink? = nil,
+            activate: Okta.HrefObjectActivateLink? = nil,
+            appLinks: [Okta.HrefObject]? = nil,
+            deactivate: Okta.HrefObjectDeactivateLink? = nil,
+            groups: Okta.GroupsLink? = nil,
+            help: Okta.HelpLink? = nil,
+            logo: [Okta.HrefObject]? = nil,
+            metadata: Okta.MetadataLink? = nil,
+            self _self: Okta.HrefObjectSelfLink? = nil,
+            users: Okta.UsersLink? = nil
         ) {
-            self.signing = signing
-            self.userNameTemplate = userNameTemplate
-            self.password = password
-            self.revealPassword = revealPassword
-            self.scheme = scheme
-            self.userName = userName
+            self.accessPolicy = accessPolicy
+            self.activate = activate
+            self.appLinks = appLinks
+            self.deactivate = deactivate
+            self.groups = groups
+            self.help = help
+            self.logo = logo
+            self.metadata = metadata
+            self.`self` = _self
+            self.users = users
         }
-    }
-}
-
-extension Okta.SchemeApplicationCredentials.Scheme {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "ADMIN_SETS_CREDENTIALS": .adminSetsCredentials
-            case "EDIT_PASSWORD_ONLY": .editPasswordOnly
-            case "EDIT_USERNAME_AND_PASSWORD": .editUsernameAndPassword
-            case "EXTERNAL_PASSWORD_SYNC": .externalPasswordSync
-            case "SHARED_USERNAME_AND_PASSWORD": .sharedUsernameAndPassword
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .adminSetsCredentials: "ADMIN_SETS_CREDENTIALS"
-        case .editPasswordOnly: "EDIT_PASSWORD_ONLY"
-        case .editUsernameAndPassword: "EDIT_USERNAME_AND_PASSWORD"
-        case .externalPasswordSync: "EXTERNAL_PASSWORD_SYNC"
-        case .sharedUsernameAndPassword: "SHARED_USERNAME_AND_PASSWORD"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.SchemeApplicationCredentials {
-    public enum Scheme: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case adminSetsCredentials
-        case editPasswordOnly
-        case editUsernameAndPassword
-        case externalPasswordSync
-        case sharedUsernameAndPassword
-        case other(String)
     }
 }

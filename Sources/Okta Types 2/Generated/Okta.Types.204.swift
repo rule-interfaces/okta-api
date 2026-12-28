@@ -4,13 +4,13 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PolicyAccountLinkFilter: Hashable, Sendable, JSON.Coded {
-        public var groups: Okta.PolicyAccountLinkFilterGroups?
-        public var users: Okta.PolicyAccountLinkFilterUsers?
+    public struct LinksSelfAndRoles: Hashable, Sendable, JSON.Coded {
+        public var `self`: Okta.HrefObjectSelfLink?
+        public var roles: Okta.HrefObjectRoleLink?
 
-        public init(groups: Okta.PolicyAccountLinkFilterGroups? = nil, users: Okta.PolicyAccountLinkFilterUsers? = nil) {
-            self.groups = groups
-            self.users = users
+        public init(self _self: Okta.HrefObjectSelfLink? = nil, roles: Okta.HrefObjectRoleLink? = nil) {
+            self.`self` = _self
+            self.roles = roles
         }
     }
 }

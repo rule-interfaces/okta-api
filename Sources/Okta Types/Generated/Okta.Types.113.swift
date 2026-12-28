@@ -9,16 +9,16 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserFactorTokenSoftwareTOTP: Hashable, Sendable, JSON.Coded {
+    public struct UserFactorU2F: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("factorType")
         public var factorType: JSON?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var profile: Okta.UserFactorTokenProfile?
-        public var provider: Okta.UserFactorTokenSoftwareTOTP.Provider?
-        public var status: Okta.UserFactorTokenSoftwareTOTP.Status?
+        public var profile: Okta.UserFactorU2FProfile?
+        public var provider: String?
+        public var status: Okta.UserFactorU2F.Status?
         @Named("vendorName")
         public var vendorName: String?
         @Named("_embedded")
@@ -26,14 +26,15 @@ extension Okta {
         @Named("_links")
         public var links: Okta.UserFactorLinks?
 
+        @inline(never)
         public init(
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             factorType: JSON? = nil,
             id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            profile: Okta.UserFactorTokenProfile? = nil,
-            provider: Okta.UserFactorTokenSoftwareTOTP.Provider? = nil,
-            status: Okta.UserFactorTokenSoftwareTOTP.Status? = nil,
+            profile: Okta.UserFactorU2FProfile? = nil,
+            provider: String? = nil,
+            status: Okta.UserFactorU2F.Status? = nil,
             vendorName: String? = nil,
             embedded: [String: JSON]? = nil,
             links: Okta.UserFactorLinks? = nil
@@ -52,28 +53,7 @@ extension Okta {
     }
 }
 
-extension Okta.UserFactorTokenSoftwareTOTP.Provider {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "OKTA": .okta
-            case "GOOGLE": .google
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .okta: "OKTA"
-        case .google: "GOOGLE"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.UserFactorTokenSoftwareTOTP.Status {
+extension Okta.UserFactorU2F.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -104,15 +84,7 @@ extension Okta.UserFactorTokenSoftwareTOTP.Status {
     }
 }
 
-extension Okta.UserFactorTokenSoftwareTOTP {
-    public enum Provider: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case okta
-        case google
-        case other(String)
-    }
-}
-
-extension Okta.UserFactorTokenSoftwareTOTP {
+extension Okta.UserFactorU2F {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case disabled

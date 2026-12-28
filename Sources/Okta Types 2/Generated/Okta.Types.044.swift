@@ -28,6 +28,7 @@ extension Okta {
         @Named("_links")
         public var links: Okta.AuthServerLinks?
 
+        @inline(never)
         public init(
             accessTokenEncryptedResponseAlgorithm: Okta.AuthorizationServer.AccessTokenEncryptedResponseAlgorithm? = nil,
             audiences: [String]? = nil,

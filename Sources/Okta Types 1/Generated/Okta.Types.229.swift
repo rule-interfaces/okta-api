@@ -4,14 +4,22 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserFactorCallProfile: Hashable, Sendable, JSON.Coded {
-        @Named("phoneExtension")
-        public var phoneExtension: String?
+    public struct UserFactorEmailProfile: Hashable, Sendable, JSON.Coded {
+        public var email: String?
+
+        public init(email: String? = nil) {
+            self.email = email
+        }
+    }
+}
+
+extension Okta {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct UserFactorSMSProfile: Hashable, Sendable, JSON.Coded {
         @Named("phoneNumber")
         public var phoneNumber: String?
 
-        public init(phoneExtension: String? = nil, phoneNumber: String? = nil) {
-            self.phoneExtension = phoneExtension
+        public init(phoneNumber: String? = nil) {
             self.phoneNumber = phoneNumber
         }
     }

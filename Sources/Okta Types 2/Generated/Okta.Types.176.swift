@@ -1,18 +1,15 @@
-public import Coder
 import Coder_Macros
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RegistrationInlineHookPPData: Hashable, Sendable, JSON.Coded {
+    public struct RegistrationInlineHookSSRData: Hashable, Sendable, JSON.Coded {
         @Named("eventType")
         public var eventType: String?
         @Named("requestType")
-        public var requestType: Okta.RegistrationInlineHookPPData.RequestType?
+        public var requestType: Okta.RegistrationInlineHookSSRData.RequestType?
         public var source: String?
         @Named("cloudEventVersion")
         public var cloudEventVersion: String?
@@ -24,18 +21,18 @@ extension Okta {
         public var eventTime: String?
         @Named("eventTypeVersion")
         public var eventTypeVersion: String?
-        public var data: Okta.RegistrationInlineHookPPData.Data?
+        public var data: Okta.RegistrationInlineHookSSRData.Data?
 
         public init(
             eventType: String? = nil,
-            requestType: Okta.RegistrationInlineHookPPData.RequestType? = nil,
+            requestType: Okta.RegistrationInlineHookSSRData.RequestType? = nil,
             source: String? = nil,
             cloudEventVersion: String? = nil,
             contentType: String? = nil,
             eventId: String? = nil,
             eventTime: String? = nil,
             eventTypeVersion: String? = nil,
-            data: Okta.RegistrationInlineHookPPData.Data? = nil
+            data: Okta.RegistrationInlineHookSSRData.Data? = nil
         ) {
             self.eventType = eventType
             self.requestType = requestType
@@ -50,7 +47,7 @@ extension Okta {
     }
 }
 
-extension Okta.RegistrationInlineHookPPData.RequestType {
+extension Okta.RegistrationInlineHookSSRData.RequestType {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -71,57 +68,18 @@ extension Okta.RegistrationInlineHookPPData.RequestType {
     }
 }
 
-extension Okta.RegistrationInlineHookPPData.Data.Context.User {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Links: Hashable, Sendable, JSON.Coded {
-        public var groups: Okta.HrefObject?
-        public var factors: Okta.HrefObject?
-
-        public init(groups: Okta.HrefObject? = nil, factors: Okta.HrefObject? = nil) {
-            self.groups = groups
-            self.factors = factors
-        }
-    }
-}
-
-extension Okta.RegistrationInlineHookPPData.Data.Context {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct User: Hashable, Sendable, JSON.Coded {
-        @Named("passwordChanged")
-        public var passwordChanged: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("_links")
-        public var links: Okta.RegistrationInlineHookPPData.Data.Context.User.Links?
-        public var profile: JSON?
-        public var id: String?
-
-        public init(
-            passwordChanged: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            links: Okta.RegistrationInlineHookPPData.Data.Context.User.Links? = nil,
-            profile: JSON? = nil,
-            id: String? = nil
-        ) {
-            self.passwordChanged = passwordChanged
-            self.links = links
-            self.profile = profile
-            self.id = id
-        }
-    }
-}
-
-extension Okta.RegistrationInlineHookPPData.Data {
+extension Okta.RegistrationInlineHookSSRData.Data {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Context: Hashable, Sendable, JSON.Coded {
         public var request: Okta.InlineHookRequestObject?
-        public var user: Okta.RegistrationInlineHookPPData.Data.Context.User?
 
-        public init(request: Okta.InlineHookRequestObject? = nil, user: Okta.RegistrationInlineHookPPData.Data.Context.User? = nil) {
+        public init(request: Okta.InlineHookRequestObject? = nil) {
             self.request = request
-            self.user = user
         }
     }
 }
 
-extension Okta.RegistrationInlineHookPPData {
+extension Okta.RegistrationInlineHookSSRData {
     public enum RequestType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case progressiveProfile
         case selfServiceRegistration
@@ -129,18 +87,18 @@ extension Okta.RegistrationInlineHookPPData {
     }
 }
 
-extension Okta.RegistrationInlineHookPPData {
+extension Okta.RegistrationInlineHookSSRData {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Data: Hashable, Sendable, JSON.Coded {
-        public var context: Okta.RegistrationInlineHookPPData.Data.Context?
+        public var context: Okta.RegistrationInlineHookSSRData.Data.Context?
         public var action: String?
-        @Named("userProfileUpdate")
-        public var userProfileUpdate: JSON?
+        @Named("userProfile")
+        public var userProfile: JSON?
 
-        public init(context: Okta.RegistrationInlineHookPPData.Data.Context? = nil, action: String? = nil, userProfileUpdate: JSON? = nil) {
+        public init(context: Okta.RegistrationInlineHookSSRData.Data.Context? = nil, action: String? = nil, userProfile: JSON? = nil) {
             self.context = context
             self.action = action
-            self.userProfileUpdate = userProfileUpdate
+            self.userProfile = userProfile
         }
     }
 }

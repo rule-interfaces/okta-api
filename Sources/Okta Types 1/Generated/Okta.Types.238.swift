@@ -3,13 +3,22 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RoleGovernanceResource: Hashable, Sendable, JSON.Coded {
-        public var label: String?
-        public var resource: String?
+    public struct HrefObjectGovernanceResourcesLink: Hashable, Sendable, JSON.Coded {
+        public var href: String
+        public var hints: Okta.HrefHints?
+        public var name: String?
+        public var templated: Bool?
+        public var type: String?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(label: String? = nil, resource: String? = nil) {
-            self.label = label
-            self.resource = resource
+        public init(href: String, hints: Okta.HrefHints? = nil, name: String? = nil, templated: Bool? = nil, type: String? = nil, additional: [String: JSON] = [:]) {
+            self.href = href
+            self.hints = hints
+            self.name = name
+            self.templated = templated
+            self.type = type
+            self.additional = additional
         }
     }
 }

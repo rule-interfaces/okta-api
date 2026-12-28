@@ -201,6 +201,7 @@ extension OktaContracts5.Api.V1.Users.Request {
         public var realmId: String?
         public var type: OktaContracts5.Api.V1.Users.Request.Create.TypeValue?
 
+        @inline(never)
         public init(
             profile: Okta.UserProfile,
             credentials: Okta.UserCredentialsWritable? = nil,
@@ -258,6 +259,7 @@ extension OktaContracts5.Api.V1.Users.Request {
         public var realmId: String?
         public var type: OktaContracts5.Api.V1.Users.Request.Update.TypeValue?
 
+        @inline(never)
         public init(credentials: Okta.UserCredentials? = nil, profile: Okta.UserProfile? = nil, realmId: String? = nil, type: OktaContracts5.Api.V1.Users.Request.Update.TypeValue? = nil) {
             self.credentials = credentials
             self.profile = profile
@@ -297,6 +299,7 @@ extension OktaContracts5.Api.V1.Users.Request {
         public var realmId: String?
         public var type: OktaContracts5.Api.V1.Users.Request.Replace.TypeValue?
 
+        @inline(never)
         public init(credentials: Okta.UserCredentials? = nil, profile: Okta.UserProfile? = nil, realmId: String? = nil, type: OktaContracts5.Api.V1.Users.Request.Replace.TypeValue? = nil) {
             self.credentials = credentials
             self.profile = profile

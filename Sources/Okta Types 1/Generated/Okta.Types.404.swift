@@ -1,17 +1,13 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BySkipCountAuthenticatorGracePeriod: Hashable, Sendable, JSON.Coded {
-        public var type: String?
-        @Named("skipCount")
-        public var skipCount: Int64?
+    public struct PasswordDictionary: Hashable, Sendable, JSON.Coded {
+        public var common: Okta.PasswordDictionaryCommon?
 
-        public init(type: String? = nil, skipCount: Int64? = nil) {
-            self.type = type
-            self.skipCount = skipCount
+        public init(common: Okta.PasswordDictionaryCommon? = nil) {
+            self.common = common
         }
     }
 }

@@ -1,90 +1,43 @@
-public import Coder
 import Coder_Macros
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Okta_Types_1
 public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrgSetting: Hashable, Sendable, JSON.Coded {
-        public var address1: String?
-        public var address2: String?
-        public var city: String?
-        @Named("companyName")
-        public var companyName: String?
-        public var country: String?
-        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("endUserSupportHelpURL")
-        public var endUserSupportHelpUrl: String?
-        @Named("expiresAt")
-        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var id: String?
-        @Named("lastUpdated")
-        public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("phoneNumber")
-        public var phoneNumber: String?
-        @Named("postalCode")
-        public var postalCode: String?
-        public var state: String?
-        public var status: Okta.OrgSetting.Status?
-        public var subdomain: String?
-        @Named("supportPhoneNumber")
-        public var supportPhoneNumber: String?
-        public var website: String?
-        @Named("_links")
-        public var links: Okta.OrgGeneralSettingLinks?
+    public struct SimulatePolicyEvaluations: Hashable, Sendable, JSON.Coded {
+        public var evaluated: Okta.SimulatePolicyEvaluations.Evaluated?
+        @Named("policyType")
+        public var policyType: [Okta.SimulatePolicyEvaluations.PolicyType]?
+        public var result: Okta.SimulatePolicyResult?
+        public var status: Okta.SimulatePolicyEvaluations.Status?
+        public var undefined: Okta.SimulatePolicyEvaluations.Undefined?
 
         public init(
-            address1: String? = nil,
-            address2: String? = nil,
-            city: String? = nil,
-            companyName: String? = nil,
-            country: String? = nil,
-            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            endUserSupportHelpUrl: String? = nil,
-            expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            id: String? = nil,
-            lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            phoneNumber: String? = nil,
-            postalCode: String? = nil,
-            state: String? = nil,
-            status: Okta.OrgSetting.Status? = nil,
-            subdomain: String? = nil,
-            supportPhoneNumber: String? = nil,
-            website: String? = nil,
-            links: Okta.OrgGeneralSettingLinks? = nil
+            evaluated: Okta.SimulatePolicyEvaluations.Evaluated? = nil,
+            policyType: [Okta.SimulatePolicyEvaluations.PolicyType]? = nil,
+            result: Okta.SimulatePolicyResult? = nil,
+            status: Okta.SimulatePolicyEvaluations.Status? = nil,
+            undefined: Okta.SimulatePolicyEvaluations.Undefined? = nil
         ) {
-            self.address1 = address1
-            self.address2 = address2
-            self.city = city
-            self.companyName = companyName
-            self.country = country
-            self.created = created
-            self.endUserSupportHelpUrl = endUserSupportHelpUrl
-            self.expiresAt = expiresAt
-            self.id = id
-            self.lastUpdated = lastUpdated
-            self.phoneNumber = phoneNumber
-            self.postalCode = postalCode
-            self.state = state
+            self.evaluated = evaluated
+            self.policyType = policyType
+            self.result = result
             self.status = status
-            self.subdomain = subdomain
-            self.supportPhoneNumber = supportPhoneNumber
-            self.website = website
-            self.links = links
+            self.undefined = undefined
         }
     }
 }
 
-extension Okta.OrgSetting.Status {
+extension Okta.SimulatePolicyEvaluations.PolicyType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ACTIVE": .active
-            case "INACTIVE": .inactive
+            case "ACCESS_POLICY": .accessPolicy
+            case "MFA_ENROLL": .mfaEnroll
+            case "OKTA_SIGN_ON": .oktaSignOn
+            case "PROFILE_ENROLLMENT": .profileEnrollment
             default: .other(rawValue)
             }
     }
@@ -93,17 +46,75 @@ extension Okta.OrgSetting.Status {
 
     public var description: String {
         switch self {
-        case .active: "ACTIVE"
-        case .inactive: "INACTIVE"
+        case .accessPolicy: "ACCESS_POLICY"
+        case .mfaEnroll: "MFA_ENROLL"
+        case .oktaSignOn: "OKTA_SIGN_ON"
+        case .profileEnrollment: "PROFILE_ENROLLMENT"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.OrgSetting {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case active
-        case inactive
+extension Okta.SimulatePolicyEvaluations.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "MATCH": .match
+            case "NOT_MATCH": .notMatch
+            case "UNDEFINED": .undefined
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .match: "MATCH"
+        case .notMatch: "NOT_MATCH"
+        case .undefined: "UNDEFINED"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.SimulatePolicyEvaluations {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Evaluated: Hashable, Sendable, JSON.Coded {
+        public var policies: [Okta.SimulateResultPoliciesItems]?
+
+        public init(policies: [Okta.SimulateResultPoliciesItems]? = nil) {
+            self.policies = policies
+        }
+    }
+}
+
+extension Okta.SimulatePolicyEvaluations {
+    public enum PolicyType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case accessPolicy
+        case mfaEnroll
+        case oktaSignOn
+        case profileEnrollment
         case other(String)
+    }
+}
+
+extension Okta.SimulatePolicyEvaluations {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case match
+        case notMatch
+        case undefined
+        case other(String)
+    }
+}
+
+extension Okta.SimulatePolicyEvaluations {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Undefined: Hashable, Sendable, JSON.Coded {
+        public var policies: [Okta.SimulateResultPoliciesItems]?
+
+        public init(policies: [Okta.SimulateResultPoliciesItems]? = nil) {
+            self.policies = policies
+        }
     }
 }

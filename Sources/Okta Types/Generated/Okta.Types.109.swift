@@ -9,16 +9,16 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserFactorCall: Hashable, Sendable, JSON.Coded {
+    public struct UserFactorEmail: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("factorType")
         public var factorType: JSON?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var profile: Okta.UserFactorCallProfile?
+        public var profile: Okta.UserFactorEmailProfile?
         public var provider: String?
-        public var status: Okta.UserFactorCall.Status?
+        public var status: Okta.UserFactorEmail.Status?
         @Named("vendorName")
         public var vendorName: String?
         @Named("_embedded")
@@ -26,14 +26,15 @@ extension Okta {
         @Named("_links")
         public var links: Okta.UserFactorLinks?
 
+        @inline(never)
         public init(
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             factorType: JSON? = nil,
             id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            profile: Okta.UserFactorCallProfile? = nil,
+            profile: Okta.UserFactorEmailProfile? = nil,
             provider: String? = nil,
-            status: Okta.UserFactorCall.Status? = nil,
+            status: Okta.UserFactorEmail.Status? = nil,
             vendorName: String? = nil,
             embedded: [String: JSON]? = nil,
             links: Okta.UserFactorLinks? = nil
@@ -52,7 +53,7 @@ extension Okta {
     }
 }
 
-extension Okta.UserFactorCall.Status {
+extension Okta.UserFactorEmail.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -83,7 +84,7 @@ extension Okta.UserFactorCall.Status {
     }
 }
 
-extension Okta.UserFactorCall {
+extension Okta.UserFactorEmail {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case disabled

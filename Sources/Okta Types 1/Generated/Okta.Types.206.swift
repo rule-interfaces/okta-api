@@ -3,21 +3,21 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PostAuthSessionFailureActionsObject: Hashable, Sendable, JSON.Coded {
-        public var action: Okta.PostAuthSessionFailureActionsObject.Action?
+    public struct EntityRiskPolicyRuleActionsObject: Hashable, Sendable, JSON.Coded {
+        public var action: Okta.EntityRiskPolicyRuleActionsObject.Action?
 
-        public init(action: Okta.PostAuthSessionFailureActionsObject.Action? = nil) {
+        public init(action: Okta.EntityRiskPolicyRuleActionsObject.Action? = nil) {
             self.action = action
         }
     }
 }
 
-extension Okta.PostAuthSessionFailureActionsObject.Action {
+extension Okta.EntityRiskPolicyRuleActionsObject.Action {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "RUN_WORKFLOW": .runWorkflow
-            case "TERMINATE_SESSION": .terminateSession
+            case "TERMINATE_ALL_SESSIONS": .terminateAllSessions
             default: .other(rawValue)
             }
     }
@@ -27,16 +27,16 @@ extension Okta.PostAuthSessionFailureActionsObject.Action {
     public var description: String {
         switch self {
         case .runWorkflow: "RUN_WORKFLOW"
-        case .terminateSession: "TERMINATE_SESSION"
+        case .terminateAllSessions: "TERMINATE_ALL_SESSIONS"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.PostAuthSessionFailureActionsObject {
+extension Okta.EntityRiskPolicyRuleActionsObject {
     public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case runWorkflow
-        case terminateSession
+        case terminateAllSessions
         case other(String)
     }
 }

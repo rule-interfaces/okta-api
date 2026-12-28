@@ -5,30 +5,30 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrgOktaCommunicationSetting: Hashable, Sendable, JSON.Coded {
-        @Named("optOutEmailUsers")
-        public var optOutEmailUsers: Bool?
+    public struct OrgPreferences: Hashable, Sendable, JSON.Coded {
+        @Named("showEndUserFooter")
+        public var showEndUserFooter: Bool?
         @Named("_links")
-        public var links: Okta.OrgOktaCommunicationSetting.Links?
+        public var links: Okta.OrgPreferences.Links?
 
-        public init(optOutEmailUsers: Bool? = nil, links: Okta.OrgOktaCommunicationSetting.Links? = nil) {
-            self.optOutEmailUsers = optOutEmailUsers
+        public init(showEndUserFooter: Bool? = nil, links: Okta.OrgPreferences.Links? = nil) {
+            self.showEndUserFooter = showEndUserFooter
             self.links = links
         }
     }
 }
 
-extension Okta.OrgOktaCommunicationSetting {
+extension Okta.OrgPreferences {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Links: Hashable, Sendable, JSON.Coded {
-        @Named("optIn")
-        public var optIn: Okta.HrefObject?
-        @Named("optOut")
-        public var optOut: Okta.HrefObject?
+        @Named("hideEndUserFooter")
+        public var hideEndUserFooter: Okta.HrefObject?
+        @Named("showEndUserFooter")
+        public var showEndUserFooter: Okta.HrefObject?
 
-        public init(optIn: Okta.HrefObject? = nil, optOut: Okta.HrefObject? = nil) {
-            self.optIn = optIn
-            self.optOut = optOut
+        public init(hideEndUserFooter: Okta.HrefObject? = nil, showEndUserFooter: Okta.HrefObject? = nil) {
+            self.hideEndUserFooter = hideEndUserFooter
+            self.showEndUserFooter = showEndUserFooter
         }
     }
 }

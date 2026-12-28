@@ -1,27 +1,30 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AppAndInstanceConditionEvaluatorAppOrInstance: Hashable, Sendable, JSON.Coded {
+    public struct DeviceContextProvider: Hashable, Sendable, JSON.Coded {
+        public var key: Okta.DeviceContextProvider.Key
         public var id: String?
-        public var name: String?
-        public var type: Okta.AppAndInstanceConditionEvaluatorAppOrInstance.TypeValue?
+        @Named("userIdentification")
+        public var userIdentification: Okta.DeviceContextProvider.UserIdentification?
 
-        public init(id: String? = nil, name: String? = nil, type: Okta.AppAndInstanceConditionEvaluatorAppOrInstance.TypeValue? = nil) {
+        public init(key: Okta.DeviceContextProvider.Key, id: String? = nil, userIdentification: Okta.DeviceContextProvider.UserIdentification? = nil) {
+            self.key = key
             self.id = id
-            self.name = name
-            self.type = type
+            self.userIdentification = userIdentification
         }
     }
 }
 
-extension Okta.AppAndInstanceConditionEvaluatorAppOrInstance.TypeValue {
+extension Okta.DeviceContextProvider.Key {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "APP": .app
-            case "APP_TYPE": .appType
+            case "OKTA_VERIFY": .oktaVerify
+            case "CHROME_DEVICE_TRUST": .chromeDeviceTrust
+            case "DEVICE_POSTURE_IDP": .devicePostureIdp
             default: .other(rawValue)
             }
     }
@@ -30,17 +33,48 @@ extension Okta.AppAndInstanceConditionEvaluatorAppOrInstance.TypeValue {
 
     public var description: String {
         switch self {
-        case .app: "APP"
-        case .appType: "APP_TYPE"
+        case .oktaVerify: "OKTA_VERIFY"
+        case .chromeDeviceTrust: "CHROME_DEVICE_TRUST"
+        case .devicePostureIdp: "DEVICE_POSTURE_IDP"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.AppAndInstanceConditionEvaluatorAppOrInstance {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case app
-        case appType
+extension Okta.DeviceContextProvider.UserIdentification {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ALLOW": .allow
+            case "IGNORE": .ignore
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .allow: "ALLOW"
+        case .ignore: "IGNORE"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.DeviceContextProvider {
+    public enum Key: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case oktaVerify
+        case chromeDeviceTrust
+        case devicePostureIdp
+        case other(String)
+    }
+}
+
+extension Okta.DeviceContextProvider {
+    public enum UserIdentification: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case allow
+        case ignore
         case other(String)
     }
 }

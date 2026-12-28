@@ -37,7 +37,7 @@ extension Okta.Path.Api.V1.AuthorizationServersStep {
     ) async throws(Okta.Failure) -> Okta.AuthorizationServer {
         try await self.contract.api.v1.authorizationServers.replace(
             authServerId: self.authServerId,
-            Self.replaceRequest(
+            OktaContracts2.Api.V1.AuthorizationServers.Request.Replace(
                 accessTokenEncryptedResponseAlgorithm: accessTokenEncryptedResponseAlgorithm,
                 audiences: audiences,
                 created: created,
@@ -53,41 +53,6 @@ extension Okta.Path.Api.V1.AuthorizationServersStep {
                 status: status,
                 links: links
             )
-        )
-    }
-
-    @inline(never)
-    private static func replaceRequest(
-        accessTokenEncryptedResponseAlgorithm: OktaContracts2.Api.V1.AuthorizationServers.Request.Replace.AccessTokenEncryptedResponseAlgorithm? = nil,
-        audiences: [String]? = nil,
-        created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        credentials: Okta.AuthorizationServerCredentials? = nil,
-        description: String? = nil,
-        id: String? = nil,
-        issuer: String? = nil,
-        issuerMode: String? = nil,
-        jwks: Okta.ResourceServerJsonWebKeys? = nil,
-        jwksUri: String? = nil,
-        lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        name: String? = nil,
-        status: OktaContracts2.Api.V1.AuthorizationServers.Request.Replace.Status? = nil,
-        links: Okta.AuthServerLinks? = nil
-    ) -> OktaContracts2.Api.V1.AuthorizationServers.Request.Replace {
-        OktaContracts2.Api.V1.AuthorizationServers.Request.Replace(
-            accessTokenEncryptedResponseAlgorithm: accessTokenEncryptedResponseAlgorithm,
-            audiences: audiences,
-            created: created,
-            credentials: credentials,
-            description: description,
-            id: id,
-            issuer: issuer,
-            issuerMode: issuerMode,
-            jwks: jwks,
-            jwksUri: jwksUri,
-            lastUpdated: lastUpdated,
-            name: name,
-            status: status,
-            links: links
         )
     }
 

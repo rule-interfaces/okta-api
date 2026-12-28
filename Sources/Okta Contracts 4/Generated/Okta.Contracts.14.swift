@@ -120,6 +120,7 @@ extension OktaContracts4.Api.V1.Idps.Request {
         @Named("_links")
         public var links: OktaContracts4.Api.V1.Idps.Request.Create.Links?
 
+        @inline(never)
         public init(
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             id: String? = nil,
@@ -166,6 +167,7 @@ extension OktaContracts4.Api.V1.Idps.Request {
         @Named("_links")
         public var links: OktaContracts4.Api.V1.Idps.Request.Replace.Links?
 
+        @inline(never)
         public init(
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             id: String? = nil,
@@ -443,6 +445,7 @@ extension OktaContracts4.Api.V1.Idps.Request.Create {
         @Rest
         public var additional: [String: JSON]
 
+        @inline(never)
         public init(
             self _self: Okta.HrefObjectSelfLink? = nil,
             acs: Okta.HrefObject? = nil,
@@ -683,6 +686,7 @@ extension OktaContracts4.Api.V1.Idps.Request.Replace {
         @Rest
         public var additional: [String: JSON]
 
+        @inline(never)
         public init(
             self _self: Okta.HrefObjectSelfLink? = nil,
             acs: Okta.HrefObject? = nil,

@@ -3,24 +3,23 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OpenIdConnectApplicationIdpInitiatedLogin: Hashable, Sendable, JSON.Coded {
-        public var mode: Okta.OpenIdConnectApplicationIdpInitiatedLogin.Mode
-        public var defaultScope: [String]?
+    public struct OpenIdConnectApplicationSettingsRefreshToken: Hashable, Sendable, JSON.Coded {
+        public var rotationType: Okta.OpenIdConnectApplicationSettingsRefreshToken.RotationType
+        public var leeway: Int64?
 
-        public init(mode: Okta.OpenIdConnectApplicationIdpInitiatedLogin.Mode, defaultScope: [String]? = nil) {
-            self.mode = mode
-            self.defaultScope = defaultScope
+        public init(rotationType: Okta.OpenIdConnectApplicationSettingsRefreshToken.RotationType, leeway: Int64? = nil) {
+            self.rotationType = rotationType
+            self.leeway = leeway
         }
     }
 }
 
-extension Okta.OpenIdConnectApplicationIdpInitiatedLogin.Mode {
+extension Okta.OpenIdConnectApplicationSettingsRefreshToken.RotationType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "DISABLED": .disabled
-            case "SPEC": .spec
-            case "OKTA": .okta
+            case "ROTATE": .rotate
+            case "STATIC": .`static`
             default: .other(rawValue)
             }
     }
@@ -29,19 +28,17 @@ extension Okta.OpenIdConnectApplicationIdpInitiatedLogin.Mode {
 
     public var description: String {
         switch self {
-        case .disabled: "DISABLED"
-        case .spec: "SPEC"
-        case .okta: "OKTA"
+        case .rotate: "ROTATE"
+        case .`static`: "STATIC"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.OpenIdConnectApplicationIdpInitiatedLogin {
-    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case disabled
-        case spec
-        case okta
+extension Okta.OpenIdConnectApplicationSettingsRefreshToken {
+    public enum RotationType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case rotate
+        case `static`
         case other(String)
     }
 }

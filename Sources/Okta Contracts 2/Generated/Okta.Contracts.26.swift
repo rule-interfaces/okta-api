@@ -127,6 +127,7 @@ extension OktaContracts2.Api.V1.AuthorizationServers.Request {
         @Named("_links")
         public var links: Okta.AuthServerLinks?
 
+        @inline(never)
         public init(
             accessTokenEncryptedResponseAlgorithm: OktaContracts2.Api.V1.AuthorizationServers.Request.Create.AccessTokenEncryptedResponseAlgorithm? = nil,
             audiences: [String]? = nil,
@@ -183,6 +184,7 @@ extension OktaContracts2.Api.V1.AuthorizationServers.Request {
         @Named("_links")
         public var links: Okta.AuthServerLinks?
 
+        @inline(never)
         public init(
             accessTokenEncryptedResponseAlgorithm: OktaContracts2.Api.V1.AuthorizationServers.Request.Replace.AccessTokenEncryptedResponseAlgorithm? = nil,
             audiences: [String]? = nil,

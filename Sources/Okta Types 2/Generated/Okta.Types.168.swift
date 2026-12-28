@@ -4,13 +4,13 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SamlCredentials: Hashable, Sendable, JSON.Coded {
-        public var signing: Okta.SamlSigningCredentials?
-        public var trust: Okta.SamlTrustCredentials?
+    public struct SamlAlgorithms: Hashable, Sendable, JSON.Coded {
+        public var request: Okta.SamlRequestAlgorithm?
+        public var response: Okta.SamlResponseAlgorithm?
 
-        public init(signing: Okta.SamlSigningCredentials? = nil, trust: Okta.SamlTrustCredentials? = nil) {
-            self.signing = signing
-            self.trust = trust
+        public init(request: Okta.SamlRequestAlgorithm? = nil, response: Okta.SamlResponseAlgorithm? = nil) {
+            self.request = request
+            self.response = response
         }
     }
 }

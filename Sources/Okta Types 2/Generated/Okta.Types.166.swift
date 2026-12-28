@@ -5,32 +5,28 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PolicySubject: Hashable, Sendable, JSON.Coded {
-        public var filter: String?
-        @Named("matchAttribute")
-        public var matchAttribute: String?
-        @Named("matchType")
-        public var matchType: Okta.PolicySubject.MatchType?
-        @Named("userNameTemplate")
-        public var userNameTemplate: Okta.PolicyUserNameTemplate?
+    public struct Provisioning: Hashable, Sendable, JSON.Coded {
+        public var action: Okta.Provisioning.Action?
+        public var conditions: Okta.ProvisioningConditions?
+        public var groups: Okta.ProvisioningGroups?
+        @Named("profileMaster")
+        public var profileMaster: Bool?
 
-        public init(filter: String? = nil, matchAttribute: String? = nil, matchType: Okta.PolicySubject.MatchType? = nil, userNameTemplate: Okta.PolicyUserNameTemplate? = nil) {
-            self.filter = filter
-            self.matchAttribute = matchAttribute
-            self.matchType = matchType
-            self.userNameTemplate = userNameTemplate
+        public init(action: Okta.Provisioning.Action? = nil, conditions: Okta.ProvisioningConditions? = nil, groups: Okta.ProvisioningGroups? = nil, profileMaster: Bool? = nil) {
+            self.action = action
+            self.conditions = conditions
+            self.groups = groups
+            self.profileMaster = profileMaster
         }
     }
 }
 
-extension Okta.PolicySubject.MatchType {
+extension Okta.Provisioning.Action {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "CUSTOM_ATTRIBUTE": .customAttribute
-            case "EMAIL": .email
-            case "USERNAME": .username
-            case "USERNAME_OR_EMAIL": .usernameOrEmail
+            case "AUTO": .auto
+            case "DISABLED": .disabled
             default: .other(rawValue)
             }
     }
@@ -39,21 +35,17 @@ extension Okta.PolicySubject.MatchType {
 
     public var description: String {
         switch self {
-        case .customAttribute: "CUSTOM_ATTRIBUTE"
-        case .email: "EMAIL"
-        case .username: "USERNAME"
-        case .usernameOrEmail: "USERNAME_OR_EMAIL"
+        case .auto: "AUTO"
+        case .disabled: "DISABLED"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.PolicySubject {
-    public enum MatchType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case customAttribute
-        case email
-        case username
-        case usernameOrEmail
+extension Okta.Provisioning {
+    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case auto
+        case disabled
         case other(String)
     }
 }

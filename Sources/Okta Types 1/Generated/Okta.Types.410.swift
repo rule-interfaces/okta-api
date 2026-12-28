@@ -1,13 +1,15 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PasswordDictionaryCommon: Hashable, Sendable, JSON.Coded {
-        public var exclude: Bool?
+    public struct PasswordPolicyRecoveryEmailProperties: Hashable, Sendable, JSON.Coded {
+        @Named("recoveryToken")
+        public var recoveryToken: Okta.PasswordPolicyRecoveryEmailRecoveryToken?
 
-        public init(exclude: Bool? = nil) {
-            self.exclude = exclude
+        public init(recoveryToken: Okta.PasswordPolicyRecoveryEmailRecoveryToken? = nil) {
+            self.recoveryToken = recoveryToken
         }
     }
 }

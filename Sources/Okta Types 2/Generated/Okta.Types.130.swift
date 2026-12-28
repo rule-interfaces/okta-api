@@ -5,28 +5,27 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserRiskPutResponse: Hashable, Sendable, JSON.Coded {
-        public var reason: String?
+    public struct UserRiskLevelNone: Hashable, Sendable, JSON.Coded {
         @Named("riskLevel")
-        public var riskLevel: Okta.UserRiskPutResponse.RiskLevel?
+        public var riskLevel: Okta.UserRiskLevelNone.RiskLevel?
         @Named("_links")
-        public var links: Okta.UserRiskPutResponse.Links?
+        public var links: Okta.UserRiskLevelNone.Links?
 
-        public init(reason: String? = nil, riskLevel: Okta.UserRiskPutResponse.RiskLevel? = nil, links: Okta.UserRiskPutResponse.Links? = nil) {
-            self.reason = reason
+        public init(riskLevel: Okta.UserRiskLevelNone.RiskLevel? = nil, links: Okta.UserRiskLevelNone.Links? = nil) {
             self.riskLevel = riskLevel
             self.links = links
         }
     }
 }
 
-extension Okta.UserRiskPutResponse.RiskLevel {
+extension Okta.UserRiskLevelNone.RiskLevel {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "HIGH": .high
             case "LOW": .low
             case "MEDIUM": .medium
+            case "NONE": .none
             default: .other(rawValue)
             }
     }
@@ -38,21 +37,23 @@ extension Okta.UserRiskPutResponse.RiskLevel {
         case .high: "HIGH"
         case .low: "LOW"
         case .medium: "MEDIUM"
+        case .none: "NONE"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.UserRiskPutResponse {
+extension Okta.UserRiskLevelNone {
     public enum RiskLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case high
         case low
         case medium
+        case none
         case other(String)
     }
 }
 
-extension Okta.UserRiskPutResponse {
+extension Okta.UserRiskLevelNone {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Links: Hashable, Sendable, JSON.Coded {
         public var `self`: Okta.HrefObjectSelfLink?

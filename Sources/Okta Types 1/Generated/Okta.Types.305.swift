@@ -3,10 +3,12 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MtlsSsoEndpoint: Hashable, Sendable, JSON.Coded {
+    public struct IDVParEndpoint: Hashable, Sendable, JSON.Coded {
+        public var binding: String?
         public var url: String?
 
-        public init(url: String? = nil) {
+        public init(binding: String? = nil, url: String? = nil) {
+            self.binding = binding
             self.url = url
         }
     }

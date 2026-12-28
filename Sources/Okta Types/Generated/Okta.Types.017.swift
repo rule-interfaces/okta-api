@@ -36,6 +36,7 @@ extension Okta {
         public var credentials: Okta.ApplicationCredentials?
         public var settings: Okta.Saml11ApplicationSettings?
 
+        @inline(never)
         public init(
             label: String,
             signOnMode: Okta.Saml11Application.SignOnMode,

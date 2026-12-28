@@ -5,27 +5,62 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RoleGovernanceResources: Hashable, Sendable, JSON.Coded {
-        public var resources: [Okta.RoleGovernanceResource]?
+    public struct UserRiskPutResponse: Hashable, Sendable, JSON.Coded {
+        public var reason: String?
+        @Named("riskLevel")
+        public var riskLevel: Okta.UserRiskPutResponse.RiskLevel?
         @Named("_links")
-        public var links: Okta.RoleGovernanceResources.Links?
+        public var links: Okta.UserRiskPutResponse.Links?
 
-        public init(resources: [Okta.RoleGovernanceResource]? = nil, links: Okta.RoleGovernanceResources.Links? = nil) {
-            self.resources = resources
+        public init(reason: String? = nil, riskLevel: Okta.UserRiskPutResponse.RiskLevel? = nil, links: Okta.UserRiskPutResponse.Links? = nil) {
+            self.reason = reason
+            self.riskLevel = riskLevel
             self.links = links
         }
     }
 }
 
-extension Okta.RoleGovernanceResources {
+extension Okta.UserRiskPutResponse.RiskLevel {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "HIGH": .high
+            case "LOW": .low
+            case "MEDIUM": .medium
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .high: "HIGH"
+        case .low: "LOW"
+        case .medium: "MEDIUM"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.UserRiskPutResponse {
+    public enum RiskLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case high
+        case low
+        case medium
+        case other(String)
+    }
+}
+
+extension Okta.UserRiskPutResponse {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Links: Hashable, Sendable, JSON.Coded {
         public var `self`: Okta.HrefObjectSelfLink?
-        public var next: Okta.HrefObjectNextLink?
+        public var user: Okta.HrefObjectUserLink?
 
-        public init(self _self: Okta.HrefObjectSelfLink? = nil, next: Okta.HrefObjectNextLink? = nil) {
+        public init(self _self: Okta.HrefObjectSelfLink? = nil, user: Okta.HrefObjectUserLink? = nil) {
             self.`self` = _self
-            self.next = next
+            self.user = user
         }
     }
 }

@@ -5,89 +5,49 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AssuranceMethod: Hashable, Sendable, JSON.Coded {
-        public var type: Okta.AssuranceMethod.TypeValue?
-        public var constraints: [Okta.AccessPolicyConstraints]?
-        @Named("factorMode")
-        public var factorMode: Okta.AssuranceMethod.FactorMode?
-        @Named("inactivityPeriod")
-        public var inactivityPeriod: String?
-        @Named("reauthenticateIn")
-        public var reauthenticateIn: String?
+    public struct PasswordPolicyPasswordSettingsComplexity: Hashable, Sendable, JSON.Coded {
+        public var dictionary: Okta.PasswordDictionary?
+        @Named("excludeAttributes")
+        public var excludeAttributes: [String]?
+        @Named("excludeUsername")
+        public var excludeUsername: Bool?
+        @Named("maxConsecutiveCharacters")
+        public var maxConsecutiveCharacters: Int64?
+        @Named("minLength")
+        public var minLength: Int64?
+        @Named("minLowerCase")
+        public var minLowerCase: Int64?
+        @Named("minNumber")
+        public var minNumber: Int64?
+        @Named("minSymbol")
+        public var minSymbol: Int64?
+        @Named("minUpperCase")
+        public var minUpperCase: Int64?
+        @Named("oelStatement")
+        public var oelStatement: String?
 
         public init(
-            type: Okta.AssuranceMethod.TypeValue? = nil,
-            constraints: [Okta.AccessPolicyConstraints]? = nil,
-            factorMode: Okta.AssuranceMethod.FactorMode? = nil,
-            inactivityPeriod: String? = nil,
-            reauthenticateIn: String? = nil
+            dictionary: Okta.PasswordDictionary? = nil,
+            excludeAttributes: [String]? = nil,
+            excludeUsername: Bool? = nil,
+            maxConsecutiveCharacters: Int64? = nil,
+            minLength: Int64? = nil,
+            minLowerCase: Int64? = nil,
+            minNumber: Int64? = nil,
+            minSymbol: Int64? = nil,
+            minUpperCase: Int64? = nil,
+            oelStatement: String? = nil
         ) {
-            self.type = type
-            self.constraints = constraints
-            self.factorMode = factorMode
-            self.inactivityPeriod = inactivityPeriod
-            self.reauthenticateIn = reauthenticateIn
+            self.dictionary = dictionary
+            self.excludeAttributes = excludeAttributes
+            self.excludeUsername = excludeUsername
+            self.maxConsecutiveCharacters = maxConsecutiveCharacters
+            self.minLength = minLength
+            self.minLowerCase = minLowerCase
+            self.minNumber = minNumber
+            self.minSymbol = minSymbol
+            self.minUpperCase = minUpperCase
+            self.oelStatement = oelStatement
         }
-    }
-}
-
-extension Okta.AssuranceMethod.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "ASSURANCE": .assurance
-            case "AUTH_METHOD_CHAIN": .authMethodChain
-            case "ID_PROOFING": .idProofing
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .assurance: "ASSURANCE"
-        case .authMethodChain: "AUTH_METHOD_CHAIN"
-        case .idProofing: "ID_PROOFING"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.AssuranceMethod.FactorMode {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "1FA": ._1Fa
-            case "2FA": ._2Fa
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case ._1Fa: "1FA"
-        case ._2Fa: "2FA"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.AssuranceMethod {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case assurance
-        case authMethodChain
-        case idProofing
-        case other(String)
-    }
-}
-
-extension Okta.AssuranceMethod {
-    public enum FactorMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case _1Fa
-        case _2Fa
-        case other(String)
     }
 }

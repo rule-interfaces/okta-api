@@ -5,9 +5,9 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BasicApplicationSettings: Hashable, Sendable, JSON.Coded {
+    public struct AutoLoginApplicationSettings: Hashable, Sendable, JSON.Coded {
         @Named("emOptInStatus")
-        public var emOptInStatus: Okta.BasicApplicationSettings.EmOptInStatus?
+        public var emOptInStatus: Okta.AutoLoginApplicationSettings.EmOptInStatus?
         @Named("identityStoreId")
         public var identityStoreId: String?
         @Named("implicitAssignment")
@@ -16,16 +16,17 @@ extension Okta {
         public var inlineHookId: String?
         public var notes: Okta.ApplicationSettingsNotes?
         public var notifications: Okta.ApplicationSettingsNotifications?
-        public var app: Okta.BasicApplicationSettingsApplication?
+        @Named("signOn")
+        public var signOn: Okta.AutoLoginApplicationSettingsSignOn?
 
         public init(
-            emOptInStatus: Okta.BasicApplicationSettings.EmOptInStatus? = nil,
+            emOptInStatus: Okta.AutoLoginApplicationSettings.EmOptInStatus? = nil,
             identityStoreId: String? = nil,
             implicitAssignment: Bool? = nil,
             inlineHookId: String? = nil,
             notes: Okta.ApplicationSettingsNotes? = nil,
             notifications: Okta.ApplicationSettingsNotifications? = nil,
-            app: Okta.BasicApplicationSettingsApplication? = nil
+            signOn: Okta.AutoLoginApplicationSettingsSignOn? = nil
         ) {
             self.emOptInStatus = emOptInStatus
             self.identityStoreId = identityStoreId
@@ -33,12 +34,12 @@ extension Okta {
             self.inlineHookId = inlineHookId
             self.notes = notes
             self.notifications = notifications
-            self.app = app
+            self.signOn = signOn
         }
     }
 }
 
-extension Okta.BasicApplicationSettings.EmOptInStatus {
+extension Okta.AutoLoginApplicationSettings.EmOptInStatus {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -65,7 +66,7 @@ extension Okta.BasicApplicationSettings.EmOptInStatus {
     }
 }
 
-extension Okta.BasicApplicationSettings {
+extension Okta.AutoLoginApplicationSettings {
     public enum EmOptInStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case disabled
         case disabling

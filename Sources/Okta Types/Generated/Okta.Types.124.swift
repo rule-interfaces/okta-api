@@ -9,25 +9,26 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserFactorVerifyResponse: Hashable, Sendable, JSON.Coded {
+    public struct UserFactorVerifyResponseWaiting: Hashable, Sendable, JSON.Coded {
         @Named("expiresAt")
         public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("factorMessage")
         public var factorMessage: String?
         @Named("factorResult")
-        public var factorResult: Okta.UserFactorVerifyResponse.FactorResult?
+        public var factorResult: String?
         public var profile: [String: JSON]?
         @Named("_embedded")
-        public var embedded: [String: JSON]?
+        public var embedded: Okta.UserFactorVerifyResponseWaiting.Embedded?
         @Named("_links")
         public var links: Okta.UserFactorLinks?
 
+        @inline(never)
         public init(
             expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             factorMessage: String? = nil,
-            factorResult: Okta.UserFactorVerifyResponse.FactorResult? = nil,
+            factorResult: String? = nil,
             profile: [String: JSON]? = nil,
-            embedded: [String: JSON]? = nil,
+            embedded: Okta.UserFactorVerifyResponseWaiting.Embedded? = nil,
             links: Okta.UserFactorLinks? = nil
         ) {
             self.expiresAt = expiresAt
@@ -40,52 +41,28 @@ extension Okta {
     }
 }
 
-extension Okta.UserFactorVerifyResponse.FactorResult {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "CHALLENGE": .challenge
-            case "ERROR": .error
-            case "EXPIRED": .expired
-            case "FAILED": .failed
-            case "PASSCODE_REPLAYED": .passcodeReplayed
-            case "REJECTED": .rejected
-            case "SUCCESS": .success
-            case "TIMEOUT": .timeout
-            case "TIME_WINDOW_EXCEEDED": .timeWindowExceeded
-            default: .other(rawValue)
-            }
-    }
+extension Okta.UserFactorVerifyResponseWaiting.Embedded {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Challenge: Hashable, Sendable, JSON.Coded {
+        @Named("correctAnswer")
+        public var correctAnswer: Int64?
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .challenge: "CHALLENGE"
-        case .error: "ERROR"
-        case .expired: "EXPIRED"
-        case .failed: "FAILED"
-        case .passcodeReplayed: "PASSCODE_REPLAYED"
-        case .rejected: "REJECTED"
-        case .success: "SUCCESS"
-        case .timeout: "TIMEOUT"
-        case .timeWindowExceeded: "TIME_WINDOW_EXCEEDED"
-        case .other(let value): value
+        public init(correctAnswer: Int64? = nil) {
+            self.correctAnswer = correctAnswer
         }
     }
 }
 
-extension Okta.UserFactorVerifyResponse {
-    public enum FactorResult: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case challenge
-        case error
-        case expired
-        case failed
-        case passcodeReplayed
-        case rejected
-        case success
-        case timeout
-        case timeWindowExceeded
-        case other(String)
+extension Okta.UserFactorVerifyResponseWaiting {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Embedded: Hashable, Sendable, JSON.Coded {
+        public var challenge: Okta.UserFactorVerifyResponseWaiting.Embedded.Challenge?
+        @Rest
+        public var additional: [String: JSON]
+
+        public init(challenge: Okta.UserFactorVerifyResponseWaiting.Embedded.Challenge? = nil, additional: [String: JSON] = [:]) {
+            self.challenge = challenge
+            self.additional = additional
+        }
     }
 }

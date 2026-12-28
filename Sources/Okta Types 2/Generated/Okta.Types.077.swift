@@ -8,53 +8,61 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Group: Hashable, Sendable, JSON.Coded {
-        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct CatalogApplication: Hashable, Sendable, JSON.Coded {
+        public var category: String?
+        public var description: String?
+        @Named("displayName")
+        public var displayName: String?
+        public var features: [String]?
         public var id: String?
-        @Named("lastMembershipUpdated")
-        public var lastMembershipUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("objectClass")
-        public var objectClass: [String]?
-        public var profile: Okta.GroupProfile?
-        public var type: Okta.Group.TypeValue?
-        @Named("_embedded")
-        public var embedded: Okta.Group.Embedded?
+        public var name: String?
+        @Named("signOnModes")
+        public var signOnModes: [String]?
+        public var status: Okta.CatalogApplication.Status?
+        @Named("verificationStatus")
+        public var verificationStatus: String?
+        public var website: String?
         @Named("_links")
-        public var links: Okta.Group.Links?
+        public var links: Okta.CatalogApplication.Links?
 
         public init(
-            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            category: String? = nil,
+            description: String? = nil,
+            displayName: String? = nil,
+            features: [String]? = nil,
             id: String? = nil,
-            lastMembershipUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            objectClass: [String]? = nil,
-            profile: Okta.GroupProfile? = nil,
-            type: Okta.Group.TypeValue? = nil,
-            embedded: Okta.Group.Embedded? = nil,
-            links: Okta.Group.Links? = nil
+            name: String? = nil,
+            signOnModes: [String]? = nil,
+            status: Okta.CatalogApplication.Status? = nil,
+            verificationStatus: String? = nil,
+            website: String? = nil,
+            links: Okta.CatalogApplication.Links? = nil
         ) {
-            self.created = created
+            self.category = category
+            self.description = description
+            self.displayName = displayName
+            self.features = features
             self.id = id
-            self.lastMembershipUpdated = lastMembershipUpdated
             self.lastUpdated = lastUpdated
-            self.objectClass = objectClass
-            self.profile = profile
-            self.type = type
-            self.embedded = embedded
+            self.name = name
+            self.signOnModes = signOnModes
+            self.status = status
+            self.verificationStatus = verificationStatus
+            self.website = website
             self.links = links
         }
     }
 }
 
-extension Okta.Group.TypeValue {
+extension Okta.CatalogApplication.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "APP_GROUP": .appGroup
-            case "BUILT_IN": .builtIn
-            case "OKTA_GROUP": .oktaGroup
+            case "ACTIVE": .active
+            case "INACTIVE": .inactive
             default: .other(rawValue)
             }
     }
@@ -63,90 +71,30 @@ extension Okta.Group.TypeValue {
 
     public var description: String {
         switch self {
-        case .appGroup: "APP_GROUP"
-        case .builtIn: "BUILT_IN"
-        case .oktaGroup: "OKTA_GROUP"
+        case .active: "ACTIVE"
+        case .inactive: "INACTIVE"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.Group.Embedded {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Stats: Hashable, Sendable, JSON.Coded {
-        @Named("usersCount")
-        public var usersCount: Int32?
-        @Named("appsCount")
-        public var appsCount: Int32?
-        @Named("groupPushMappingsCount")
-        public var groupPushMappingsCount: Int32?
-        @Named("hasAdminPrivlege")
-        public var hasAdminPrivlege: Bool?
-
-        public init(usersCount: Int32? = nil, appsCount: Int32? = nil, groupPushMappingsCount: Int32? = nil, hasAdminPrivlege: Bool? = nil) {
-            self.usersCount = usersCount
-            self.appsCount = appsCount
-            self.groupPushMappingsCount = groupPushMappingsCount
-            self.hasAdminPrivlege = hasAdminPrivlege
-        }
-    }
-}
-
-extension Okta.Group.Embedded {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct App: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var name: String?
-        public var label: String?
-        @Named("signOnMode")
-        public var signOnMode: String?
-
-        public init(id: String? = nil, name: String? = nil, label: String? = nil, signOnMode: String? = nil) {
-            self.id = id
-            self.name = name
-            self.label = label
-            self.signOnMode = signOnMode
-        }
-    }
-}
-
-extension Okta.Group {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case appGroup
-        case builtIn
-        case oktaGroup
+extension Okta.CatalogApplication {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case inactive
         case other(String)
     }
 }
 
-extension Okta.Group {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Embedded: Hashable, Sendable, JSON.Coded {
-        public var stats: Okta.Group.Embedded.Stats?
-        public var app: Okta.Group.Embedded.App?
-
-        public init(stats: Okta.Group.Embedded.Stats? = nil, app: Okta.Group.Embedded.App? = nil) {
-            self.stats = stats
-            self.app = app
-        }
-    }
-}
-
-extension Okta.Group {
+extension Okta.CatalogApplication {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Links: Hashable, Sendable, JSON.Coded {
+        public var logo: [Okta.HrefObjectLogoLink]?
         public var `self`: Okta.HrefObjectSelfLink?
-        public var apps: Okta.HrefObject?
-        public var logo: [Okta.HrefObject]?
-        public var source: Okta.HrefObject?
-        public var users: Okta.HrefObject?
 
-        public init(self _self: Okta.HrefObjectSelfLink? = nil, apps: Okta.HrefObject? = nil, logo: [Okta.HrefObject]? = nil, source: Okta.HrefObject? = nil, users: Okta.HrefObject? = nil) {
-            self.`self` = _self
-            self.apps = apps
+        public init(logo: [Okta.HrefObjectLogoLink]? = nil, self _self: Okta.HrefObjectSelfLink? = nil) {
             self.logo = logo
-            self.source = source
-            self.users = users
+            self.`self` = _self
         }
     }
 }

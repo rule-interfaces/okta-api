@@ -36,6 +36,7 @@ extension Okta {
         public var links: Okta.ApplicationLinks?
         public var credentials: Okta.ApplicationCredentials?
 
+        @inline(never)
         public init(
             label: String,
             signOnMode: Okta.WsFederationApplication.SignOnMode,

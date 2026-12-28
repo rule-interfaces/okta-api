@@ -1,25 +1,34 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OidcUserInfoEndpoint: Hashable, Sendable, JSON.Coded {
-        public var binding: Okta.OidcUserInfoEndpoint.Binding?
-        public var url: String?
+    public struct MtlsTrustCredentials: Hashable, Sendable, JSON.Coded {
+        public var audience: String?
+        public var issuer: String?
+        public var kid: String?
+        public var revocation: Okta.MtlsTrustCredentials.Revocation?
+        @Named("revocationCacheLifetime")
+        public var revocationCacheLifetime: Double?
 
-        public init(binding: Okta.OidcUserInfoEndpoint.Binding? = nil, url: String? = nil) {
-            self.binding = binding
-            self.url = url
+        public init(audience: String? = nil, issuer: String? = nil, kid: String? = nil, revocation: Okta.MtlsTrustCredentials.Revocation? = nil, revocationCacheLifetime: Double? = nil) {
+            self.audience = audience
+            self.issuer = issuer
+            self.kid = kid
+            self.revocation = revocation
+            self.revocationCacheLifetime = revocationCacheLifetime
         }
     }
 }
 
-extension Okta.OidcUserInfoEndpoint.Binding {
+extension Okta.MtlsTrustCredentials.Revocation {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "HTTP-POST": .httpPost
-            case "HTTP-REDIRECT": .httpRedirect
+            case "CRL": .crl
+            case "DELTA_CRL": .deltaCrl
+            case "OCSP": .ocsp
             default: .other(rawValue)
             }
     }
@@ -28,17 +37,19 @@ extension Okta.OidcUserInfoEndpoint.Binding {
 
     public var description: String {
         switch self {
-        case .httpPost: "HTTP-POST"
-        case .httpRedirect: "HTTP-REDIRECT"
+        case .crl: "CRL"
+        case .deltaCrl: "DELTA_CRL"
+        case .ocsp: "OCSP"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.OidcUserInfoEndpoint {
-    public enum Binding: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case httpPost
-        case httpRedirect
+extension Okta.MtlsTrustCredentials {
+    public enum Revocation: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case crl
+        case deltaCrl
+        case ocsp
         case other(String)
     }
 }

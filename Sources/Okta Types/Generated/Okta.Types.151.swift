@@ -1,15 +1,16 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import Okta_Types_1
-public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SimulatePolicyResult: Hashable, Sendable, JSON.Coded {
-        public var policies: [Okta.SimulateResultPoliciesItems]?
+    public struct AccessPolicyRuleActions: Hashable, Sendable, JSON.Coded {
+        @Named("appSignOn")
+        public var appSignOn: Okta.AccessPolicyRuleApplicationSignOn?
 
-        public init(policies: [Okta.SimulateResultPoliciesItems]? = nil) {
-            self.policies = policies
+        public init(appSignOn: Okta.AccessPolicyRuleApplicationSignOn? = nil) {
+            self.appSignOn = appSignOn
         }
     }
 }

@@ -3,14 +3,14 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IdpDiscoveryPlatformConditionEvaluatorPlatformOperatingSystem: Hashable, Sendable, JSON.Coded {
+    public struct DeviceSignalCollectionPlatformConditionEvaluatorPlatformOperatingSystem: Hashable, Sendable, JSON.Coded {
         public var expression: String?
-        public var type: Okta.IdpDiscoveryPlatformConditionEvaluatorPlatformOperatingSystem.TypeValue?
+        public var type: Okta.DeviceSignalCollectionPlatformConditionEvaluatorPlatformOperatingSystem.TypeValue?
         public var version: Okta.PlatformConditionEvaluatorPlatformOperatingSystemVersion?
 
         public init(
             expression: String? = nil,
-            type: Okta.IdpDiscoveryPlatformConditionEvaluatorPlatformOperatingSystem.TypeValue? = nil,
+            type: Okta.DeviceSignalCollectionPlatformConditionEvaluatorPlatformOperatingSystem.TypeValue? = nil,
             version: Okta.PlatformConditionEvaluatorPlatformOperatingSystemVersion? = nil
         ) {
             self.expression = expression
@@ -20,19 +20,16 @@ extension Okta {
     }
 }
 
-extension Okta.IdpDiscoveryPlatformConditionEvaluatorPlatformOperatingSystem.TypeValue {
+extension Okta.DeviceSignalCollectionPlatformConditionEvaluatorPlatformOperatingSystem.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "ANDROID": .android
-            case "ANY": .any
             case "CHROMEOS": .chromeos
             case "IOS": .ios
-            case "OSX": .osx
-            case "OTHER": .other
+            case "MACOS": .macos
             case "WINDOWS": .windows
-            case "LINUX": .linux
-            default: .otherValue(rawValue)
+            default: .other(rawValue)
             }
     }
 
@@ -41,28 +38,22 @@ extension Okta.IdpDiscoveryPlatformConditionEvaluatorPlatformOperatingSystem.Typ
     public var description: String {
         switch self {
         case .android: "ANDROID"
-        case .any: "ANY"
         case .chromeos: "CHROMEOS"
         case .ios: "IOS"
-        case .osx: "OSX"
-        case .other: "OTHER"
+        case .macos: "MACOS"
         case .windows: "WINDOWS"
-        case .linux: "LINUX"
-        case .otherValue(let value): value
+        case .other(let value): value
         }
     }
 }
 
-extension Okta.IdpDiscoveryPlatformConditionEvaluatorPlatformOperatingSystem {
+extension Okta.DeviceSignalCollectionPlatformConditionEvaluatorPlatformOperatingSystem {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case android
-        case any
         case chromeos
         case ios
-        case osx
-        case other
+        case macos
         case windows
-        case linux
-        case otherValue(String)
+        case other(String)
     }
 }

@@ -3,27 +3,23 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AuthenticationProviderWritable: Hashable, Sendable, JSON.Coded {
-        public var name: String?
-        public var type: Okta.AuthenticationProviderWritable.TypeValue?
+    public struct NetworkZoneAddress: Hashable, Sendable, JSON.Coded {
+        public var type: Okta.NetworkZoneAddress.TypeValue?
+        public var value: String?
 
-        public init(name: String? = nil, type: Okta.AuthenticationProviderWritable.TypeValue? = nil) {
-            self.name = name
+        public init(type: Okta.NetworkZoneAddress.TypeValue? = nil, value: String? = nil) {
             self.type = type
+            self.value = value
         }
     }
 }
 
-extension Okta.AuthenticationProviderWritable.TypeValue {
+extension Okta.NetworkZoneAddress.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ACTIVE_DIRECTORY": .activeDirectory
-            case "FEDERATION": .federation
-            case "IMPORT": .`import`
-            case "LDAP": .ldap
-            case "OKTA": .okta
-            case "SOCIAL": .social
+            case "CIDR": .cidr
+            case "RANGE": .range
             default: .other(rawValue)
             }
     }
@@ -32,25 +28,17 @@ extension Okta.AuthenticationProviderWritable.TypeValue {
 
     public var description: String {
         switch self {
-        case .activeDirectory: "ACTIVE_DIRECTORY"
-        case .federation: "FEDERATION"
-        case .`import`: "IMPORT"
-        case .ldap: "LDAP"
-        case .okta: "OKTA"
-        case .social: "SOCIAL"
+        case .cidr: "CIDR"
+        case .range: "RANGE"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.AuthenticationProviderWritable {
+extension Okta.NetworkZoneAddress {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case activeDirectory
-        case federation
-        case `import`
-        case ldap
-        case okta
-        case social
+        case cidr
+        case range
         case other(String)
     }
 }

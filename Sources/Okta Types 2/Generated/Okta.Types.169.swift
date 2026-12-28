@@ -4,15 +4,13 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SamlEndpoints: Hashable, Sendable, JSON.Coded {
-        public var acs: Okta.SamlAcsEndpoint?
-        public var slo: Okta.SamlSloEndpoint?
-        public var sso: Okta.SamlSsoEndpoint?
+    public struct SamlCredentials: Hashable, Sendable, JSON.Coded {
+        public var signing: Okta.SamlSigningCredentials?
+        public var trust: Okta.SamlTrustCredentials?
 
-        public init(acs: Okta.SamlAcsEndpoint? = nil, slo: Okta.SamlSloEndpoint? = nil, sso: Okta.SamlSsoEndpoint? = nil) {
-            self.acs = acs
-            self.slo = slo
-            self.sso = sso
+        public init(signing: Okta.SamlSigningCredentials? = nil, trust: Okta.SamlTrustCredentials? = nil) {
+            self.signing = signing
+            self.trust = trust
         }
     }
 }

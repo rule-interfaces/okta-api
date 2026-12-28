@@ -4,16 +4,14 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProtocolIdVerification: Hashable, Sendable, JSON.Coded {
-        public var credentials: Okta.IDVCredentials?
-        public var endpoints: Okta.IDVEndpoints?
-        public var scopes: [String]?
+    public struct ProtocolMtls: Hashable, Sendable, JSON.Coded {
+        public var credentials: Okta.MtlsCredentials?
+        public var endpoints: Okta.MtlsEndpoints?
         public var type: String?
 
-        public init(credentials: Okta.IDVCredentials? = nil, endpoints: Okta.IDVEndpoints? = nil, scopes: [String]? = nil, type: String? = nil) {
+        public init(credentials: Okta.MtlsCredentials? = nil, endpoints: Okta.MtlsEndpoints? = nil, type: String? = nil) {
             self.credentials = credentials
             self.endpoints = endpoints
-            self.scopes = scopes
             self.type = type
         }
     }

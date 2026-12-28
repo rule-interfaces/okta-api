@@ -3,25 +3,21 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct HrefHintsGuidanceObject: Hashable, Sendable, JSON.Coded {
-        public var allow: [Okta.HrefHintsGuidanceObject.Allow]?
-        public var guidance: [String]?
+    public struct CsrSelfHrefHints: Hashable, Sendable, JSON.Coded {
+        public var allow: [Okta.CsrSelfHrefHints.Allow]?
 
-        public init(allow: [Okta.HrefHintsGuidanceObject.Allow]? = nil, guidance: [String]? = nil) {
+        public init(allow: [Okta.CsrSelfHrefHints.Allow]? = nil) {
             self.allow = allow
-            self.guidance = guidance
         }
     }
 }
 
-extension Okta.HrefHintsGuidanceObject.Allow {
+extension Okta.CsrSelfHrefHints.Allow {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "DELETE": .delete
             case "GET": .get
-            case "POST": .post
-            case "PUT": .put
+            case "DELETE": .delete
             default: .other(rawValue)
             }
     }
@@ -30,21 +26,17 @@ extension Okta.HrefHintsGuidanceObject.Allow {
 
     public var description: String {
         switch self {
-        case .delete: "DELETE"
         case .get: "GET"
-        case .post: "POST"
-        case .put: "PUT"
+        case .delete: "DELETE"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.HrefHintsGuidanceObject {
+extension Okta.CsrSelfHrefHints {
     public enum Allow: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case delete
         case get
-        case post
-        case put
+        case delete
         case other(String)
     }
 }

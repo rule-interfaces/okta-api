@@ -6,25 +6,42 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProfileMapping: Hashable, Sendable, JSON.Coded {
+    public struct UserSchema: Hashable, Sendable, JSON.Coded {
+        @Named("$schema")
+        public var schema: String?
+        public var created: String?
+        public var definitions: Okta.UserSchemaDefinitions?
         public var id: String?
-        public var properties: Okta.ProfileMappingProperty?
-        public var source: Okta.ProfileMappingSource?
-        public var target: Okta.ProfileMappingTarget?
+        @Named("lastUpdated")
+        public var lastUpdated: String?
+        public var name: String?
+        public var properties: Okta.UserSchemaProperties?
+        public var title: String?
+        public var type: String?
         @Named("_links")
         public var links: Okta.LinksSelf?
 
         public init(
+            schema: String? = nil,
+            created: String? = nil,
+            definitions: Okta.UserSchemaDefinitions? = nil,
             id: String? = nil,
-            properties: Okta.ProfileMappingProperty? = nil,
-            source: Okta.ProfileMappingSource? = nil,
-            target: Okta.ProfileMappingTarget? = nil,
+            lastUpdated: String? = nil,
+            name: String? = nil,
+            properties: Okta.UserSchemaProperties? = nil,
+            title: String? = nil,
+            type: String? = nil,
             links: Okta.LinksSelf? = nil
         ) {
+            self.schema = schema
+            self.created = created
+            self.definitions = definitions
             self.id = id
+            self.lastUpdated = lastUpdated
+            self.name = name
             self.properties = properties
-            self.source = source
-            self.target = target
+            self.title = title
+            self.type = type
             self.links = links
         }
     }

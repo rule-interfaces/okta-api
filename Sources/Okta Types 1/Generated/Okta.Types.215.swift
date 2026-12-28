@@ -4,36 +4,21 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PasswordPolicyConditions: Hashable, Sendable, JSON.Coded {
-        @Named("authProvider")
-        public var authProvider: Okta.PasswordPolicyAuthenticationProviderCondition?
-        public var people: Okta.PasswordPolicyConditions.People?
+    public struct APNSConfiguration: Hashable, Sendable, JSON.Coded {
+        @Named("fileName")
+        public var fileName: String?
+        @Named("keyId")
+        public var keyId: String?
+        @Named("teamId")
+        public var teamId: String?
+        @Named("tokenSigningKey")
+        public var tokenSigningKey: String?
 
-        public init(authProvider: Okta.PasswordPolicyAuthenticationProviderCondition? = nil, people: Okta.PasswordPolicyConditions.People? = nil) {
-            self.authProvider = authProvider
-            self.people = people
-        }
-    }
-}
-
-extension Okta.PasswordPolicyConditions.People {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Groups: Hashable, Sendable, JSON.Coded {
-        public var include: [String]?
-
-        public init(include: [String]? = nil) {
-            self.include = include
-        }
-    }
-}
-
-extension Okta.PasswordPolicyConditions {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct People: Hashable, Sendable, JSON.Coded {
-        public var groups: Okta.PasswordPolicyConditions.People.Groups?
-
-        public init(groups: Okta.PasswordPolicyConditions.People.Groups? = nil) {
-            self.groups = groups
+        public init(fileName: String? = nil, keyId: String? = nil, teamId: String? = nil, tokenSigningKey: String? = nil) {
+            self.fileName = fileName
+            self.keyId = keyId
+            self.teamId = teamId
+            self.tokenSigningKey = tokenSigningKey
         }
     }
 }

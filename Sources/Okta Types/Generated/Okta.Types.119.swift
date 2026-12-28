@@ -9,7 +9,7 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserFactorToken: Hashable, Sendable, JSON.Coded {
+    public struct UserFactorTokenHardware: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("factorType")
         public var factorType: JSON?
@@ -17,28 +17,29 @@ extension Okta {
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var profile: Okta.UserFactorTokenProfile?
-        public var provider: Okta.UserFactorToken.Provider?
-        public var status: Okta.UserFactorToken.Status?
+        public var provider: String?
+        public var status: Okta.UserFactorTokenHardware.Status?
         @Named("vendorName")
         public var vendorName: String?
         @Named("_embedded")
         public var embedded: [String: JSON]?
         @Named("_links")
         public var links: Okta.UserFactorLinks?
-        public var verify: Okta.UserFactorToken.Verify?
+        public var verify: Okta.UserFactorTokenHardware.Verify?
 
+        @inline(never)
         public init(
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             factorType: JSON? = nil,
             id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             profile: Okta.UserFactorTokenProfile? = nil,
-            provider: Okta.UserFactorToken.Provider? = nil,
-            status: Okta.UserFactorToken.Status? = nil,
+            provider: String? = nil,
+            status: Okta.UserFactorTokenHardware.Status? = nil,
             vendorName: String? = nil,
             embedded: [String: JSON]? = nil,
             links: Okta.UserFactorLinks? = nil,
-            verify: Okta.UserFactorToken.Verify? = nil
+            verify: Okta.UserFactorTokenHardware.Verify? = nil
         ) {
             self.created = created
             self.factorType = factorType
@@ -55,28 +56,7 @@ extension Okta {
     }
 }
 
-extension Okta.UserFactorToken.Provider {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "RSA": .rsa
-            case "SYMANTEC": .symantec
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .rsa: "RSA"
-        case .symantec: "SYMANTEC"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.UserFactorToken.Status {
+extension Okta.UserFactorTokenHardware.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -107,38 +87,7 @@ extension Okta.UserFactorToken.Status {
     }
 }
 
-extension Okta.UserFactorToken.Verify {
-    public static var coder: Okta.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject {
-                    do throws(JSON.Error) {
-                        return .userFactorTokenVerifyRsa(try Okta.UserFactorTokenVerifyRSA.coder.parse(json: json))
-                    } catch {}
-                }
-                if json.isObject { return .userFactorTokenVerifySymantec(try Okta.UserFactorTokenVerifySymantec.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .userFactorTokenVerifyRsa(let value): try Okta.UserFactorTokenVerifyRSA.coder.json(value)
-                case .userFactorTokenVerifySymantec(let value): try Okta.UserFactorTokenVerifySymantec.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension Okta.UserFactorToken {
-    public enum Provider: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case rsa
-        case symantec
-        case other(String)
-    }
-}
-
-extension Okta.UserFactorToken {
+extension Okta.UserFactorTokenHardware {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case disabled
@@ -151,10 +100,14 @@ extension Okta.UserFactorToken {
     }
 }
 
-extension Okta.UserFactorToken {
-    public enum Verify: Hashable, Sendable, JSON.Coded {
-        indirect case userFactorTokenVerifyRsa(Okta.UserFactorTokenVerifyRSA)
-        indirect case userFactorTokenVerifySymantec(Okta.UserFactorTokenVerifySymantec)
-        case other(JSON)
+extension Okta.UserFactorTokenHardware {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Verify: Hashable, Sendable, JSON.Coded {
+        @Named("passCode")
+        public var passCode: String?
+
+        public init(passCode: String? = nil) {
+            self.passCode = passCode
+        }
     }
 }

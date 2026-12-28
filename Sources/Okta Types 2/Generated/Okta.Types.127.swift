@@ -5,30 +5,26 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserFactorPushTransactionWaitingNMC: Hashable, Sendable, JSON.Coded {
+    public struct UserFactorPushTransactionWaitingNoNMC: Hashable, Sendable, JSON.Coded {
         @Named("factorResult")
-        public var factorResult: Okta.UserFactorPushTransactionWaitingNMC.FactorResult?
-        public var profile: Okta.UserFactorPushTransactionWaitingNMC.Profile?
-        @Named("_embedded")
-        public var embedded: Okta.NumberFactorChallengeEmbeddedLinks?
+        public var factorResult: Okta.UserFactorPushTransactionWaitingNoNMC.FactorResult?
+        public var profile: Okta.UserFactorPushTransactionWaitingNoNMC.Profile?
         @Named("_links")
-        public var links: Okta.UserFactorPushTransactionWaitingNMC.Links?
+        public var links: Okta.UserFactorPushTransactionWaitingNoNMC.Links?
 
         public init(
-            factorResult: Okta.UserFactorPushTransactionWaitingNMC.FactorResult? = nil,
-            profile: Okta.UserFactorPushTransactionWaitingNMC.Profile? = nil,
-            embedded: Okta.NumberFactorChallengeEmbeddedLinks? = nil,
-            links: Okta.UserFactorPushTransactionWaitingNMC.Links? = nil
+            factorResult: Okta.UserFactorPushTransactionWaitingNoNMC.FactorResult? = nil,
+            profile: Okta.UserFactorPushTransactionWaitingNoNMC.Profile? = nil,
+            links: Okta.UserFactorPushTransactionWaitingNoNMC.Links? = nil
         ) {
             self.factorResult = factorResult
             self.profile = profile
-            self.embedded = embedded
             self.links = links
         }
     }
 }
 
-extension Okta.UserFactorPushTransactionWaitingNMC.FactorResult {
+extension Okta.UserFactorPushTransactionWaitingNoNMC.FactorResult {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -55,7 +51,7 @@ extension Okta.UserFactorPushTransactionWaitingNMC.FactorResult {
     }
 }
 
-extension Okta.UserFactorPushTransactionWaitingNMC {
+extension Okta.UserFactorPushTransactionWaitingNoNMC {
     public enum FactorResult: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case waitingWithNumberMatchingChallenge
         case waiting
@@ -66,7 +62,7 @@ extension Okta.UserFactorPushTransactionWaitingNMC {
     }
 }
 
-extension Okta.UserFactorPushTransactionWaitingNMC {
+extension Okta.UserFactorPushTransactionWaitingNoNMC {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Profile: Hashable, Sendable, JSON.Coded {
         @Named("credentialId")
@@ -78,7 +74,7 @@ extension Okta.UserFactorPushTransactionWaitingNMC {
     }
 }
 
-extension Okta.UserFactorPushTransactionWaitingNMC {
+extension Okta.UserFactorPushTransactionWaitingNoNMC {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Links: Hashable, Sendable, JSON.Coded {
         public var poll: Okta.HrefObject?

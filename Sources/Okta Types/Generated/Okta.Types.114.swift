@@ -9,16 +9,16 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserFactorU2F: Hashable, Sendable, JSON.Coded {
+    public struct UserFactorWebAuthn: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("factorType")
         public var factorType: JSON?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var profile: Okta.UserFactorU2FProfile?
+        public var profile: Okta.UserFactorWebAuthnProfile?
         public var provider: String?
-        public var status: Okta.UserFactorU2F.Status?
+        public var status: Okta.UserFactorWebAuthn.Status?
         @Named("vendorName")
         public var vendorName: String?
         @Named("_embedded")
@@ -26,14 +26,15 @@ extension Okta {
         @Named("_links")
         public var links: Okta.UserFactorLinks?
 
+        @inline(never)
         public init(
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             factorType: JSON? = nil,
             id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            profile: Okta.UserFactorU2FProfile? = nil,
+            profile: Okta.UserFactorWebAuthnProfile? = nil,
             provider: String? = nil,
-            status: Okta.UserFactorU2F.Status? = nil,
+            status: Okta.UserFactorWebAuthn.Status? = nil,
             vendorName: String? = nil,
             embedded: [String: JSON]? = nil,
             links: Okta.UserFactorLinks? = nil
@@ -52,7 +53,7 @@ extension Okta {
     }
 }
 
-extension Okta.UserFactorU2F.Status {
+extension Okta.UserFactorWebAuthn.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -83,7 +84,7 @@ extension Okta.UserFactorU2F.Status {
     }
 }
 
-extension Okta.UserFactorU2F {
+extension Okta.UserFactorWebAuthn {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case disabled

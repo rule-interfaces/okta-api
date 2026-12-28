@@ -9,16 +9,16 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserFactorSMS: Hashable, Sendable, JSON.Coded {
+    public struct UserFactorPush: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("factorType")
-        public var factorType: JSON?
+        public var factorType: Okta.UserFactorPush.FactorType?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var profile: Okta.UserFactorSMSProfile?
+        public var profile: Okta.UserFactorPushProfile?
         public var provider: String?
-        public var status: Okta.UserFactorSMS.Status?
+        public var status: Okta.UserFactorPush.Status?
         @Named("vendorName")
         public var vendorName: String?
         @Named("_embedded")
@@ -26,14 +26,15 @@ extension Okta {
         @Named("_links")
         public var links: Okta.UserFactorLinks?
 
+        @inline(never)
         public init(
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            factorType: JSON? = nil,
+            factorType: Okta.UserFactorPush.FactorType? = nil,
             id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            profile: Okta.UserFactorSMSProfile? = nil,
+            profile: Okta.UserFactorPushProfile? = nil,
             provider: String? = nil,
-            status: Okta.UserFactorSMS.Status? = nil,
+            status: Okta.UserFactorPush.Status? = nil,
             vendorName: String? = nil,
             embedded: [String: JSON]? = nil,
             links: Okta.UserFactorLinks? = nil
@@ -52,7 +53,50 @@ extension Okta {
     }
 }
 
-extension Okta.UserFactorSMS.Status {
+extension Okta.UserFactorPush.FactorType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "call": .call
+            case "email": .email
+            case "push": .push
+            case "question": .question
+            case "signed_nonce": .signedNonce
+            case "sms": .sms
+            case "token": .token
+            case "token:hardware": .tokenHardware
+            case "token:hotp": .tokenHotp
+            case "token:software:totp": .tokenSoftwareTotp
+            case "u2f": .u2f
+            case "web": .web
+            case "webauthn": .webauthn
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .call: "call"
+        case .email: "email"
+        case .push: "push"
+        case .question: "question"
+        case .signedNonce: "signed_nonce"
+        case .sms: "sms"
+        case .token: "token"
+        case .tokenHardware: "token:hardware"
+        case .tokenHotp: "token:hotp"
+        case .tokenSoftwareTotp: "token:software:totp"
+        case .u2f: "u2f"
+        case .web: "web"
+        case .webauthn: "webauthn"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.UserFactorPush.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -83,7 +127,26 @@ extension Okta.UserFactorSMS.Status {
     }
 }
 
-extension Okta.UserFactorSMS {
+extension Okta.UserFactorPush {
+    public enum FactorType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case call
+        case email
+        case push
+        case question
+        case signedNonce
+        case sms
+        case token
+        case tokenHardware
+        case tokenHotp
+        case tokenSoftwareTotp
+        case u2f
+        case web
+        case webauthn
+        case other(String)
+    }
+}
+
+extension Okta.UserFactorPush {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case disabled

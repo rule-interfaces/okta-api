@@ -4,29 +4,25 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogIpServiceCategory: Hashable, Sendable, JSON.Coded {
-        @Named("isAnonymous")
-        public var isAnonymous: Bool?
-        public var `operator`: String?
-        public var type: Okta.LogIpServiceCategory.TypeValue?
+    public struct KeepMeSignedIn: Hashable, Sendable, JSON.Coded {
+        @Named("postAuth")
+        public var postAuth: Okta.KeepMeSignedIn.PostAuth?
+        @Named("postAuthPromptFrequency")
+        public var postAuthPromptFrequency: String?
 
-        public init(isAnonymous: Bool? = nil, operator: String? = nil, type: Okta.LogIpServiceCategory.TypeValue? = nil) {
-            self.isAnonymous = isAnonymous
-            self.`operator` = `operator`
-            self.type = type
+        public init(postAuth: Okta.KeepMeSignedIn.PostAuth? = nil, postAuthPromptFrequency: String? = nil) {
+            self.postAuth = postAuth
+            self.postAuthPromptFrequency = postAuthPromptFrequency
         }
     }
 }
 
-extension Okta.LogIpServiceCategory.TypeValue {
+extension Okta.KeepMeSignedIn.PostAuth {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "VPN": .vpn
-            case "Proxy": .proxy
-            case "Tor": .tor
-            case "Residential Proxy": .residentialProxy
-            case "Blockchain VPN": .blockchainVpn
+            case "ALLOWED": .allowed
+            case "NOT_ALLOWED": .notAllowed
             default: .other(rawValue)
             }
     }
@@ -35,23 +31,17 @@ extension Okta.LogIpServiceCategory.TypeValue {
 
     public var description: String {
         switch self {
-        case .vpn: "VPN"
-        case .proxy: "Proxy"
-        case .tor: "Tor"
-        case .residentialProxy: "Residential Proxy"
-        case .blockchainVpn: "Blockchain VPN"
+        case .allowed: "ALLOWED"
+        case .notAllowed: "NOT_ALLOWED"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.LogIpServiceCategory {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case vpn
-        case proxy
-        case tor
-        case residentialProxy
-        case blockchainVpn
+extension Okta.KeepMeSignedIn {
+    public enum PostAuth: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case allowed
+        case notAllowed
         case other(String)
     }
 }

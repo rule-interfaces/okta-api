@@ -4,15 +4,23 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserFactorWebAuthnProfile: Hashable, Sendable, JSON.Coded {
-        @Named("authenticatorName")
-        public var authenticatorName: String?
-        @Named("credentialId")
-        public var credentialId: String?
+    public struct NumberFactorChallengeEmbeddedLinks: Hashable, Sendable, JSON.Coded {
+        public var challenge: Okta.NumberFactorChallengeEmbeddedLinks.Challenge?
 
-        public init(authenticatorName: String? = nil, credentialId: String? = nil) {
-            self.authenticatorName = authenticatorName
-            self.credentialId = credentialId
+        public init(challenge: Okta.NumberFactorChallengeEmbeddedLinks.Challenge? = nil) {
+            self.challenge = challenge
+        }
+    }
+}
+
+extension Okta.NumberFactorChallengeEmbeddedLinks {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Challenge: Hashable, Sendable, JSON.Coded {
+        @Named("correctAnswer")
+        public var correctAnswer: Int64?
+
+        public init(correctAnswer: Int64? = nil) {
+            self.correctAnswer = correctAnswer
         }
     }
 }

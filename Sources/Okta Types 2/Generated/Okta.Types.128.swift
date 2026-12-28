@@ -5,29 +5,38 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserRiskLevelExists: Hashable, Sendable, JSON.Coded {
-        @Named("riskLevel")
-        public var riskLevel: Okta.UserRiskLevelExists.RiskLevel?
+    public struct UserFactorPushTransactionWaitingNMC: Hashable, Sendable, JSON.Coded {
+        @Named("factorResult")
+        public var factorResult: Okta.UserFactorPushTransactionWaitingNMC.FactorResult?
+        public var profile: Okta.UserFactorPushTransactionWaitingNMC.Profile?
+        @Named("_embedded")
+        public var embedded: Okta.NumberFactorChallengeEmbeddedLinks?
         @Named("_links")
-        public var links: Okta.UserRiskLevelExists.Links?
-        public var reason: String?
+        public var links: Okta.UserFactorPushTransactionWaitingNMC.Links?
 
-        public init(riskLevel: Okta.UserRiskLevelExists.RiskLevel? = nil, links: Okta.UserRiskLevelExists.Links? = nil, reason: String? = nil) {
-            self.riskLevel = riskLevel
+        public init(
+            factorResult: Okta.UserFactorPushTransactionWaitingNMC.FactorResult? = nil,
+            profile: Okta.UserFactorPushTransactionWaitingNMC.Profile? = nil,
+            embedded: Okta.NumberFactorChallengeEmbeddedLinks? = nil,
+            links: Okta.UserFactorPushTransactionWaitingNMC.Links? = nil
+        ) {
+            self.factorResult = factorResult
+            self.profile = profile
+            self.embedded = embedded
             self.links = links
-            self.reason = reason
         }
     }
 }
 
-extension Okta.UserRiskLevelExists.RiskLevel {
+extension Okta.UserFactorPushTransactionWaitingNMC.FactorResult {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "HIGH": .high
-            case "LOW": .low
-            case "MEDIUM": .medium
-            case "NONE": .none
+            case "WAITING (with number matching challenge)": .waitingWithNumberMatchingChallenge
+            case "WAITING": .waiting
+            case "SUCCESS": .success
+            case "REJECTED": .rejected
+            case "TIMEOUT": .timeout
             default: .other(rawValue)
             }
     }
@@ -36,34 +45,48 @@ extension Okta.UserRiskLevelExists.RiskLevel {
 
     public var description: String {
         switch self {
-        case .high: "HIGH"
-        case .low: "LOW"
-        case .medium: "MEDIUM"
-        case .none: "NONE"
+        case .waitingWithNumberMatchingChallenge: "WAITING (with number matching challenge)"
+        case .waiting: "WAITING"
+        case .success: "SUCCESS"
+        case .rejected: "REJECTED"
+        case .timeout: "TIMEOUT"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.UserRiskLevelExists {
-    public enum RiskLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case high
-        case low
-        case medium
-        case none
+extension Okta.UserFactorPushTransactionWaitingNMC {
+    public enum FactorResult: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case waitingWithNumberMatchingChallenge
+        case waiting
+        case success
+        case rejected
+        case timeout
         case other(String)
     }
 }
 
-extension Okta.UserRiskLevelExists {
+extension Okta.UserFactorPushTransactionWaitingNMC {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Profile: Hashable, Sendable, JSON.Coded {
+        @Named("credentialId")
+        public var credentialId: String?
+
+        public init(credentialId: String? = nil) {
+            self.credentialId = credentialId
+        }
+    }
+}
+
+extension Okta.UserFactorPushTransactionWaitingNMC {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Links: Hashable, Sendable, JSON.Coded {
-        public var `self`: Okta.HrefObjectSelfLink?
-        public var user: Okta.HrefObjectUserLink?
+        public var poll: Okta.HrefObject?
+        public var cancel: Okta.HrefObject?
 
-        public init(self _self: Okta.HrefObjectSelfLink? = nil, user: Okta.HrefObjectUserLink? = nil) {
-            self.`self` = _self
-            self.user = user
+        public init(poll: Okta.HrefObject? = nil, cancel: Okta.HrefObject? = nil) {
+            self.poll = poll
+            self.cancel = cancel
         }
     }
 }

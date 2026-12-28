@@ -4,12 +4,12 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomTelephonyProviderSettingsTwilioPhoneNumber: Hashable, Sendable, JSON.Coded {
-        @Named("twilioPhoneNumber")
-        public var twilioPhoneNumber: String?
+    public struct CustomTelephonyProviderSettingsTwilioCallerId: Hashable, Sendable, JSON.Coded {
+        @Named("twilioCallerId")
+        public var twilioCallerId: String?
 
-        public init(twilioPhoneNumber: String? = nil) {
-            self.twilioPhoneNumber = twilioPhoneNumber
+        public init(twilioCallerId: String? = nil) {
+            self.twilioCallerId = twilioCallerId
         }
     }
 }

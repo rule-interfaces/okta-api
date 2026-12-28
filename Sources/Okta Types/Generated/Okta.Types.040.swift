@@ -1,55 +1,65 @@
+public import Coder
 import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Okta_Types_1
 public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DomainResponse: Hashable, Sendable, JSON.Coded {
-        @Named("brandId")
-        public var brandId: String?
-        @Named("certificateSourceType")
-        public var certificateSourceType: Okta.DomainResponse.CertificateSourceType?
-        @Named("dnsRecords")
-        public var dnsRecords: [Okta.DNSRecordDomains]?
-        public var domain: String?
+    public struct EventHook: Hashable, Sendable, JSON.Coded {
+        public var channel: Okta.EventHookChannel
+        public var events: Okta.EventSubscriptions
+        public var name: String
+        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("createdBy")
+        public var createdBy: String?
+        public var description: String?
         public var id: String?
-        @Named("publicCertificate")
-        public var publicCertificate: Okta.DomainCertificateMetadata?
-        @Named("validationStatus")
-        public var validationStatus: Okta.DomainResponse.ValidationStatus?
+        @Named("lastUpdated")
+        public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var status: Okta.EventHook.Status?
+        @Named("verificationStatus")
+        public var verificationStatus: Okta.EventHook.VerificationStatus?
         @Named("_links")
-        public var links: Okta.DomainLinks?
+        public var links: Okta.EventHook.Links?
 
         public init(
-            brandId: String? = nil,
-            certificateSourceType: Okta.DomainResponse.CertificateSourceType? = nil,
-            dnsRecords: [Okta.DNSRecordDomains]? = nil,
-            domain: String? = nil,
+            channel: Okta.EventHookChannel,
+            events: Okta.EventSubscriptions,
+            name: String,
+            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            createdBy: String? = nil,
+            description: String? = nil,
             id: String? = nil,
-            publicCertificate: Okta.DomainCertificateMetadata? = nil,
-            validationStatus: Okta.DomainResponse.ValidationStatus? = nil,
-            links: Okta.DomainLinks? = nil
+            lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            status: Okta.EventHook.Status? = nil,
+            verificationStatus: Okta.EventHook.VerificationStatus? = nil,
+            links: Okta.EventHook.Links? = nil
         ) {
-            self.brandId = brandId
-            self.certificateSourceType = certificateSourceType
-            self.dnsRecords = dnsRecords
-            self.domain = domain
+            self.channel = channel
+            self.events = events
+            self.name = name
+            self.created = created
+            self.createdBy = createdBy
+            self.description = description
             self.id = id
-            self.publicCertificate = publicCertificate
-            self.validationStatus = validationStatus
+            self.lastUpdated = lastUpdated
+            self.status = status
+            self.verificationStatus = verificationStatus
             self.links = links
         }
     }
 }
 
-extension Okta.DomainResponse.CertificateSourceType {
+extension Okta.EventHook.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "MANUAL": .manual
-            case "OKTA_MANAGED": .oktaManaged
+            case "ACTIVE": .active
+            case "INACTIVE": .inactive
             default: .other(rawValue)
             }
     }
@@ -58,20 +68,18 @@ extension Okta.DomainResponse.CertificateSourceType {
 
     public var description: String {
         switch self {
-        case .manual: "MANUAL"
-        case .oktaManaged: "OKTA_MANAGED"
+        case .active: "ACTIVE"
+        case .inactive: "INACTIVE"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.DomainResponse.ValidationStatus {
+extension Okta.EventHook.VerificationStatus {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "COMPLETED": .completed
-            case "IN_PROGRESS": .inProgress
-            case "NOT_STARTED": .notStarted
+            case "UNVERIFIED": .unverified
             case "VERIFIED": .verified
             default: .other(rawValue)
             }
@@ -81,29 +89,40 @@ extension Okta.DomainResponse.ValidationStatus {
 
     public var description: String {
         switch self {
-        case .completed: "COMPLETED"
-        case .inProgress: "IN_PROGRESS"
-        case .notStarted: "NOT_STARTED"
+        case .unverified: "UNVERIFIED"
         case .verified: "VERIFIED"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.DomainResponse {
-    public enum CertificateSourceType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case manual
-        case oktaManaged
+extension Okta.EventHook {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case inactive
         case other(String)
     }
 }
 
-extension Okta.DomainResponse {
-    public enum ValidationStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case completed
-        case inProgress
-        case notStarted
+extension Okta.EventHook {
+    public enum VerificationStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case unverified
         case verified
         case other(String)
+    }
+}
+
+extension Okta.EventHook {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Links: Hashable, Sendable, JSON.Coded {
+        public var `self`: Okta.HrefObjectSelfLink?
+        public var deactivate: Okta.HrefObject?
+        public var verify: Okta.HrefObject?
+
+        public init(self _self: Okta.HrefObjectSelfLink? = nil, deactivate: Okta.HrefObject? = nil, verify: Okta.HrefObject? = nil) {
+            self.`self` = _self
+            self.deactivate = deactivate
+            self.verify = verify
+        }
     }
 }

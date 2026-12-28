@@ -8,55 +8,53 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomRole: Hashable, Sendable, JSON.Coded {
-        public var type: Okta.CustomRole.TypeValue
-        @Named("assignmentType")
-        public var assignmentType: Okta.CustomRole.AssignmentType?
+    public struct Group: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var id: String?
-        public var label: String?
+        @Named("lastMembershipUpdated")
+        public var lastMembershipUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("resource-set")
-        public var resourceSet: String?
-        public var role: String?
-        public var status: Okta.CustomRole.Status?
+        @Named("objectClass")
+        public var objectClass: [String]?
+        public var profile: Okta.GroupProfile?
+        public var type: Okta.Group.TypeValue?
+        @Named("_embedded")
+        public var embedded: Okta.Group.Embedded?
         @Named("_links")
-        public var links: Okta.LinksCustomRoleResponse?
+        public var links: Okta.Group.Links?
 
         public init(
-            type: Okta.CustomRole.TypeValue,
-            assignmentType: Okta.CustomRole.AssignmentType? = nil,
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             id: String? = nil,
-            label: String? = nil,
+            lastMembershipUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            resourceSet: String? = nil,
-            role: String? = nil,
-            status: Okta.CustomRole.Status? = nil,
-            links: Okta.LinksCustomRoleResponse? = nil
+            objectClass: [String]? = nil,
+            profile: Okta.GroupProfile? = nil,
+            type: Okta.Group.TypeValue? = nil,
+            embedded: Okta.Group.Embedded? = nil,
+            links: Okta.Group.Links? = nil
         ) {
-            self.type = type
-            self.assignmentType = assignmentType
             self.created = created
             self.id = id
-            self.label = label
+            self.lastMembershipUpdated = lastMembershipUpdated
             self.lastUpdated = lastUpdated
-            self.resourceSet = resourceSet
-            self.role = role
-            self.status = status
+            self.objectClass = objectClass
+            self.profile = profile
+            self.type = type
+            self.embedded = embedded
             self.links = links
         }
     }
 }
 
-extension Okta.CustomRole.AssignmentType {
+extension Okta.Group.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "CLIENT": .client
-            case "GROUP": .group
-            case "USER": .user
+            case "APP_GROUP": .appGroup
+            case "BUILT_IN": .builtIn
+            case "OKTA_GROUP": .oktaGroup
             default: .other(rawValue)
             }
     }
@@ -65,110 +63,90 @@ extension Okta.CustomRole.AssignmentType {
 
     public var description: String {
         switch self {
-        case .client: "CLIENT"
-        case .group: "GROUP"
-        case .user: "USER"
+        case .appGroup: "APP_GROUP"
+        case .builtIn: "BUILT_IN"
+        case .oktaGroup: "OKTA_GROUP"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.CustomRole.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "ACTIVE": .active
-            case "INACTIVE": .inactive
-            default: .other(rawValue)
-            }
-    }
+extension Okta.Group.Embedded {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Stats: Hashable, Sendable, JSON.Coded {
+        @Named("usersCount")
+        public var usersCount: Int32?
+        @Named("appsCount")
+        public var appsCount: Int32?
+        @Named("groupPushMappingsCount")
+        public var groupPushMappingsCount: Int32?
+        @Named("hasAdminPrivlege")
+        public var hasAdminPrivlege: Bool?
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .active: "ACTIVE"
-        case .inactive: "INACTIVE"
-        case .other(let value): value
+        public init(usersCount: Int32? = nil, appsCount: Int32? = nil, groupPushMappingsCount: Int32? = nil, hasAdminPrivlege: Bool? = nil) {
+            self.usersCount = usersCount
+            self.appsCount = appsCount
+            self.groupPushMappingsCount = groupPushMappingsCount
+            self.hasAdminPrivlege = hasAdminPrivlege
         }
     }
 }
 
-extension Okta.CustomRole.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "ACCESS_CERTIFICATIONS_ADMIN": .accessCertificationsAdmin
-            case "ACCESS_REQUESTS_ADMIN": .accessRequestsAdmin
-            case "API_ACCESS_MANAGEMENT_ADMIN": .apiAccessManagementAdmin
-            case "APP_ADMIN": .appAdmin
-            case "CUSTOM": .custom
-            case "GROUP_MEMBERSHIP_ADMIN": .groupMembershipAdmin
-            case "HELP_DESK_ADMIN": .helpDeskAdmin
-            case "ORG_ADMIN": .orgAdmin
-            case "READ_ONLY_ADMIN": .readOnlyAdmin
-            case "REPORT_ADMIN": .reportAdmin
-            case "SUPER_ADMIN": .superAdmin
-            case "USER_ADMIN": .userAdmin
-            case "WORKFLOWS_ADMIN": .workflowsAdmin
-            default: .other(rawValue)
-            }
-    }
+extension Okta.Group.Embedded {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct App: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var name: String?
+        public var label: String?
+        @Named("signOnMode")
+        public var signOnMode: String?
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .accessCertificationsAdmin: "ACCESS_CERTIFICATIONS_ADMIN"
-        case .accessRequestsAdmin: "ACCESS_REQUESTS_ADMIN"
-        case .apiAccessManagementAdmin: "API_ACCESS_MANAGEMENT_ADMIN"
-        case .appAdmin: "APP_ADMIN"
-        case .custom: "CUSTOM"
-        case .groupMembershipAdmin: "GROUP_MEMBERSHIP_ADMIN"
-        case .helpDeskAdmin: "HELP_DESK_ADMIN"
-        case .orgAdmin: "ORG_ADMIN"
-        case .readOnlyAdmin: "READ_ONLY_ADMIN"
-        case .reportAdmin: "REPORT_ADMIN"
-        case .superAdmin: "SUPER_ADMIN"
-        case .userAdmin: "USER_ADMIN"
-        case .workflowsAdmin: "WORKFLOWS_ADMIN"
-        case .other(let value): value
+        public init(id: String? = nil, name: String? = nil, label: String? = nil, signOnMode: String? = nil) {
+            self.id = id
+            self.name = name
+            self.label = label
+            self.signOnMode = signOnMode
         }
     }
 }
 
-extension Okta.CustomRole {
-    public enum AssignmentType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case client
-        case group
-        case user
-        case other(String)
-    }
-}
-
-extension Okta.CustomRole {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case active
-        case inactive
-        case other(String)
-    }
-}
-
-extension Okta.CustomRole {
+extension Okta.Group {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case accessCertificationsAdmin
-        case accessRequestsAdmin
-        case apiAccessManagementAdmin
-        case appAdmin
-        case custom
-        case groupMembershipAdmin
-        case helpDeskAdmin
-        case orgAdmin
-        case readOnlyAdmin
-        case reportAdmin
-        case superAdmin
-        case userAdmin
-        case workflowsAdmin
+        case appGroup
+        case builtIn
+        case oktaGroup
         case other(String)
+    }
+}
+
+extension Okta.Group {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Embedded: Hashable, Sendable, JSON.Coded {
+        public var stats: Okta.Group.Embedded.Stats?
+        public var app: Okta.Group.Embedded.App?
+
+        public init(stats: Okta.Group.Embedded.Stats? = nil, app: Okta.Group.Embedded.App? = nil) {
+            self.stats = stats
+            self.app = app
+        }
+    }
+}
+
+extension Okta.Group {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Links: Hashable, Sendable, JSON.Coded {
+        public var `self`: Okta.HrefObjectSelfLink?
+        public var apps: Okta.HrefObject?
+        public var logo: [Okta.HrefObject]?
+        public var source: Okta.HrefObject?
+        public var users: Okta.HrefObject?
+
+        public init(self _self: Okta.HrefObjectSelfLink? = nil, apps: Okta.HrefObject? = nil, logo: [Okta.HrefObject]? = nil, source: Okta.HrefObject? = nil, users: Okta.HrefObject? = nil) {
+            self.`self` = _self
+            self.apps = apps
+            self.logo = logo
+            self.source = source
+            self.users = users
+        }
     }
 }

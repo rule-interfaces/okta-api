@@ -1,21 +1,16 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EntityRiskPolicyRuleConditions: Hashable, Sendable, JSON.Coded {
-        @Named("entityRisk")
-        public var entityRisk: Okta.EntityRiskScorePolicyRuleCondition?
-        public var people: Okta.PolicyPeopleCondition?
-        @Named("riskDetectionTypes")
-        public var riskDetectionTypes: Okta.RiskDetectionTypesPolicyRuleCondition?
+    public struct PolicyPeopleCondition: Hashable, Sendable, JSON.Coded {
+        public var groups: Okta.GroupCondition?
+        public var users: Okta.UserCondition?
 
-        public init(entityRisk: Okta.EntityRiskScorePolicyRuleCondition? = nil, people: Okta.PolicyPeopleCondition? = nil, riskDetectionTypes: Okta.RiskDetectionTypesPolicyRuleCondition? = nil) {
-            self.entityRisk = entityRisk
-            self.people = people
-            self.riskDetectionTypes = riskDetectionTypes
+        public init(groups: Okta.GroupCondition? = nil, users: Okta.UserCondition? = nil) {
+            self.groups = groups
+            self.users = users
         }
     }
 }

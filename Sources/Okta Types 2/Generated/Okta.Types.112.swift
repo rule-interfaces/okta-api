@@ -1,57 +1,79 @@
+public import Coder
 import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrgGeneralSettingLinks: Hashable, Sendable, JSON.Coded {
-        public var contacts: Okta.HrefObject?
-        public var logo: Okta.HrefObject?
-        @Named("oktaCommunication")
-        public var oktaCommunication: Okta.OrgGeneralSettingLinks.OktaCommunication?
-        @Named("oktaSupport")
-        public var oktaSupport: Okta.HrefObject?
-        public var preferences: Okta.HrefObject?
-        @Named("uploadLogo")
-        public var uploadLogo: Okta.HrefObject?
+    public struct OrgOktaSupportSettingsObj: Hashable, Sendable, JSON.Coded {
+        @Named("caseNumber")
+        public var caseNumber: String?
+        public var expiration: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var support: Okta.OrgOktaSupportSettingsObj.Support?
+        @Named("_links")
+        public var links: Okta.OrgOktaSupportSettingsObj.Links?
 
         public init(
-            contacts: Okta.HrefObject? = nil,
-            logo: Okta.HrefObject? = nil,
-            oktaCommunication: Okta.OrgGeneralSettingLinks.OktaCommunication? = nil,
-            oktaSupport: Okta.HrefObject? = nil,
-            preferences: Okta.HrefObject? = nil,
-            uploadLogo: Okta.HrefObject? = nil
+            caseNumber: String? = nil,
+            expiration: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            support: Okta.OrgOktaSupportSettingsObj.Support? = nil,
+            links: Okta.OrgOktaSupportSettingsObj.Links? = nil
         ) {
-            self.contacts = contacts
-            self.logo = logo
-            self.oktaCommunication = oktaCommunication
-            self.oktaSupport = oktaSupport
-            self.preferences = preferences
-            self.uploadLogo = uploadLogo
+            self.caseNumber = caseNumber
+            self.expiration = expiration
+            self.support = support
+            self.links = links
         }
     }
 }
 
-extension Okta.OrgGeneralSettingLinks {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct OktaCommunication: Hashable, Sendable, JSON.Coded {
-        public var href: String
-        public var hints: Okta.HrefHints?
-        public var name: String?
-        public var templated: Bool?
-        public var type: String?
-        @Rest
-        public var additional: [String: JSON]
+extension Okta.OrgOktaSupportSettingsObj.Support {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "DISABLED": .disabled
+            case "ENABLED": .enabled
+            default: .other(rawValue)
+            }
+    }
 
-        public init(href: String, hints: Okta.HrefHints? = nil, name: String? = nil, templated: Bool? = nil, type: String? = nil, additional: [String: JSON] = [:]) {
-            self.href = href
-            self.hints = hints
-            self.name = name
-            self.templated = templated
-            self.type = type
-            self.additional = additional
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .disabled: "DISABLED"
+        case .enabled: "ENABLED"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.OrgOktaSupportSettingsObj {
+    public enum Support: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case disabled
+        case enabled
+        case other(String)
+    }
+}
+
+extension Okta.OrgOktaSupportSettingsObj {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Links: Hashable, Sendable, JSON.Coded {
+        public var extend: Okta.HrefObject?
+        public var revoke: Okta.HrefObject?
+        public var grant: Okta.HrefObject?
+        public var `case`: Okta.HrefObject?
+        public var cases: Okta.HrefObject?
+
+        public init(extend: Okta.HrefObject? = nil, revoke: Okta.HrefObject? = nil, grant: Okta.HrefObject? = nil, case: Okta.HrefObject? = nil, cases: Okta.HrefObject? = nil) {
+            self.extend = extend
+            self.revoke = revoke
+            self.grant = grant
+            self.`case` = `case`
+            self.cases = cases
         }
     }
 }

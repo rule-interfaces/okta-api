@@ -2,31 +2,32 @@ import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import Okta_Types_1
-public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GovernanceBundlesResponse: Hashable, Sendable, JSON.Coded {
-        public var bundles: [Okta.GovernanceBundle]?
+    public struct ResourceSetBindingMembers: Hashable, Sendable, JSON.Coded {
+        public var members: [Okta.ResourceSetBindingMember]?
         @Named("_links")
-        public var links: Okta.GovernanceBundlesResponse.Links?
+        public var links: Okta.ResourceSetBindingMembers.Links?
 
-        public init(bundles: [Okta.GovernanceBundle]? = nil, links: Okta.GovernanceBundlesResponse.Links? = nil) {
-            self.bundles = bundles
+        public init(members: [Okta.ResourceSetBindingMember]? = nil, links: Okta.ResourceSetBindingMembers.Links? = nil) {
+            self.members = members
             self.links = links
         }
     }
 }
 
-extension Okta.GovernanceBundlesResponse {
+extension Okta.ResourceSetBindingMembers {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Links: Hashable, Sendable, JSON.Coded {
         public var `self`: Okta.HrefObjectSelfLink?
-        public var next: Okta.HrefObjectNextLink?
+        public var next: Okta.HrefObject?
+        public var binding: Okta.HrefObjectBindingLink?
 
-        public init(self _self: Okta.HrefObjectSelfLink? = nil, next: Okta.HrefObjectNextLink? = nil) {
+        public init(self _self: Okta.HrefObjectSelfLink? = nil, next: Okta.HrefObject? = nil, binding: Okta.HrefObjectBindingLink? = nil) {
             self.`self` = _self
             self.next = next
+            self.binding = binding
         }
     }
 }

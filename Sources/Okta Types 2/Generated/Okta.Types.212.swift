@@ -5,60 +5,63 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GroupSchemaAttribute: Hashable, Sendable, JSON.Coded {
+    public struct UserSchemaAttribute: Hashable, Sendable, JSON.Coded {
+        public var `default`: Okta.UserSchemaAttribute.Default?
         public var description: String?
-        public var `enum`: [Okta.GroupSchemaAttribute.Enum]?
+        public var `enum`: [Okta.UserSchemaAttribute.Enum]?
         @Named("externalName")
         public var externalName: String?
         @Named("externalNamespace")
         public var externalNamespace: String?
-        public var format: Okta.GroupSchemaAttribute.Format?
-        public var items: Okta.UserSchemaAttributeItems?
+        public var format: Okta.UserSchemaAttribute.Format?
         public var master: Okta.UserSchemaAttributeMaster?
         @Named("maxLength")
         public var maxLength: Int64?
         @Named("minLength")
         public var minLength: Int64?
-        public var mutability: Okta.GroupSchemaAttribute.Mutability?
+        public var mutability: Okta.UserSchemaAttribute.Mutability?
         @Named("oneOf")
         public var oneOf: [Okta.UserSchemaAttributeEnum]?
+        public var pattern: String?
         public var permissions: [Okta.UserSchemaAttributePermission]?
         public var required: Bool?
-        public var scope: Okta.GroupSchemaAttribute.Scope?
+        public var scope: Okta.UserSchemaAttribute.Scope?
         public var title: String?
-        public var type: Okta.GroupSchemaAttribute.TypeValue?
+        public var type: Okta.UserSchemaAttribute.TypeValue?
         public var unique: Bool?
 
         public init(
+            default: Okta.UserSchemaAttribute.Default? = nil,
             description: String? = nil,
-            enum: [Okta.GroupSchemaAttribute.Enum]? = nil,
+            enum: [Okta.UserSchemaAttribute.Enum]? = nil,
             externalName: String? = nil,
             externalNamespace: String? = nil,
-            format: Okta.GroupSchemaAttribute.Format? = nil,
-            items: Okta.UserSchemaAttributeItems? = nil,
+            format: Okta.UserSchemaAttribute.Format? = nil,
             master: Okta.UserSchemaAttributeMaster? = nil,
             maxLength: Int64? = nil,
             minLength: Int64? = nil,
-            mutability: Okta.GroupSchemaAttribute.Mutability? = nil,
+            mutability: Okta.UserSchemaAttribute.Mutability? = nil,
             oneOf: [Okta.UserSchemaAttributeEnum]? = nil,
+            pattern: String? = nil,
             permissions: [Okta.UserSchemaAttributePermission]? = nil,
             required: Bool? = nil,
-            scope: Okta.GroupSchemaAttribute.Scope? = nil,
+            scope: Okta.UserSchemaAttribute.Scope? = nil,
             title: String? = nil,
-            type: Okta.GroupSchemaAttribute.TypeValue? = nil,
+            type: Okta.UserSchemaAttribute.TypeValue? = nil,
             unique: Bool? = nil
         ) {
+            self.`default` = `default`
             self.description = description
             self.`enum` = `enum`
             self.externalName = externalName
             self.externalNamespace = externalNamespace
             self.format = format
-            self.items = items
             self.master = master
             self.maxLength = maxLength
             self.minLength = minLength
             self.mutability = mutability
             self.oneOf = oneOf
+            self.pattern = pattern
             self.permissions = permissions
             self.required = required
             self.scope = scope
@@ -69,7 +72,38 @@ extension Okta {
     }
 }
 
-extension Okta.GroupSchemaAttribute.Enum {
+extension Okta.UserSchemaAttribute.Default {
+    public static var coder: Okta.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
+                if json.isNumber {
+                    do throws(JSON.Error) {
+                        return .integer(try Int64.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isArray { return .list(try JSON.Array(JSON.coder).parse(json: json)) }
+                if json.isObject { return .object(try JSON.coder.parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .flag(let value): try Bool.coder.json(value)
+                case .integer(let value): try Int64.coder.json(value)
+                case .list(let value): try JSON.Array(JSON.coder).json(value)
+                case .object(let value): try JSON.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension Okta.UserSchemaAttribute.Enum {
     public static var coder: Okta.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -88,7 +122,7 @@ extension Okta.GroupSchemaAttribute.Enum {
     }
 }
 
-extension Okta.GroupSchemaAttribute.Format {
+extension Okta.UserSchemaAttribute.Format {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -125,7 +159,7 @@ extension Okta.GroupSchemaAttribute.Format {
     }
 }
 
-extension Okta.GroupSchemaAttribute.Mutability {
+extension Okta.UserSchemaAttribute.Mutability {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -150,7 +184,7 @@ extension Okta.GroupSchemaAttribute.Mutability {
     }
 }
 
-extension Okta.GroupSchemaAttribute.Scope {
+extension Okta.UserSchemaAttribute.Scope {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -171,7 +205,7 @@ extension Okta.GroupSchemaAttribute.Scope {
     }
 }
 
-extension Okta.GroupSchemaAttribute.TypeValue {
+extension Okta.UserSchemaAttribute.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -198,7 +232,19 @@ extension Okta.GroupSchemaAttribute.TypeValue {
     }
 }
 
-extension Okta.GroupSchemaAttribute {
+extension Okta.UserSchemaAttribute {
+    public enum Default: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case flag(Bool)
+        indirect case integer(Int64)
+        indirect case list([JSON])
+        indirect case object(JSON)
+        indirect case number(Double)
+        case other(JSON)
+    }
+}
+
+extension Okta.UserSchemaAttribute {
     public enum Enum: Hashable, Sendable, JSON.Coded {
         indirect case text(String)
         indirect case integer(Int64)
@@ -206,7 +252,7 @@ extension Okta.GroupSchemaAttribute {
     }
 }
 
-extension Okta.GroupSchemaAttribute {
+extension Okta.UserSchemaAttribute {
     public enum Format: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case countryCode
         case dateTime
@@ -222,7 +268,7 @@ extension Okta.GroupSchemaAttribute {
     }
 }
 
-extension Okta.GroupSchemaAttribute {
+extension Okta.UserSchemaAttribute {
     public enum Mutability: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case immutable
         case readOnly
@@ -232,7 +278,7 @@ extension Okta.GroupSchemaAttribute {
     }
 }
 
-extension Okta.GroupSchemaAttribute {
+extension Okta.UserSchemaAttribute {
     public enum Scope: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case none
         case `self`
@@ -240,7 +286,7 @@ extension Okta.GroupSchemaAttribute {
     }
 }
 
-extension Okta.GroupSchemaAttribute {
+extension Okta.UserSchemaAttribute {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case array
         case boolean

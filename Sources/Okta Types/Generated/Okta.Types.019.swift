@@ -36,6 +36,7 @@ extension Okta {
         public var links: Okta.ApplicationLinks?
         public var credentials: Okta.SchemeApplicationCredentials?
 
+        @inline(never)
         public init(
             label: String,
             signOnMode: Okta.SecurePasswordStoreApplication.SignOnMode,

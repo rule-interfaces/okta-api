@@ -36,6 +36,7 @@ extension Okta {
         @Named("_links")
         public var links: Okta.ApplicationLinks?
 
+        @inline(never)
         public init(
             label: String,
             signOnMode: Okta.OpenIdConnectApplication.SignOnMode,

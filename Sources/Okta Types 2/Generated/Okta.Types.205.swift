@@ -4,13 +4,13 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProvisioningConditions: Hashable, Sendable, JSON.Coded {
-        public var deprovisioned: Okta.ProvisioningDeprovisionedCondition?
-        public var suspended: Okta.ProvisioningSuspendedCondition?
+    public struct PolicyAccountLinkFilter: Hashable, Sendable, JSON.Coded {
+        public var groups: Okta.PolicyAccountLinkFilterGroups?
+        public var users: Okta.PolicyAccountLinkFilterUsers?
 
-        public init(deprovisioned: Okta.ProvisioningDeprovisionedCondition? = nil, suspended: Okta.ProvisioningSuspendedCondition? = nil) {
-            self.deprovisioned = deprovisioned
-            self.suspended = suspended
+        public init(groups: Okta.PolicyAccountLinkFilterGroups? = nil, users: Okta.PolicyAccountLinkFilterUsers? = nil) {
+            self.groups = groups
+            self.users = users
         }
     }
 }

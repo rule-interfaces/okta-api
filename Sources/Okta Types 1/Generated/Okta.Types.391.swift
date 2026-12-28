@@ -1,30 +1,24 @@
+import Coder_Macros
 public import JSON
+public import JSON_Macros
 
 extension Okta {
-    public enum EnrollmentPolicyAuthenticatorGracePeriod: Hashable, Sendable, JSON.Coded {
-        indirect case byDateTimeAuthenticatorGracePeriodExpiry(Okta.ByDateTimeAuthenticatorGracePeriodExpiry)
-        indirect case bySkipCountAuthenticatorGracePeriod(Okta.BySkipCountAuthenticatorGracePeriod)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PasswordPolicyPasswordSettingsAge: Hashable, Sendable, JSON.Coded {
+        @Named("expireWarnDays")
+        public var expireWarnDays: Int64?
+        @Named("historyCount")
+        public var historyCount: Int64?
+        @Named("maxAgeDays")
+        public var maxAgeDays: Int64?
+        @Named("minAgeMinutes")
+        public var minAgeMinutes: Int64?
 
-extension Okta.EnrollmentPolicyAuthenticatorGracePeriod {
-    public static var coder: Okta.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("BY_DATE_TIME") {
-                    return .byDateTimeAuthenticatorGracePeriodExpiry(try Okta.ByDateTimeAuthenticatorGracePeriodExpiry.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("BY_SKIP_COUNT") { return .bySkipCountAuthenticatorGracePeriod(try Okta.BySkipCountAuthenticatorGracePeriod.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .byDateTimeAuthenticatorGracePeriodExpiry(let value): try Okta.ByDateTimeAuthenticatorGracePeriodExpiry.coder.json(value)
-                case .bySkipCountAuthenticatorGracePeriod(let value): try Okta.BySkipCountAuthenticatorGracePeriod.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(expireWarnDays: Int64? = nil, historyCount: Int64? = nil, maxAgeDays: Int64? = nil, minAgeMinutes: Int64? = nil) {
+            self.expireWarnDays = expireWarnDays
+            self.historyCount = historyCount
+            self.maxAgeDays = maxAgeDays
+            self.minAgeMinutes = minAgeMinutes
+        }
     }
 }

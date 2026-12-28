@@ -102,6 +102,7 @@ extension OktaContracts2.Api.V1.Brands.Pages.SignIn.Preview.Request {
         @Named("widgetVersion")
         public var widgetVersion: String?
 
+        @inline(never)
         public init(
             pageContent: String? = nil,
             contentSecurityPolicySetting: Okta.ContentSecurityPolicySetting? = nil,

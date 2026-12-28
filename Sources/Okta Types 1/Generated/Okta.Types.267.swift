@@ -4,14 +4,14 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BasicApplicationSettingsApplication: Hashable, Sendable, JSON.Coded {
-        @Named("authURL")
-        public var authUrl: String
+    public struct BookmarkApplicationSettingsApplication: Hashable, Sendable, JSON.Coded {
         public var url: String
+        @Named("requestIntegration")
+        public var requestIntegration: Bool?
 
-        public init(authUrl: String, url: String) {
-            self.authUrl = authUrl
+        public init(url: String, requestIntegration: Bool? = nil) {
             self.url = url
+            self.requestIntegration = requestIntegration
         }
     }
 }

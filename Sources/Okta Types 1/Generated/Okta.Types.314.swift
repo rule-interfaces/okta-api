@@ -1,44 +1,23 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogStreamSelfLink: Hashable, Sendable, JSON.Coded {
-        public var href: String
-        public var method: Okta.LogStreamSelfLink.Method?
+    public struct LogGeographicalContext: Hashable, Sendable, JSON.Coded {
+        public var city: String?
+        public var country: String?
+        public var geolocation: Okta.LogGeolocation?
+        @Named("postalCode")
+        public var postalCode: String?
+        public var state: String?
 
-        public init(href: String, method: Okta.LogStreamSelfLink.Method? = nil) {
-            self.href = href
-            self.method = method
+        public init(city: String? = nil, country: String? = nil, geolocation: Okta.LogGeolocation? = nil, postalCode: String? = nil, state: String? = nil) {
+            self.city = city
+            self.country = country
+            self.geolocation = geolocation
+            self.postalCode = postalCode
+            self.state = state
         }
-    }
-}
-
-extension Okta.LogStreamSelfLink.Method {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "GET": .get
-            case "POST": .post
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .get: "GET"
-        case .post: "POST"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.LogStreamSelfLink {
-    public enum Method: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case get
-        case post
-        case other(String)
     }
 }

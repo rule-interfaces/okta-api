@@ -6,14 +6,24 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResourceSets: Hashable, Sendable, JSON.Coded {
-        @Named("resource-sets")
-        public var resourceSets: [Okta.ResourceSet]?
+    public struct Permissions: Hashable, Sendable, JSON.Coded {
+        public var permissions: [Okta.Permission]?
+
+        public init(permissions: [Okta.Permission]? = nil) {
+            self.permissions = permissions
+        }
+    }
+}
+
+extension Okta {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct IamRoles: Hashable, Sendable, JSON.Coded {
+        public var roles: [Okta.IamRole]?
         @Named("_links")
         public var links: Okta.LinksNext?
 
-        public init(resourceSets: [Okta.ResourceSet]? = nil, links: Okta.LinksNext? = nil) {
-            self.resourceSets = resourceSets
+        public init(roles: [Okta.IamRole]? = nil, links: Okta.LinksNext? = nil) {
+            self.roles = roles
             self.links = links
         }
     }

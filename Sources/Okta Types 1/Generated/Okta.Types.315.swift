@@ -1,15 +1,19 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogIssuer: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var type: String?
+    public struct LogUserAgent: Hashable, Sendable, JSON.Coded {
+        public var browser: String?
+        public var os: String?
+        @Named("rawUserAgent")
+        public var rawUserAgent: String?
 
-        public init(id: String? = nil, type: String? = nil) {
-            self.id = id
-            self.type = type
+        public init(browser: String? = nil, os: String? = nil, rawUserAgent: String? = nil) {
+            self.browser = browser
+            self.os = os
+            self.rawUserAgent = rawUserAgent
         }
     }
 }

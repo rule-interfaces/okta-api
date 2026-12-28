@@ -37,6 +37,7 @@ extension Okta {
         @Named("thirdPartySignalProviders")
         public var thirdPartySignalProviders: Okta.DeviceAssuranceWindowsPlatform.ThirdPartySignalProviders?
 
+        @inline(never)
         public init(
             createdBy: String? = nil,
             createdDate: String? = nil,

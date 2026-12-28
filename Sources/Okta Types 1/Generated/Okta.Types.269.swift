@@ -4,53 +4,64 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SwaApplicationSettingsApplication: Hashable, Sendable, JSON.Coded {
-        @Named("buttonField")
-        public var buttonField: String
-        @Named("passwordField")
-        public var passwordField: String
-        public var url: String
-        @Named("usernameField")
-        public var usernameField: String
-        @Named("buttonSelector")
-        public var buttonSelector: String?
-        @Named("extraFieldSelector")
-        public var extraFieldSelector: String?
-        @Named("extraFieldValue")
-        public var extraFieldValue: String?
-        @Named("loginUrlRegex")
-        public var loginUrlRegex: String?
-        @Named("passwordSelector")
-        public var passwordSelector: String?
-        @Named("targetURL")
-        public var targetUrl: String?
-        @Named("userNameSelector")
-        public var userNameSelector: String?
+    public struct ApplicationCredentialsOAuthClient: Hashable, Sendable, JSON.Coded {
+        @Named("autoKeyRotation")
+        public var autoKeyRotation: Bool?
+        public var clientId: String?
+        public var clientSecret: String?
+        public var pkceRequired: Bool?
+        public var tokenEndpointAuthMethod: Okta.ApplicationCredentialsOAuthClient.TokenEndpointAuthMethod?
 
         public init(
-            buttonField: String,
-            passwordField: String,
-            url: String,
-            usernameField: String,
-            buttonSelector: String? = nil,
-            extraFieldSelector: String? = nil,
-            extraFieldValue: String? = nil,
-            loginUrlRegex: String? = nil,
-            passwordSelector: String? = nil,
-            targetUrl: String? = nil,
-            userNameSelector: String? = nil
+            autoKeyRotation: Bool? = nil,
+            clientId: String? = nil,
+            clientSecret: String? = nil,
+            pkceRequired: Bool? = nil,
+            tokenEndpointAuthMethod: Okta.ApplicationCredentialsOAuthClient.TokenEndpointAuthMethod? = nil
         ) {
-            self.buttonField = buttonField
-            self.passwordField = passwordField
-            self.url = url
-            self.usernameField = usernameField
-            self.buttonSelector = buttonSelector
-            self.extraFieldSelector = extraFieldSelector
-            self.extraFieldValue = extraFieldValue
-            self.loginUrlRegex = loginUrlRegex
-            self.passwordSelector = passwordSelector
-            self.targetUrl = targetUrl
-            self.userNameSelector = userNameSelector
+            self.autoKeyRotation = autoKeyRotation
+            self.clientId = clientId
+            self.clientSecret = clientSecret
+            self.pkceRequired = pkceRequired
+            self.tokenEndpointAuthMethod = tokenEndpointAuthMethod
         }
+    }
+}
+
+extension Okta.ApplicationCredentialsOAuthClient.TokenEndpointAuthMethod {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "client_secret_basic": .clientSecretBasic
+            case "client_secret_jwt": .clientSecretJwt
+            case "client_secret_post": .clientSecretPost
+            case "none": .none
+            case "private_key_jwt": .privateKeyJwt
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .clientSecretBasic: "client_secret_basic"
+        case .clientSecretJwt: "client_secret_jwt"
+        case .clientSecretPost: "client_secret_post"
+        case .none: "none"
+        case .privateKeyJwt: "private_key_jwt"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.ApplicationCredentialsOAuthClient {
+    public enum TokenEndpointAuthMethod: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case clientSecretBasic
+        case clientSecretJwt
+        case clientSecretPost
+        case none
+        case privateKeyJwt
+        case other(String)
     }
 }

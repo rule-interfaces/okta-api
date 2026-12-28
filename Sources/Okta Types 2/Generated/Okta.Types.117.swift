@@ -8,20 +8,20 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ClientUpdatePolicyRule: Hashable, Sendable, JSON.Coded {
+    public struct AuthenticatorEnrollmentPolicyRule: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var name: String?
         public var priority: Int64?
-        public var status: Okta.ClientUpdatePolicyRule.Status?
+        public var status: Okta.AuthenticatorEnrollmentPolicyRule.Status?
         public var system: Bool?
-        public var type: Okta.ClientUpdatePolicyRule.TypeValue?
+        public var type: Okta.AuthenticatorEnrollmentPolicyRule.TypeValue?
         @Named("_links")
         public var links: Okta.PolicyLinks?
-        public var actions: Okta.ClientUpdatePolicyRule.Actions?
-        public var conditions: String?
+        public var actions: Okta.AuthenticatorEnrollmentPolicyRuleActions?
+        public var conditions: Okta.AuthenticatorEnrollmentPolicyRuleConditions?
 
         public init(
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
@@ -29,12 +29,12 @@ extension Okta {
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             name: String? = nil,
             priority: Int64? = nil,
-            status: Okta.ClientUpdatePolicyRule.Status? = nil,
+            status: Okta.AuthenticatorEnrollmentPolicyRule.Status? = nil,
             system: Bool? = nil,
-            type: Okta.ClientUpdatePolicyRule.TypeValue? = nil,
+            type: Okta.AuthenticatorEnrollmentPolicyRule.TypeValue? = nil,
             links: Okta.PolicyLinks? = nil,
-            actions: Okta.ClientUpdatePolicyRule.Actions? = nil,
-            conditions: String? = nil
+            actions: Okta.AuthenticatorEnrollmentPolicyRuleActions? = nil,
+            conditions: Okta.AuthenticatorEnrollmentPolicyRuleConditions? = nil
         ) {
             self.created = created
             self.id = id
@@ -51,7 +51,7 @@ extension Okta {
     }
 }
 
-extension Okta.ClientUpdatePolicyRule.Status {
+extension Okta.AuthenticatorEnrollmentPolicyRule.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -72,7 +72,7 @@ extension Okta.ClientUpdatePolicyRule.Status {
     }
 }
 
-extension Okta.ClientUpdatePolicyRule.TypeValue {
+extension Okta.AuthenticatorEnrollmentPolicyRule.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -113,18 +113,7 @@ extension Okta.ClientUpdatePolicyRule.TypeValue {
     }
 }
 
-extension Okta.ClientUpdatePolicyRule.Actions {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdateControls: Hashable, Sendable, JSON.Coded {
-        public var actions: [Okta.ClientUpdatePolicyRuleActionsObject]?
-
-        public init(actions: [Okta.ClientUpdatePolicyRuleActionsObject]? = nil) {
-            self.actions = actions
-        }
-    }
-}
-
-extension Okta.ClientUpdatePolicyRule {
+extension Okta.AuthenticatorEnrollmentPolicyRule {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case inactive
@@ -132,7 +121,7 @@ extension Okta.ClientUpdatePolicyRule {
     }
 }
 
-extension Okta.ClientUpdatePolicyRule {
+extension Okta.AuthenticatorEnrollmentPolicyRule {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case accessPolicy
         case deviceSignalCollection
@@ -147,17 +136,5 @@ extension Okta.ClientUpdatePolicyRule {
         case clientUpdate
         case identityClaimSourcing
         case other(String)
-    }
-}
-
-extension Okta.ClientUpdatePolicyRule {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Actions: Hashable, Sendable, JSON.Coded {
-        @Named("updateControls")
-        public var updateControls: Okta.ClientUpdatePolicyRule.Actions.UpdateControls?
-
-        public init(updateControls: Okta.ClientUpdatePolicyRule.Actions.UpdateControls? = nil) {
-            self.updateControls = updateControls
-        }
     }
 }

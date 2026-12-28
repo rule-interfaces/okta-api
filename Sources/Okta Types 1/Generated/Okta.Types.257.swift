@@ -1,15 +1,17 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OfflineAccessScopeResourceHrefObject: Hashable, Sendable, JSON.Coded {
-        public var href: String?
-        public var title: String?
+    public struct ApplicationVisibilityHide: Hashable, Sendable, JSON.Coded {
+        @Named("iOS")
+        public var iOs: Bool?
+        public var web: Bool?
 
-        public init(href: String? = nil, title: String? = nil) {
-            self.href = href
-            self.title = title
+        public init(iOs: Bool? = nil, web: Bool? = nil) {
+            self.iOs = iOs
+            self.web = web
         }
     }
 }

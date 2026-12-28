@@ -4,52 +4,45 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct KnowledgeConstraint: Hashable, Sendable, JSON.Coded {
-        @Named("authenticationMethods")
-        public var authenticationMethods: [Okta.AuthenticationMethodObject]?
-        @Named("excludedAuthenticationMethods")
-        public var excludedAuthenticationMethods: JSON?
-        public var methods: [Okta.KnowledgeConstraint.Methods]?
-        @Named("reauthenticateIn")
-        public var reauthenticateIn: String?
-        public var required: Bool?
-        public var types: [Okta.KnowledgeConstraint.Types]?
+    public struct AuthenticationMethod: Hashable, Sendable, JSON.Coded {
+        public var key: String
+        public var method: String
+        @Named("hardwareProtection")
+        public var hardwareProtection: Okta.AuthenticationMethod.HardwareProtection?
+        public var id: String?
+        @Named("phishingResistant")
+        public var phishingResistant: Okta.AuthenticationMethod.PhishingResistant?
+        @Named("userVerification")
+        public var userVerification: Okta.AuthenticationMethod.UserVerification?
+        @Named("userVerificationMethods")
+        public var userVerificationMethods: [Okta.AuthenticationMethod.UserVerificationMethods]?
 
         public init(
-            authenticationMethods: [Okta.AuthenticationMethodObject]? = nil,
-            excludedAuthenticationMethods: JSON? = nil,
-            methods: [Okta.KnowledgeConstraint.Methods]? = nil,
-            reauthenticateIn: String? = nil,
-            required: Bool? = nil,
-            types: [Okta.KnowledgeConstraint.Types]? = nil
+            key: String,
+            method: String,
+            hardwareProtection: Okta.AuthenticationMethod.HardwareProtection? = nil,
+            id: String? = nil,
+            phishingResistant: Okta.AuthenticationMethod.PhishingResistant? = nil,
+            userVerification: Okta.AuthenticationMethod.UserVerification? = nil,
+            userVerificationMethods: [Okta.AuthenticationMethod.UserVerificationMethods]? = nil
         ) {
-            self.authenticationMethods = authenticationMethods
-            self.excludedAuthenticationMethods = excludedAuthenticationMethods
-            self.methods = methods
-            self.reauthenticateIn = reauthenticateIn
-            self.required = required
-            self.types = types
+            self.key = key
+            self.method = method
+            self.hardwareProtection = hardwareProtection
+            self.id = id
+            self.phishingResistant = phishingResistant
+            self.userVerification = userVerification
+            self.userVerificationMethods = userVerificationMethods
         }
     }
 }
 
-extension Okta.KnowledgeConstraint.Methods {
+extension Okta.AuthenticationMethod.HardwareProtection {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "PASSWORD": .password
-            case "SECURITY_QUESTION": .securityQuestion
-            case "SMS": .sms
-            case "VOICE": .voice
-            case "EMAIL": .email
-            case "PUSH": .push
-            case "SIGNED_NONCE": .signedNonce
-            case "OTP": .otp
-            case "TOTP": .totp
-            case "WEBAUTHN": .webauthn
-            case "DUO": .duo
-            case "IDP": .idp
-            case "CERT": .cert
+            case "OPTIONAL": .optional
+            case "REQUIRED": .required
             default: .other(rawValue)
             }
     }
@@ -58,35 +51,19 @@ extension Okta.KnowledgeConstraint.Methods {
 
     public var description: String {
         switch self {
-        case .password: "PASSWORD"
-        case .securityQuestion: "SECURITY_QUESTION"
-        case .sms: "SMS"
-        case .voice: "VOICE"
-        case .email: "EMAIL"
-        case .push: "PUSH"
-        case .signedNonce: "SIGNED_NONCE"
-        case .otp: "OTP"
-        case .totp: "TOTP"
-        case .webauthn: "WEBAUTHN"
-        case .duo: "DUO"
-        case .idp: "IDP"
-        case .cert: "CERT"
+        case .optional: "OPTIONAL"
+        case .required: "REQUIRED"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.KnowledgeConstraint.Types {
+extension Okta.AuthenticationMethod.PhishingResistant {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "SECURITY_KEY": .securityKey
-            case "PHONE": .phone
-            case "EMAIL": .email
-            case "PASSWORD": .password
-            case "SECURITY_QUESTION": .securityQuestion
-            case "APP": .app
-            case "FEDERATED": .federated
+            case "OPTIONAL": .optional
+            case "REQUIRED": .required
             default: .other(rawValue)
             }
     }
@@ -95,46 +72,83 @@ extension Okta.KnowledgeConstraint.Types {
 
     public var description: String {
         switch self {
-        case .securityKey: "SECURITY_KEY"
-        case .phone: "PHONE"
-        case .email: "EMAIL"
-        case .password: "PASSWORD"
-        case .securityQuestion: "SECURITY_QUESTION"
-        case .app: "APP"
-        case .federated: "FEDERATED"
+        case .optional: "OPTIONAL"
+        case .required: "REQUIRED"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.KnowledgeConstraint {
-    public enum Methods: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case password
-        case securityQuestion
-        case sms
-        case voice
-        case email
-        case push
-        case signedNonce
-        case otp
-        case totp
-        case webauthn
-        case duo
-        case idp
-        case cert
+extension Okta.AuthenticationMethod.UserVerification {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "OPTIONAL": .optional
+            case "REQUIRED": .required
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .optional: "OPTIONAL"
+        case .required: "REQUIRED"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.AuthenticationMethod.UserVerificationMethods {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "BIOMETRICS": .biometrics
+            case "PIN": .pin
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .biometrics: "BIOMETRICS"
+        case .pin: "PIN"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.AuthenticationMethod {
+    public enum HardwareProtection: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case optional
+        case required
         case other(String)
     }
 }
 
-extension Okta.KnowledgeConstraint {
-    public enum Types: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case securityKey
-        case phone
-        case email
-        case password
-        case securityQuestion
-        case app
-        case federated
+extension Okta.AuthenticationMethod {
+    public enum PhishingResistant: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case optional
+        case required
+        case other(String)
+    }
+}
+
+extension Okta.AuthenticationMethod {
+    public enum UserVerification: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case optional
+        case required
+        case other(String)
+    }
+}
+
+extension Okta.AuthenticationMethod {
+    public enum UserVerificationMethods: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case biometrics
+        case pin
         case other(String)
     }
 }

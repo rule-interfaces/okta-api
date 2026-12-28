@@ -1,11 +1,12 @@
 public import Okta_Calls_1
 
 extension Okta.Path.WebauthnRegistration.Api.V1 {
-    public struct Users: Sendable {
+    public struct UsersStep: Sendable {
         package let contract: OktaContracts.API
+        package let userId: String
     }
 }
 
 extension Okta.Path.WebauthnRegistration.Api.V1 {
-    public var users: Okta.Path.WebauthnRegistration.Api.V1.Users { .init(contract: contract) }
+    public func users(_ userId: String) -> Okta.Path.WebauthnRegistration.Api.V1.UsersStep { .init(contract: contract, userId: userId) }
 }

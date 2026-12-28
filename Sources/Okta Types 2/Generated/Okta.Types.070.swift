@@ -5,13 +5,13 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DeviceAssuranceAndroidPlatform: Hashable, Sendable, JSON.Coded {
+    public struct DeviceAssuranceIOSPlatform: Hashable, Sendable, JSON.Coded {
         @Named("createdBy")
         public var createdBy: String?
         @Named("createdDate")
         public var createdDate: String?
         @Named("displayRemediationMode")
-        public var displayRemediationMode: Okta.DeviceAssuranceAndroidPlatform.DisplayRemediationMode?
+        public var displayRemediationMode: Okta.DeviceAssuranceIOSPlatform.DisplayRemediationMode?
         @Named("gracePeriod")
         public var gracePeriod: Okta.GracePeriod?
         public var id: String?
@@ -20,41 +20,32 @@ extension Okta {
         @Named("lastUpdatedBy")
         public var lastUpdatedBy: String?
         public var name: String?
-        public var platform: Okta.DeviceAssuranceAndroidPlatform.Platform?
+        public var platform: Okta.DeviceAssuranceIOSPlatform.Platform?
         @Named("_links")
         public var links: Okta.LinksSelf?
-        @Named("callerContext")
-        public var callerContext: Okta.CallerContext?
-        @Named("diskEncryptionType")
-        public var diskEncryptionType: Okta.DeviceAssuranceAndroidPlatform.DiskEncryptionType?
         public var jailbreak: Bool?
         @Named("osVersion")
         public var osVersion: Okta.OSVersion?
         @Named("screenLockType")
-        public var screenLockType: Okta.DeviceAssuranceAndroidPlatform.ScreenLockType?
-        @Named("secureHardwarePresent")
-        public var secureHardwarePresent: Bool?
+        public var screenLockType: Okta.DeviceAssuranceIOSPlatform.ScreenLockType?
         @Named("thirdPartySignalProviders")
-        public var thirdPartySignalProviders: Okta.DeviceAssuranceAndroidPlatform.ThirdPartySignalProviders?
+        public var thirdPartySignalProviders: Okta.DeviceAssuranceIOSPlatform.ThirdPartySignalProviders?
 
         public init(
             createdBy: String? = nil,
             createdDate: String? = nil,
-            displayRemediationMode: Okta.DeviceAssuranceAndroidPlatform.DisplayRemediationMode? = nil,
+            displayRemediationMode: Okta.DeviceAssuranceIOSPlatform.DisplayRemediationMode? = nil,
             gracePeriod: Okta.GracePeriod? = nil,
             id: String? = nil,
             lastUpdate: String? = nil,
             lastUpdatedBy: String? = nil,
             name: String? = nil,
-            platform: Okta.DeviceAssuranceAndroidPlatform.Platform? = nil,
+            platform: Okta.DeviceAssuranceIOSPlatform.Platform? = nil,
             links: Okta.LinksSelf? = nil,
-            callerContext: Okta.CallerContext? = nil,
-            diskEncryptionType: Okta.DeviceAssuranceAndroidPlatform.DiskEncryptionType? = nil,
             jailbreak: Bool? = nil,
             osVersion: Okta.OSVersion? = nil,
-            screenLockType: Okta.DeviceAssuranceAndroidPlatform.ScreenLockType? = nil,
-            secureHardwarePresent: Bool? = nil,
-            thirdPartySignalProviders: Okta.DeviceAssuranceAndroidPlatform.ThirdPartySignalProviders? = nil
+            screenLockType: Okta.DeviceAssuranceIOSPlatform.ScreenLockType? = nil,
+            thirdPartySignalProviders: Okta.DeviceAssuranceIOSPlatform.ThirdPartySignalProviders? = nil
         ) {
             self.createdBy = createdBy
             self.createdDate = createdDate
@@ -66,18 +57,15 @@ extension Okta {
             self.name = name
             self.platform = platform
             self.links = links
-            self.callerContext = callerContext
-            self.diskEncryptionType = diskEncryptionType
             self.jailbreak = jailbreak
             self.osVersion = osVersion
             self.screenLockType = screenLockType
-            self.secureHardwarePresent = secureHardwarePresent
             self.thirdPartySignalProviders = thirdPartySignalProviders
         }
     }
 }
 
-extension Okta.DeviceAssuranceAndroidPlatform.DisplayRemediationMode {
+extension Okta.DeviceAssuranceIOSPlatform.DisplayRemediationMode {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -98,7 +86,7 @@ extension Okta.DeviceAssuranceAndroidPlatform.DisplayRemediationMode {
     }
 }
 
-extension Okta.DeviceAssuranceAndroidPlatform.Platform {
+extension Okta.DeviceAssuranceIOSPlatform.Platform {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -125,36 +113,7 @@ extension Okta.DeviceAssuranceAndroidPlatform.Platform {
     }
 }
 
-extension Okta.DeviceAssuranceAndroidPlatform.DiskEncryptionType.Include {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "FULL": .full
-            case "USER": .user
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .full: "FULL"
-        case .user: "USER"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.DeviceAssuranceAndroidPlatform.DiskEncryptionType {
-    public enum Include: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case full
-        case user
-        case other(String)
-    }
-}
-
-extension Okta.DeviceAssuranceAndroidPlatform.ScreenLockType.Include {
+extension Okta.DeviceAssuranceIOSPlatform.ScreenLockType.Include {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -177,7 +136,7 @@ extension Okta.DeviceAssuranceAndroidPlatform.ScreenLockType.Include {
     }
 }
 
-extension Okta.DeviceAssuranceAndroidPlatform.ScreenLockType {
+extension Okta.DeviceAssuranceIOSPlatform.ScreenLockType {
     public enum Include: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case biometric
         case none
@@ -186,7 +145,7 @@ extension Okta.DeviceAssuranceAndroidPlatform.ScreenLockType {
     }
 }
 
-extension Okta.DeviceAssuranceAndroidPlatform {
+extension Okta.DeviceAssuranceIOSPlatform {
     public enum DisplayRemediationMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case hide
         case show
@@ -194,7 +153,7 @@ extension Okta.DeviceAssuranceAndroidPlatform {
     }
 }
 
-extension Okta.DeviceAssuranceAndroidPlatform {
+extension Okta.DeviceAssuranceIOSPlatform {
     public enum Platform: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case android
         case chromeos
@@ -205,38 +164,24 @@ extension Okta.DeviceAssuranceAndroidPlatform {
     }
 }
 
-extension Okta.DeviceAssuranceAndroidPlatform {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct DiskEncryptionType: Hashable, Sendable, JSON.Coded {
-        public var include: [Okta.DeviceAssuranceAndroidPlatform.DiskEncryptionType.Include]?
-
-        public init(include: [Okta.DeviceAssuranceAndroidPlatform.DiskEncryptionType.Include]? = nil) {
-            self.include = include
-        }
-    }
-}
-
-extension Okta.DeviceAssuranceAndroidPlatform {
+extension Okta.DeviceAssuranceIOSPlatform {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ScreenLockType: Hashable, Sendable, JSON.Coded {
-        public var include: [Okta.DeviceAssuranceAndroidPlatform.ScreenLockType.Include]?
+        public var include: [Okta.DeviceAssuranceIOSPlatform.ScreenLockType.Include]?
 
-        public init(include: [Okta.DeviceAssuranceAndroidPlatform.ScreenLockType.Include]? = nil) {
+        public init(include: [Okta.DeviceAssuranceIOSPlatform.ScreenLockType.Include]? = nil) {
             self.include = include
         }
     }
 }
 
-extension Okta.DeviceAssuranceAndroidPlatform {
+extension Okta.DeviceAssuranceIOSPlatform {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ThirdPartySignalProviders: Hashable, Sendable, JSON.Coded {
-        @Named("androidDeviceTrust")
-        public var androidDeviceTrust: Okta.AndroidDeviceTrust?
         @Named("devicePostureIdP")
         public var devicePostureIdP: Okta.DevicePostureIdP?
 
-        public init(androidDeviceTrust: Okta.AndroidDeviceTrust? = nil, devicePostureIdP: Okta.DevicePostureIdP? = nil) {
-            self.androidDeviceTrust = androidDeviceTrust
+        public init(devicePostureIdP: Okta.DevicePostureIdP? = nil) {
             self.devicePostureIdP = devicePostureIdP
         }
     }

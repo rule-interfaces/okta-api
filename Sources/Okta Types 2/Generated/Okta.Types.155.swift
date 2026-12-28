@@ -4,17 +4,28 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DomainLinks: Hashable, Sendable, JSON.Coded {
+    public struct LinksSelfAndFullUsersLifecycle: Hashable, Sendable, JSON.Coded {
         public var `self`: Okta.HrefObjectSelfLink?
-        public var brand: Okta.HrefObject?
-        public var certificate: Okta.HrefObject?
-        public var verify: Okta.HrefObject?
+        public var activate: Okta.HrefObjectActivateLink?
+        public var deactivate: Okta.HrefObjectDeactivateLink?
+        public var suspend: Okta.HrefObjectSuspendLink?
+        public var unsuspend: Okta.HrefObjectUnsuspendLink?
+        public var users: Okta.HrefObject?
 
-        public init(self _self: Okta.HrefObjectSelfLink? = nil, brand: Okta.HrefObject? = nil, certificate: Okta.HrefObject? = nil, verify: Okta.HrefObject? = nil) {
+        public init(
+            self _self: Okta.HrefObjectSelfLink? = nil,
+            activate: Okta.HrefObjectActivateLink? = nil,
+            deactivate: Okta.HrefObjectDeactivateLink? = nil,
+            suspend: Okta.HrefObjectSuspendLink? = nil,
+            unsuspend: Okta.HrefObjectUnsuspendLink? = nil,
+            users: Okta.HrefObject? = nil
+        ) {
             self.`self` = _self
-            self.brand = brand
-            self.certificate = certificate
-            self.verify = verify
+            self.activate = activate
+            self.deactivate = deactivate
+            self.suspend = suspend
+            self.unsuspend = unsuspend
+            self.users = users
         }
     }
 }

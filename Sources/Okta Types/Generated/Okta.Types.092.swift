@@ -9,16 +9,16 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProfileEnrollmentPolicy: Hashable, Sendable, JSON.Coded {
+    public struct PostAuthSessionPolicy: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public var type: Okta.ProfileEnrollmentPolicy.TypeValue
+        public var type: Okta.PostAuthSessionPolicy.TypeValue
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var description: String?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var priority: Int64?
-        public var status: Okta.ProfileEnrollmentPolicy.Status?
+        public var status: Okta.PostAuthSessionPolicy.Status?
         public var system: Bool?
         @Named("_embedded")
         public var embedded: [String: JSON]?
@@ -28,13 +28,13 @@ extension Okta {
 
         public init(
             name: String,
-            type: Okta.ProfileEnrollmentPolicy.TypeValue,
+            type: Okta.PostAuthSessionPolicy.TypeValue,
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             description: String? = nil,
             id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             priority: Int64? = nil,
-            status: Okta.ProfileEnrollmentPolicy.Status? = nil,
+            status: Okta.PostAuthSessionPolicy.Status? = nil,
             system: Bool? = nil,
             embedded: [String: JSON]? = nil,
             links: Okta.PolicyLinks? = nil,
@@ -56,7 +56,7 @@ extension Okta {
     }
 }
 
-extension Okta.ProfileEnrollmentPolicy.Status {
+extension Okta.PostAuthSessionPolicy.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -77,7 +77,7 @@ extension Okta.ProfileEnrollmentPolicy.Status {
     }
 }
 
-extension Okta.ProfileEnrollmentPolicy.TypeValue {
+extension Okta.PostAuthSessionPolicy.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -118,7 +118,7 @@ extension Okta.ProfileEnrollmentPolicy.TypeValue {
     }
 }
 
-extension Okta.ProfileEnrollmentPolicy {
+extension Okta.PostAuthSessionPolicy {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case inactive
@@ -126,7 +126,7 @@ extension Okta.ProfileEnrollmentPolicy {
     }
 }
 
-extension Okta.ProfileEnrollmentPolicy {
+extension Okta.PostAuthSessionPolicy {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case accessPolicy
         case entityRisk

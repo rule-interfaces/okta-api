@@ -3,15 +3,13 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventHookChannelConfigAuthScheme: Hashable, Sendable, JSON.Coded {
-        public var key: String?
-        public var type: String?
-        public var value: String?
+    public struct EventHookFilterMapObject: Hashable, Sendable, JSON.Coded {
+        public var condition: Okta.EventHookFilterMapObjectCondition?
+        public var event: String?
 
-        public init(key: String? = nil, type: String? = nil, value: String? = nil) {
-            self.key = key
-            self.type = type
-            self.value = value
+        public init(condition: Okta.EventHookFilterMapObjectCondition? = nil, event: String? = nil) {
+            self.condition = condition
+            self.event = event
         }
     }
 }

@@ -2,17 +2,20 @@ import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import Okta_Types_1
+public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OSAccountEmbedded: Hashable, Sendable, JSON.Coded {
-        @Named("accountLinkedEnrollments")
-        public var accountLinkedEnrollments: [Okta.AccountLinkedEnrollment]?
-        public var users: [Okta.User]?
+    public struct RoleAssignedUser: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var orn: String?
+        @Named("_links")
+        public var links: Okta.LinksSelfAndRoles?
 
-        public init(accountLinkedEnrollments: [Okta.AccountLinkedEnrollment]? = nil, users: [Okta.User]? = nil) {
-            self.accountLinkedEnrollments = accountLinkedEnrollments
-            self.users = users
+        public init(id: String? = nil, orn: String? = nil, links: Okta.LinksSelfAndRoles? = nil) {
+            self.id = id
+            self.orn = orn
+            self.links = links
         }
     }
 }

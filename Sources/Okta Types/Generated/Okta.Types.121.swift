@@ -9,37 +9,35 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserFactorTokenHOTP: Hashable, Sendable, JSON.Coded {
+    public struct UserFactorWeb: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("factorType")
         public var factorType: JSON?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var profile: Okta.UserFactorTokenHOTPProfile?
+        public var profile: Okta.UserFactorWebProfile?
         public var provider: String?
-        public var status: Okta.UserFactorTokenHOTP.Status?
+        public var status: Okta.UserFactorWeb.Status?
         @Named("vendorName")
         public var vendorName: String?
         @Named("_embedded")
         public var embedded: [String: JSON]?
         @Named("_links")
         public var links: Okta.UserFactorLinks?
-        @Named("factorProfileId")
-        public var factorProfileId: String?
 
+        @inline(never)
         public init(
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             factorType: JSON? = nil,
             id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            profile: Okta.UserFactorTokenHOTPProfile? = nil,
+            profile: Okta.UserFactorWebProfile? = nil,
             provider: String? = nil,
-            status: Okta.UserFactorTokenHOTP.Status? = nil,
+            status: Okta.UserFactorWeb.Status? = nil,
             vendorName: String? = nil,
             embedded: [String: JSON]? = nil,
-            links: Okta.UserFactorLinks? = nil,
-            factorProfileId: String? = nil
+            links: Okta.UserFactorLinks? = nil
         ) {
             self.created = created
             self.factorType = factorType
@@ -51,12 +49,11 @@ extension Okta {
             self.vendorName = vendorName
             self.embedded = embedded
             self.links = links
-            self.factorProfileId = factorProfileId
         }
     }
 }
 
-extension Okta.UserFactorTokenHOTP.Status {
+extension Okta.UserFactorWeb.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -87,7 +84,7 @@ extension Okta.UserFactorTokenHOTP.Status {
     }
 }
 
-extension Okta.UserFactorTokenHOTP {
+extension Okta.UserFactorWeb {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case disabled

@@ -1,42 +1,20 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PasswordPolicyRecoveryFactorSettings: Hashable, Sendable, JSON.Coded {
-        public var status: Okta.PasswordPolicyRecoveryFactorSettings.Status?
+    public struct AuthenticationMethodChain: Hashable, Sendable, JSON.Coded {
+        @Named("authenticationMethods")
+        public var authenticationMethods: [Okta.AuthenticationMethod]?
+        public var next: [JSON]?
+        @Named("reauthenticateIn")
+        public var reauthenticateIn: String?
 
-        public init(status: Okta.PasswordPolicyRecoveryFactorSettings.Status? = nil) {
-            self.status = status
+        public init(authenticationMethods: [Okta.AuthenticationMethod]? = nil, next: [JSON]? = nil, reauthenticateIn: String? = nil) {
+            self.authenticationMethods = authenticationMethods
+            self.next = next
+            self.reauthenticateIn = reauthenticateIn
         }
-    }
-}
-
-extension Okta.PasswordPolicyRecoveryFactorSettings.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "ACTIVE": .active
-            case "INACTIVE": .inactive
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .active: "ACTIVE"
-        case .inactive: "INACTIVE"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.PasswordPolicyRecoveryFactorSettings {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case active
-        case inactive
-        case other(String)
     }
 }

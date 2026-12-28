@@ -1,23 +1,26 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PasswordPolicyRuleAction: Hashable, Sendable, JSON.Coded {
-        public var access: Okta.PasswordPolicyRuleAction.Access?
+    public struct PolicyRuleAuthContextCondition: Hashable, Sendable, JSON.Coded {
+        @Named("authType")
+        public var authType: Okta.PolicyRuleAuthContextCondition.AuthType?
 
-        public init(access: Okta.PasswordPolicyRuleAction.Access? = nil) {
-            self.access = access
+        public init(authType: Okta.PolicyRuleAuthContextCondition.AuthType? = nil) {
+            self.authType = authType
         }
     }
 }
 
-extension Okta.PasswordPolicyRuleAction.Access {
+extension Okta.PolicyRuleAuthContextCondition.AuthType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ALLOW": .allow
-            case "DENY": .deny
+            case "ANY": .any
+            case "LDAP_INTERFACE": .ldapInterface
+            case "RADIUS": .radius
             default: .other(rawValue)
             }
     }
@@ -26,17 +29,19 @@ extension Okta.PasswordPolicyRuleAction.Access {
 
     public var description: String {
         switch self {
-        case .allow: "ALLOW"
-        case .deny: "DENY"
+        case .any: "ANY"
+        case .ldapInterface: "LDAP_INTERFACE"
+        case .radius: "RADIUS"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.PasswordPolicyRuleAction {
-    public enum Access: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case allow
-        case deny
+extension Okta.PolicyRuleAuthContextCondition {
+    public enum AuthType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case any
+        case ldapInterface
+        case radius
         case other(String)
     }
 }

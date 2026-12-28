@@ -3,18 +3,18 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OidcJwksEndpoint: Hashable, Sendable, JSON.Coded {
-        public var binding: Okta.OidcJwksEndpoint.Binding?
+    public struct OAuthTokenEndpoint: Hashable, Sendable, JSON.Coded {
+        public var binding: Okta.OAuthTokenEndpoint.Binding?
         public var url: String?
 
-        public init(binding: Okta.OidcJwksEndpoint.Binding? = nil, url: String? = nil) {
+        public init(binding: Okta.OAuthTokenEndpoint.Binding? = nil, url: String? = nil) {
             self.binding = binding
             self.url = url
         }
     }
 }
 
-extension Okta.OidcJwksEndpoint.Binding {
+extension Okta.OAuthTokenEndpoint.Binding {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -35,7 +35,7 @@ extension Okta.OidcJwksEndpoint.Binding {
     }
 }
 
-extension Okta.OidcJwksEndpoint {
+extension Okta.OAuthTokenEndpoint {
     public enum Binding: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case httpPost
         case httpRedirect

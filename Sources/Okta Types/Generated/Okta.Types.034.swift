@@ -9,18 +9,18 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OSAccountWindows: Hashable, Sendable, JSON.Coded {
+    public struct OSAccountMacOS: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         @Named("deviceId")
         public var deviceId: String
         public var id: String
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var platform: Okta.OSAccountWindows.Platform
-        public var status: Okta.OSAccountWindows.Status
+        public var platform: Okta.OSAccountMacOS.Platform
+        public var status: Okta.OSAccountMacOS.Status
         @Named("_links")
         public var links: Okta.OSAccountLinks
-        public var profile: Okta.WindowsOSAccountProfile
+        public var profile: Okta.MacOSAccountProfile
         @Named("lastSeenAt")
         public var lastSeenAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("resourceAlternateId")
@@ -39,10 +39,10 @@ extension Okta {
             deviceId: String,
             id: String,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            platform: Okta.OSAccountWindows.Platform,
-            status: Okta.OSAccountWindows.Status,
+            platform: Okta.OSAccountMacOS.Platform,
+            status: Okta.OSAccountMacOS.Status,
             links: Okta.OSAccountLinks,
-            profile: Okta.WindowsOSAccountProfile,
+            profile: Okta.MacOSAccountProfile,
             lastSeenAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             resourceAlternateId: String? = nil,
             resourceDisplayName: Okta.OSAccountDisplayName? = nil,
@@ -68,7 +68,7 @@ extension Okta {
     }
 }
 
-extension Okta.OSAccountWindows.Platform {
+extension Okta.OSAccountMacOS.Platform {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -89,7 +89,7 @@ extension Okta.OSAccountWindows.Platform {
     }
 }
 
-extension Okta.OSAccountWindows.Status {
+extension Okta.OSAccountMacOS.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -110,7 +110,7 @@ extension Okta.OSAccountWindows.Status {
     }
 }
 
-extension Okta.OSAccountWindows {
+extension Okta.OSAccountMacOS {
     public enum Platform: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case macos
         case windows
@@ -118,7 +118,7 @@ extension Okta.OSAccountWindows {
     }
 }
 
-extension Okta.OSAccountWindows {
+extension Okta.OSAccountMacOS {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case deleted

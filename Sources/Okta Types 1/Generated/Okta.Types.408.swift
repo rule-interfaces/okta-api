@@ -4,43 +4,14 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PlatformConditionEvaluatorPlatformOperatingSystemVersion: Hashable, Sendable, JSON.Coded {
-        @Named("matchType")
-        public var matchType: Okta.PlatformConditionEvaluatorPlatformOperatingSystemVersion.MatchType?
-        public var value: String?
+    public struct AuthenticatorMethodConstraint: Hashable, Sendable, JSON.Coded {
+        @Named("allowedAuthenticators")
+        public var allowedAuthenticators: [Okta.AuthenticatorIdentity]?
+        public var method: String?
 
-        public init(matchType: Okta.PlatformConditionEvaluatorPlatformOperatingSystemVersion.MatchType? = nil, value: String? = nil) {
-            self.matchType = matchType
-            self.value = value
+        public init(allowedAuthenticators: [Okta.AuthenticatorIdentity]? = nil, method: String? = nil) {
+            self.allowedAuthenticators = allowedAuthenticators
+            self.method = method
         }
-    }
-}
-
-extension Okta.PlatformConditionEvaluatorPlatformOperatingSystemVersion.MatchType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "EXPRESSION": .expression
-            case "SEMVER": .semver
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .expression: "EXPRESSION"
-        case .semver: "SEMVER"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.PlatformConditionEvaluatorPlatformOperatingSystemVersion {
-    public enum MatchType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case expression
-        case semver
-        case other(String)
     }
 }

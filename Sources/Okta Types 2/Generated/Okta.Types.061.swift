@@ -17,6 +17,7 @@ extension Okta {
         @Named("widgetVersion")
         public var widgetVersion: String?
 
+        @inline(never)
         public init(
             pageContent: String? = nil,
             contentSecurityPolicySetting: Okta.ContentSecurityPolicySetting? = nil,

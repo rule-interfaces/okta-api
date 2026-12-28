@@ -4,16 +4,16 @@ public import Okta_Types
 public import Okta_Types_1
 
 extension Okta.Path.Api.V1.UsersStep {
-    public struct AppLinks: Sendable {
+    public struct Blocks: Sendable {
         package let contract: OktaContracts.API
         package let userId: String
     }
 }
 
 extension Okta.Path.Api.V1.UsersStep {
-    public var appLinks: Okta.Path.Api.V1.UsersStep.AppLinks { .init(contract: contract, userId: userId) }
+    public var blocks: Okta.Path.Api.V1.UsersStep.Blocks { .init(contract: contract, userId: userId) }
 }
 
-extension Okta.Path.Api.V1.UsersStep.AppLinks {
-    public func list() async throws(Okta.Failure) -> [Okta.AssignedAppLink] { try await self.contract.api.v1.users.appLinks.list(userId: self.userId) }
+extension Okta.Path.Api.V1.UsersStep.Blocks {
+    public func list() async throws(Okta.Failure) -> [Okta.UserBlock] { try await self.contract.api.v1.users.blocks.list(userId: self.userId) }
 }

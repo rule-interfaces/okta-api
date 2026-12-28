@@ -4,18 +4,18 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IdpDiscoveryPlatformConditionEvaluatorPlatform: Hashable, Sendable, JSON.Coded {
-        public var os: Okta.IdpDiscoveryPlatformConditionEvaluatorPlatformOperatingSystem?
-        public var type: Okta.IdpDiscoveryPlatformConditionEvaluatorPlatform.TypeValue?
+    public struct PlatformConditionEvaluatorPlatform: Hashable, Sendable, JSON.Coded {
+        public var os: Okta.PlatformConditionEvaluatorPlatformOperatingSystem?
+        public var type: Okta.PlatformConditionEvaluatorPlatform.TypeValue?
 
-        public init(os: Okta.IdpDiscoveryPlatformConditionEvaluatorPlatformOperatingSystem? = nil, type: Okta.IdpDiscoveryPlatformConditionEvaluatorPlatform.TypeValue? = nil) {
+        public init(os: Okta.PlatformConditionEvaluatorPlatformOperatingSystem? = nil, type: Okta.PlatformConditionEvaluatorPlatform.TypeValue? = nil) {
             self.os = os
             self.type = type
         }
     }
 }
 
-extension Okta.IdpDiscoveryPlatformConditionEvaluatorPlatform.TypeValue {
+extension Okta.PlatformConditionEvaluatorPlatform.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -40,7 +40,7 @@ extension Okta.IdpDiscoveryPlatformConditionEvaluatorPlatform.TypeValue {
     }
 }
 
-extension Okta.IdpDiscoveryPlatformConditionEvaluatorPlatform {
+extension Okta.PlatformConditionEvaluatorPlatform {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case any
         case desktop

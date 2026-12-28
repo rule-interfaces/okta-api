@@ -1,27 +1,21 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Provisioning: Hashable, Sendable, JSON.Coded {
-        public var action: Okta.Provisioning.Action?
-        public var conditions: Okta.ProvisioningConditions?
-        public var groups: Okta.ProvisioningGroups?
-        @Named("profileMaster")
-        public var profileMaster: Bool?
+    public struct PolicyAccountLink: Hashable, Sendable, JSON.Coded {
+        public var action: Okta.PolicyAccountLink.Action?
+        public var filter: Okta.PolicyAccountLinkFilter?
 
-        public init(action: Okta.Provisioning.Action? = nil, conditions: Okta.ProvisioningConditions? = nil, groups: Okta.ProvisioningGroups? = nil, profileMaster: Bool? = nil) {
+        public init(action: Okta.PolicyAccountLink.Action? = nil, filter: Okta.PolicyAccountLinkFilter? = nil) {
             self.action = action
-            self.conditions = conditions
-            self.groups = groups
-            self.profileMaster = profileMaster
+            self.filter = filter
         }
     }
 }
 
-extension Okta.Provisioning.Action {
+extension Okta.PolicyAccountLink.Action {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -42,7 +36,7 @@ extension Okta.Provisioning.Action {
     }
 }
 
-extension Okta.Provisioning {
+extension Okta.PolicyAccountLink {
     public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case auto
         case disabled

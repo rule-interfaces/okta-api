@@ -9,20 +9,20 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PostAuthSessionPolicyRule: Hashable, Sendable, JSON.Coded {
+    public struct EntityRiskPolicyRule: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var name: String?
         public var priority: Int64?
-        public var status: Okta.PostAuthSessionPolicyRule.Status?
+        public var status: Okta.EntityRiskPolicyRule.Status?
         public var system: Bool?
-        public var type: Okta.PostAuthSessionPolicyRule.TypeValue?
+        public var type: Okta.EntityRiskPolicyRule.TypeValue?
         @Named("_links")
         public var links: Okta.PolicyLinks?
-        public var actions: Okta.PostAuthSessionPolicyRule.Actions?
-        public var conditions: Okta.PostAuthSessionPolicyRule.Conditions?
+        public var actions: Okta.EntityRiskPolicyRule.Actions?
+        public var conditions: Okta.EntityRiskPolicyRuleConditions?
 
         public init(
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
@@ -30,12 +30,12 @@ extension Okta {
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             name: String? = nil,
             priority: Int64? = nil,
-            status: Okta.PostAuthSessionPolicyRule.Status? = nil,
+            status: Okta.EntityRiskPolicyRule.Status? = nil,
             system: Bool? = nil,
-            type: Okta.PostAuthSessionPolicyRule.TypeValue? = nil,
+            type: Okta.EntityRiskPolicyRule.TypeValue? = nil,
             links: Okta.PolicyLinks? = nil,
-            actions: Okta.PostAuthSessionPolicyRule.Actions? = nil,
-            conditions: Okta.PostAuthSessionPolicyRule.Conditions? = nil
+            actions: Okta.EntityRiskPolicyRule.Actions? = nil,
+            conditions: Okta.EntityRiskPolicyRuleConditions? = nil
         ) {
             self.created = created
             self.id = id
@@ -52,7 +52,7 @@ extension Okta {
     }
 }
 
-extension Okta.PostAuthSessionPolicyRule.Status {
+extension Okta.EntityRiskPolicyRule.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -73,7 +73,7 @@ extension Okta.PostAuthSessionPolicyRule.Status {
     }
 }
 
-extension Okta.PostAuthSessionPolicyRule.TypeValue {
+extension Okta.EntityRiskPolicyRule.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -114,19 +114,18 @@ extension Okta.PostAuthSessionPolicyRule.TypeValue {
     }
 }
 
-extension Okta.PostAuthSessionPolicyRule.Actions {
+extension Okta.EntityRiskPolicyRule.Actions {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PostAuthSession: Hashable, Sendable, JSON.Coded {
-        @Named("failureActions")
-        public var failureActions: [Okta.PostAuthSessionFailureActionsObject]?
+    public struct EntityRisk: Hashable, Sendable, JSON.Coded {
+        public var actions: [Okta.EntityRiskPolicyRuleActionsObject]?
 
-        public init(failureActions: [Okta.PostAuthSessionFailureActionsObject]? = nil) {
-            self.failureActions = failureActions
+        public init(actions: [Okta.EntityRiskPolicyRuleActionsObject]? = nil) {
+            self.actions = actions
         }
     }
 }
 
-extension Okta.PostAuthSessionPolicyRule {
+extension Okta.EntityRiskPolicyRule {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case inactive
@@ -134,7 +133,7 @@ extension Okta.PostAuthSessionPolicyRule {
     }
 }
 
-extension Okta.PostAuthSessionPolicyRule {
+extension Okta.EntityRiskPolicyRule {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case accessPolicy
         case deviceSignalCollection
@@ -152,25 +151,14 @@ extension Okta.PostAuthSessionPolicyRule {
     }
 }
 
-extension Okta.PostAuthSessionPolicyRule {
+extension Okta.EntityRiskPolicyRule {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Actions: Hashable, Sendable, JSON.Coded {
-        @Named("postAuthSession")
-        public var postAuthSession: Okta.PostAuthSessionPolicyRule.Actions.PostAuthSession?
+        @Named("entityRisk")
+        public var entityRisk: Okta.EntityRiskPolicyRule.Actions.EntityRisk?
 
-        public init(postAuthSession: Okta.PostAuthSessionPolicyRule.Actions.PostAuthSession? = nil) {
-            self.postAuthSession = postAuthSession
-        }
-    }
-}
-
-extension Okta.PostAuthSessionPolicyRule {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Conditions: Hashable, Sendable, JSON.Coded {
-        public var people: Okta.PolicyPeopleCondition?
-
-        public init(people: Okta.PolicyPeopleCondition? = nil) {
-            self.people = people
+        public init(entityRisk: Okta.EntityRiskPolicyRule.Actions.EntityRisk? = nil) {
+            self.entityRisk = entityRisk
         }
     }
 }

@@ -1,27 +1,24 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OktaActiveDirectoryGroupProfile: Hashable, Sendable, JSON.Coded {
-        public var description: String?
-        public var dn: String?
-        @Named("externalId")
-        public var externalId: String?
+    public struct HrefObjectMemberLink: Hashable, Sendable, JSON.Coded {
+        public var href: String
+        public var hints: Okta.HrefHints?
         public var name: String?
-        @Named("samAccountName")
-        public var samAccountName: String?
-        @Named("windowsDomainQualifiedName")
-        public var windowsDomainQualifiedName: String?
+        public var templated: Bool?
+        public var type: String?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(description: String? = nil, dn: String? = nil, externalId: String? = nil, name: String? = nil, samAccountName: String? = nil, windowsDomainQualifiedName: String? = nil) {
-            self.description = description
-            self.dn = dn
-            self.externalId = externalId
+        public init(href: String, hints: Okta.HrefHints? = nil, name: String? = nil, templated: Bool? = nil, type: String? = nil, additional: [String: JSON] = [:]) {
+            self.href = href
+            self.hints = hints
             self.name = name
-            self.samAccountName = samAccountName
-            self.windowsDomainQualifiedName = windowsDomainQualifiedName
+            self.templated = templated
+            self.type = type
+            self.additional = additional
         }
     }
 }

@@ -60,6 +60,7 @@ extension OktaContracts4.Api.V1.Meta.Schemas.Group.Default.Request {
         @Named("_links")
         public var links: Okta.LinksSelf?
 
+        @inline(never)
         public init(
             schema: String? = nil,
             created: String? = nil,

@@ -9,54 +9,58 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TrustedOrigin: Hashable, Sendable, JSON.Coded {
+    public struct TacAuthenticatorEnrollment: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("createdBy")
-        public var createdBy: String?
         public var id: String?
+        public var key: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("lastUpdatedBy")
-        public var lastUpdatedBy: String?
         public var name: String?
-        public var origin: String?
-        public var scopes: [Okta.TrustedOriginScope]?
-        public var status: Okta.TrustedOrigin.Status?
+        public var nickname: String?
+        public var profile: Okta.AuthenticatorProfileTacResponsePost?
+        public var status: String?
+        public var type: Okta.TacAuthenticatorEnrollment.TypeValue?
         @Named("_links")
-        public var links: Okta.LinksSelfAndLifecycle?
+        public var links: Okta.AuthenticatorEnrollmentLinks?
 
         public init(
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            createdBy: String? = nil,
             id: String? = nil,
+            key: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            lastUpdatedBy: String? = nil,
             name: String? = nil,
-            origin: String? = nil,
-            scopes: [Okta.TrustedOriginScope]? = nil,
-            status: Okta.TrustedOrigin.Status? = nil,
-            links: Okta.LinksSelfAndLifecycle? = nil
+            nickname: String? = nil,
+            profile: Okta.AuthenticatorProfileTacResponsePost? = nil,
+            status: String? = nil,
+            type: Okta.TacAuthenticatorEnrollment.TypeValue? = nil,
+            links: Okta.AuthenticatorEnrollmentLinks? = nil
         ) {
             self.created = created
-            self.createdBy = createdBy
             self.id = id
+            self.key = key
             self.lastUpdated = lastUpdated
-            self.lastUpdatedBy = lastUpdatedBy
             self.name = name
-            self.origin = origin
-            self.scopes = scopes
+            self.nickname = nickname
+            self.profile = profile
             self.status = status
+            self.type = type
             self.links = links
         }
     }
 }
 
-extension Okta.TrustedOrigin.Status {
+extension Okta.TacAuthenticatorEnrollment.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ACTIVE": .active
-            case "INACTIVE": .inactive
+            case "app": .app
+            case "email": .email
+            case "federated": .federated
+            case "password": .password
+            case "phone": .phone
+            case "security_key": .securityKey
+            case "security_question": .securityQuestion
+            case "tac": .tac
             default: .other(rawValue)
             }
     }
@@ -65,17 +69,29 @@ extension Okta.TrustedOrigin.Status {
 
     public var description: String {
         switch self {
-        case .active: "ACTIVE"
-        case .inactive: "INACTIVE"
+        case .app: "app"
+        case .email: "email"
+        case .federated: "federated"
+        case .password: "password"
+        case .phone: "phone"
+        case .securityKey: "security_key"
+        case .securityQuestion: "security_question"
+        case .tac: "tac"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.TrustedOrigin {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case active
-        case inactive
+extension Okta.TacAuthenticatorEnrollment {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case app
+        case email
+        case federated
+        case password
+        case phone
+        case securityKey
+        case securityQuestion
+        case tac
         case other(String)
     }
 }

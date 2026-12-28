@@ -6,31 +6,26 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EntitlementValuesResponse: Hashable, Sendable, JSON.Coded {
-        @Named("entitlementValues")
-        public var entitlementValues: [Okta.EntitlementValue]?
+    public struct GovernanceBundlesResponse: Hashable, Sendable, JSON.Coded {
+        public var bundles: [Okta.GovernanceBundle]?
         @Named("_links")
-        public var links: Okta.EntitlementValuesResponse.Links?
+        public var links: Okta.GovernanceBundlesResponse.Links?
 
-        public init(entitlementValues: [Okta.EntitlementValue]? = nil, links: Okta.EntitlementValuesResponse.Links? = nil) {
-            self.entitlementValues = entitlementValues
+        public init(bundles: [Okta.GovernanceBundle]? = nil, links: Okta.GovernanceBundlesResponse.Links? = nil) {
+            self.bundles = bundles
             self.links = links
         }
     }
 }
 
-extension Okta.EntitlementValuesResponse {
+extension Okta.GovernanceBundlesResponse {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Links: Hashable, Sendable, JSON.Coded {
         public var `self`: Okta.HrefObjectSelfLink?
-        public var bundle: Okta.BundleLink?
-        public var entitlements: Okta.EntitlementsLink?
         public var next: Okta.HrefObjectNextLink?
 
-        public init(self _self: Okta.HrefObjectSelfLink? = nil, bundle: Okta.BundleLink? = nil, entitlements: Okta.EntitlementsLink? = nil, next: Okta.HrefObjectNextLink? = nil) {
+        public init(self _self: Okta.HrefObjectSelfLink? = nil, next: Okta.HrefObjectNextLink? = nil) {
             self.`self` = _self
-            self.bundle = bundle
-            self.entitlements = entitlements
             self.next = next
         }
     }

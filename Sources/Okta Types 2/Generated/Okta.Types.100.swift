@@ -8,27 +8,27 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogStreamSplunk: Hashable, Sendable, JSON.Coded {
+    public struct LogStreamAws: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var id: String
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var name: String
-        public var status: Okta.LogStreamSplunk.Status
-        public var type: Okta.LogStreamSplunk.TypeValue
+        public var status: Okta.LogStreamAws.Status
+        public var type: Okta.LogStreamAws.TypeValue
         @Named("_links")
         public var links: Okta.LogStreamLinksSelfAndLifecycle
-        public var settings: Okta.LogStreamSettingsSplunk
+        public var settings: Okta.LogStreamSettingsAws
 
         public init(
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             id: String,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             name: String,
-            status: Okta.LogStreamSplunk.Status,
-            type: Okta.LogStreamSplunk.TypeValue,
+            status: Okta.LogStreamAws.Status,
+            type: Okta.LogStreamAws.TypeValue,
             links: Okta.LogStreamLinksSelfAndLifecycle,
-            settings: Okta.LogStreamSettingsSplunk
+            settings: Okta.LogStreamSettingsAws
         ) {
             self.created = created
             self.id = id
@@ -42,7 +42,7 @@ extension Okta {
     }
 }
 
-extension Okta.LogStreamSplunk.Status {
+extension Okta.LogStreamAws.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -63,7 +63,7 @@ extension Okta.LogStreamSplunk.Status {
     }
 }
 
-extension Okta.LogStreamSplunk.TypeValue {
+extension Okta.LogStreamAws.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -84,7 +84,7 @@ extension Okta.LogStreamSplunk.TypeValue {
     }
 }
 
-extension Okta.LogStreamSplunk {
+extension Okta.LogStreamAws {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case inactive
@@ -92,7 +92,7 @@ extension Okta.LogStreamSplunk {
     }
 }
 
-extension Okta.LogStreamSplunk {
+extension Okta.LogStreamAws {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case awsEventbridge
         case splunkCloudLogstreaming

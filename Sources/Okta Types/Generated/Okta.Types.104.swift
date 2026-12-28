@@ -9,39 +9,54 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ThreatInsightConfiguration: Hashable, Sendable, JSON.Coded {
-        public var action: Okta.ThreatInsightConfiguration.Action
+    public struct TrustedOrigin: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("excludeZones")
-        public var excludeZones: [String]?
+        @Named("createdBy")
+        public var createdBy: String?
+        public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("lastUpdatedBy")
+        public var lastUpdatedBy: String?
+        public var name: String?
+        public var origin: String?
+        public var scopes: [Okta.TrustedOriginScope]?
+        public var status: Okta.TrustedOrigin.Status?
         @Named("_links")
-        public var links: Okta.LinksSelf?
+        public var links: Okta.LinksSelfAndLifecycle?
 
         public init(
-            action: Okta.ThreatInsightConfiguration.Action,
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            excludeZones: [String]? = nil,
+            createdBy: String? = nil,
+            id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            links: Okta.LinksSelf? = nil
+            lastUpdatedBy: String? = nil,
+            name: String? = nil,
+            origin: String? = nil,
+            scopes: [Okta.TrustedOriginScope]? = nil,
+            status: Okta.TrustedOrigin.Status? = nil,
+            links: Okta.LinksSelfAndLifecycle? = nil
         ) {
-            self.action = action
             self.created = created
-            self.excludeZones = excludeZones
+            self.createdBy = createdBy
+            self.id = id
             self.lastUpdated = lastUpdated
+            self.lastUpdatedBy = lastUpdatedBy
+            self.name = name
+            self.origin = origin
+            self.scopes = scopes
+            self.status = status
             self.links = links
         }
     }
 }
 
-extension Okta.ThreatInsightConfiguration.Action {
+extension Okta.TrustedOrigin.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "none": .none
-            case "audit": .audit
-            case "block": .block
+            case "ACTIVE": .active
+            case "INACTIVE": .inactive
             default: .other(rawValue)
             }
     }
@@ -50,19 +65,17 @@ extension Okta.ThreatInsightConfiguration.Action {
 
     public var description: String {
         switch self {
-        case .none: "none"
-        case .audit: "audit"
-        case .block: "block"
+        case .active: "ACTIVE"
+        case .inactive: "INACTIVE"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.ThreatInsightConfiguration {
-    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case none
-        case audit
-        case block
+extension Okta.TrustedOrigin {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case inactive
         case other(String)
     }
 }

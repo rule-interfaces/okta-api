@@ -8,27 +8,43 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserResponseSchema: Hashable, Sendable, JSON.Coded {
+    public struct IamRole: Hashable, Sendable, JSON.Coded {
+        public var description: String
+        public var label: String
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("externalId")
-        public var externalId: String?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var profile: Okta.IdentitySourceUserProfileForUpsert?
+        @Named("_links")
+        public var links: Okta.IamRole.Links?
 
         public init(
+            description: String,
+            label: String,
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            externalId: String? = nil,
             id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            profile: Okta.IdentitySourceUserProfileForUpsert? = nil
+            links: Okta.IamRole.Links? = nil
         ) {
+            self.description = description
+            self.label = label
             self.created = created
-            self.externalId = externalId
             self.id = id
             self.lastUpdated = lastUpdated
-            self.profile = profile
+            self.links = links
+        }
+    }
+}
+
+extension Okta.IamRole {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Links: Hashable, Sendable, JSON.Coded {
+        public var `self`: Okta.HrefObjectSelfLink?
+        public var permissions: Okta.HrefObject?
+
+        public init(self _self: Okta.HrefObjectSelfLink? = nil, permissions: Okta.HrefObject? = nil) {
+            self.`self` = _self
+            self.permissions = permissions
         }
     }
 }

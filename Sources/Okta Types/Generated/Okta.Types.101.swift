@@ -1,39 +1,63 @@
-public import Coder
 import Coder_Macros
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Okta_Types_1
 public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Realm: Hashable, Sendable, JSON.Coded {
-        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct SecurityEventsProviderResponse: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        @Named("isDefault")
-        public var isDefault: Bool?
-        @Named("lastUpdated")
-        public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var profile: Okta.RealmProfile?
+        public var name: String?
+        public var settings: Okta.SecurityEventsProviderSettingsResponse?
+        public var status: Okta.SecurityEventsProviderResponse.Status?
+        public var type: String?
         @Named("_links")
-        public var links: Okta.LinksSelf?
+        public var links: Okta.LinksSelfAndLifecycle?
 
         public init(
-            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             id: String? = nil,
-            isDefault: Bool? = nil,
-            lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            profile: Okta.RealmProfile? = nil,
-            links: Okta.LinksSelf? = nil
+            name: String? = nil,
+            settings: Okta.SecurityEventsProviderSettingsResponse? = nil,
+            status: Okta.SecurityEventsProviderResponse.Status? = nil,
+            type: String? = nil,
+            links: Okta.LinksSelfAndLifecycle? = nil
         ) {
-            self.created = created
             self.id = id
-            self.isDefault = isDefault
-            self.lastUpdated = lastUpdated
-            self.profile = profile
+            self.name = name
+            self.settings = settings
+            self.status = status
+            self.type = type
             self.links = links
         }
+    }
+}
+
+extension Okta.SecurityEventsProviderResponse.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ACTIVE": .active
+            case "INACTIVE": .inactive
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .active: "ACTIVE"
+        case .inactive: "INACTIVE"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.SecurityEventsProviderResponse {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case inactive
+        case other(String)
     }
 }

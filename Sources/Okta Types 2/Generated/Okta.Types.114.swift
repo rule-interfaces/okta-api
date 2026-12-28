@@ -1,57 +1,98 @@
+public import Coder
 import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SimulatePolicyBody: Hashable, Sendable, JSON.Coded {
-        @Named("appInstance")
-        public var appInstance: String
-        @Named("policyContext")
-        public var policyContext: Okta.PolicyContext?
-        @Named("policyTypes")
-        public var policyTypes: [Okta.SimulatePolicyBody.PolicyTypes]?
+    public struct ChildOrg: Hashable, Sendable, JSON.Coded {
+        public var admin: Okta.OrgCreationAdmin
+        public let edition: Okta.ChildOrg.Edition
+        public var name: String
+        public var subdomain: String
+        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var id: String?
+        @Named("lastUpdated")
+        public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var settings: JSON?
+        public var status: String?
+        public var token: String?
+        @Named("tokenType")
+        public var tokenType: String?
+        public var website: String?
+        @Named("_links")
+        public var links: JSON?
 
-        public init(appInstance: String, policyContext: Okta.PolicyContext? = nil, policyTypes: [Okta.SimulatePolicyBody.PolicyTypes]? = nil) {
-            self.appInstance = appInstance
-            self.policyContext = policyContext
-            self.policyTypes = policyTypes
+        public init(
+            admin: Okta.OrgCreationAdmin,
+            name: String,
+            subdomain: String,
+            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            id: String? = nil,
+            lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            settings: JSON? = nil,
+            status: String? = nil,
+            token: String? = nil,
+            tokenType: String? = nil,
+            website: String? = nil,
+            links: JSON? = nil
+        ) {
+            self.admin = admin
+            self.name = name
+            self.subdomain = subdomain
+            self.created = created
+            self.id = id
+            self.lastUpdated = lastUpdated
+            self.settings = settings
+            self.status = status
+            self.token = token
+            self.tokenType = tokenType
+            self.website = website
+            self.links = links
+            self.edition = .sku
+        }
+
+        private init(
+            admin: Okta.OrgCreationAdmin,
+            edition: Okta.ChildOrg.Edition,
+            name: String,
+            subdomain: String,
+            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?,
+            id: String?,
+            lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?,
+            settings: JSON?,
+            status: String?,
+            token: String?,
+            tokenType: String?,
+            website: String?,
+            links: JSON?
+        ) {
+            self.admin = admin
+            self.edition = edition
+            self.name = name
+            self.subdomain = subdomain
+            self.created = created
+            self.id = id
+            self.lastUpdated = lastUpdated
+            self.settings = settings
+            self.status = status
+            self.token = token
+            self.tokenType = tokenType
+            self.website = website
+            self.links = links
         }
     }
 }
 
-extension Okta.SimulatePolicyBody.PolicyTypes {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "ACCESS_POLICY": .accessPolicy
-            case "MFA_ENROLL": .mfaEnroll
-            case "OKTA_SIGN_ON": .oktaSignOn
-            case "PROFILE_ENROLLMENT": .profileEnrollment
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .accessPolicy: "ACCESS_POLICY"
-        case .mfaEnroll: "MFA_ENROLL"
-        case .oktaSignOn: "OKTA_SIGN_ON"
-        case .profileEnrollment: "PROFILE_ENROLLMENT"
-        case .other(let value): value
-        }
-    }
+extension Okta.ChildOrg.Edition {
+    public var description: String { rawValue }
 }
 
-extension Okta.SimulatePolicyBody {
-    public enum PolicyTypes: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case accessPolicy
-        case mfaEnroll
-        case oktaSignOn
-        case profileEnrollment
-        case other(String)
+extension Okta.ChildOrg {
+    public enum Edition: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case sku = "SKU"
     }
 }

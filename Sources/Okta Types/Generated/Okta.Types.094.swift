@@ -9,40 +9,39 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EntityRiskPolicy: Hashable, Sendable, JSON.Coded {
+    public struct SessionViolationDetectionPolicy: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public var type: Okta.EntityRiskPolicy.TypeValue
-        public var conditions: String?
+        public var type: Okta.SessionViolationDetectionPolicy.TypeValue
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var description: String?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var priority: Int64?
-        public var status: Okta.EntityRiskPolicy.Status?
+        public var status: Okta.SessionViolationDetectionPolicy.Status?
         public var system: Bool?
         @Named("_embedded")
         public var embedded: [String: JSON]?
         @Named("_links")
         public var links: Okta.PolicyLinks?
+        public var conditions: String?
 
         public init(
             name: String,
-            type: Okta.EntityRiskPolicy.TypeValue,
-            conditions: String? = nil,
+            type: Okta.SessionViolationDetectionPolicy.TypeValue,
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             description: String? = nil,
             id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             priority: Int64? = nil,
-            status: Okta.EntityRiskPolicy.Status? = nil,
+            status: Okta.SessionViolationDetectionPolicy.Status? = nil,
             system: Bool? = nil,
             embedded: [String: JSON]? = nil,
-            links: Okta.PolicyLinks? = nil
+            links: Okta.PolicyLinks? = nil,
+            conditions: String? = nil
         ) {
             self.name = name
             self.type = type
-            self.conditions = conditions
             self.created = created
             self.description = description
             self.id = id
@@ -52,11 +51,12 @@ extension Okta {
             self.system = system
             self.embedded = embedded
             self.links = links
+            self.conditions = conditions
         }
     }
 }
 
-extension Okta.EntityRiskPolicy.Status {
+extension Okta.SessionViolationDetectionPolicy.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -77,7 +77,7 @@ extension Okta.EntityRiskPolicy.Status {
     }
 }
 
-extension Okta.EntityRiskPolicy.TypeValue {
+extension Okta.SessionViolationDetectionPolicy.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -118,7 +118,7 @@ extension Okta.EntityRiskPolicy.TypeValue {
     }
 }
 
-extension Okta.EntityRiskPolicy {
+extension Okta.SessionViolationDetectionPolicy {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case inactive
@@ -126,7 +126,7 @@ extension Okta.EntityRiskPolicy {
     }
 }
 
-extension Okta.EntityRiskPolicy {
+extension Okta.SessionViolationDetectionPolicy {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case accessPolicy
         case entityRisk

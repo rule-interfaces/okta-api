@@ -93,6 +93,7 @@ extension OktaContracts4.Api.V1.Org.Request {
         @Named("_links")
         public var links: Okta.OrgGeneralSettingLinks?
 
+        @inline(never)
         public init(
             address1: String? = nil,
             address2: String? = nil,
@@ -165,6 +166,7 @@ extension OktaContracts4.Api.V1.Org.Request {
         @Named("_links")
         public var links: Okta.OrgGeneralSettingLinks?
 
+        @inline(never)
         public init(
             address1: String? = nil,
             address2: String? = nil,

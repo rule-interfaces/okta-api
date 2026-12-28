@@ -1,26 +1,26 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionViolationDetectionRiskScoreCondition: Hashable, Sendable, JSON.Coded {
-        @Named("minRiskLevel")
-        public var minRiskLevel: Okta.SessionViolationDetectionRiskScoreCondition.MinRiskLevel
+    public struct ClientUpdatePolicyRuleActionsObject: Hashable, Sendable, JSON.Coded {
+        public var action: String?
+        public var value: Okta.ClientUpdatePolicyRuleActionsObject.Value?
 
-        public init(minRiskLevel: Okta.SessionViolationDetectionRiskScoreCondition.MinRiskLevel) {
-            self.minRiskLevel = minRiskLevel
+        public init(action: String? = nil, value: Okta.ClientUpdatePolicyRuleActionsObject.Value? = nil) {
+            self.action = action
+            self.value = value
         }
     }
 }
 
-extension Okta.SessionViolationDetectionRiskScoreCondition.MinRiskLevel {
+extension Okta.ClientUpdatePolicyRuleActionsObject.Value {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "LOW": .low
-            case "MEDIUM": .medium
-            case "HIGH": .high
+            case "ALLOW": .allow
+            case "HOTFIX_ONLY": .hotfixOnly
+            case "DENY": .deny
             default: .other(rawValue)
             }
     }
@@ -29,19 +29,19 @@ extension Okta.SessionViolationDetectionRiskScoreCondition.MinRiskLevel {
 
     public var description: String {
         switch self {
-        case .low: "LOW"
-        case .medium: "MEDIUM"
-        case .high: "HIGH"
+        case .allow: "ALLOW"
+        case .hotfixOnly: "HOTFIX_ONLY"
+        case .deny: "DENY"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.SessionViolationDetectionRiskScoreCondition {
-    public enum MinRiskLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case low
-        case medium
-        case high
+extension Okta.ClientUpdatePolicyRuleActionsObject {
+    public enum Value: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case allow
+        case hotfixOnly
+        case deny
         case other(String)
     }
 }

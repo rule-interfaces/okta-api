@@ -5,30 +5,26 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrgPreferences: Hashable, Sendable, JSON.Coded {
-        @Named("showEndUserFooter")
-        public var showEndUserFooter: Bool?
+    public struct OrgContactUser: Hashable, Sendable, JSON.Coded {
+        @Named("userId")
+        public var userId: String?
         @Named("_links")
-        public var links: Okta.OrgPreferences.Links?
+        public var links: Okta.OrgContactUser.Links?
 
-        public init(showEndUserFooter: Bool? = nil, links: Okta.OrgPreferences.Links? = nil) {
-            self.showEndUserFooter = showEndUserFooter
+        public init(userId: String? = nil, links: Okta.OrgContactUser.Links? = nil) {
+            self.userId = userId
             self.links = links
         }
     }
 }
 
-extension Okta.OrgPreferences {
+extension Okta.OrgContactUser {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Links: Hashable, Sendable, JSON.Coded {
-        @Named("hideEndUserFooter")
-        public var hideEndUserFooter: Okta.HrefObject?
-        @Named("showEndUserFooter")
-        public var showEndUserFooter: Okta.HrefObject?
+        public var user: Okta.HrefObjectUserLink?
 
-        public init(hideEndUserFooter: Okta.HrefObject? = nil, showEndUserFooter: Okta.HrefObject? = nil) {
-            self.hideEndUserFooter = hideEndUserFooter
-            self.showEndUserFooter = showEndUserFooter
+        public init(user: Okta.HrefObjectUserLink? = nil) {
+            self.user = user
         }
     }
 }

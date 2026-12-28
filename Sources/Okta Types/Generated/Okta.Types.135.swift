@@ -6,9 +6,9 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SwaApplicationSettings: Hashable, Sendable, JSON.Coded {
+    public struct OpenIdConnectApplicationSettings: Hashable, Sendable, JSON.Coded {
         @Named("emOptInStatus")
-        public var emOptInStatus: Okta.SwaApplicationSettings.EmOptInStatus?
+        public var emOptInStatus: Okta.OpenIdConnectApplicationSettings.EmOptInStatus?
         @Named("identityStoreId")
         public var identityStoreId: String?
         @Named("implicitAssignment")
@@ -17,16 +17,18 @@ extension Okta {
         public var inlineHookId: String?
         public var notes: Okta.ApplicationSettingsNotes?
         public var notifications: Okta.ApplicationSettingsNotifications?
-        public var app: Okta.SwaApplicationSettingsApplication?
+        @Named("oauthClient")
+        public var oauthClient: Okta.OpenIdConnectApplicationSettingsClient?
 
+        @inline(never)
         public init(
-            emOptInStatus: Okta.SwaApplicationSettings.EmOptInStatus? = nil,
+            emOptInStatus: Okta.OpenIdConnectApplicationSettings.EmOptInStatus? = nil,
             identityStoreId: String? = nil,
             implicitAssignment: Bool? = nil,
             inlineHookId: String? = nil,
             notes: Okta.ApplicationSettingsNotes? = nil,
             notifications: Okta.ApplicationSettingsNotifications? = nil,
-            app: Okta.SwaApplicationSettingsApplication? = nil
+            oauthClient: Okta.OpenIdConnectApplicationSettingsClient? = nil
         ) {
             self.emOptInStatus = emOptInStatus
             self.identityStoreId = identityStoreId
@@ -34,12 +36,12 @@ extension Okta {
             self.inlineHookId = inlineHookId
             self.notes = notes
             self.notifications = notifications
-            self.app = app
+            self.oauthClient = oauthClient
         }
     }
 }
 
-extension Okta.SwaApplicationSettings.EmOptInStatus {
+extension Okta.OpenIdConnectApplicationSettings.EmOptInStatus {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -66,7 +68,7 @@ extension Okta.SwaApplicationSettings.EmOptInStatus {
     }
 }
 
-extension Okta.SwaApplicationSettings {
+extension Okta.OpenIdConnectApplicationSettings {
     public enum EmOptInStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case disabled
         case disabling

@@ -1,66 +1,18 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct APIServiceIntegrationInstanceSecret: Hashable, Sendable, JSON.Coded {
-        public var clientSecret: String
-        public var created: String
-        public var id: String
-        @Named("lastUpdated")
-        public var lastUpdated: String
-        public var secretHash: String
-        public var status: Okta.APIServiceIntegrationInstanceSecret.Status
-        @Named("_links")
-        public var links: Okta.APIServiceIntegrationSecretLinks
+    public struct UserCredentialsWritable: Hashable, Sendable, JSON.Coded {
+        public var password: Okta.PasswordCredential?
+        public var provider: Okta.AuthenticationProviderWritable?
+        public var recoveryQuestion: Okta.RecoveryQuestionCredential?
 
-        public init(
-            clientSecret: String,
-            created: String,
-            id: String,
-            lastUpdated: String,
-            secretHash: String,
-            status: Okta.APIServiceIntegrationInstanceSecret.Status,
-            links: Okta.APIServiceIntegrationSecretLinks
-        ) {
-            self.clientSecret = clientSecret
-            self.created = created
-            self.id = id
-            self.lastUpdated = lastUpdated
-            self.secretHash = secretHash
-            self.status = status
-            self.links = links
+        public init(password: Okta.PasswordCredential? = nil, provider: Okta.AuthenticationProviderWritable? = nil, recoveryQuestion: Okta.RecoveryQuestionCredential? = nil) {
+            self.password = password
+            self.provider = provider
+            self.recoveryQuestion = recoveryQuestion
         }
-    }
-}
-
-extension Okta.APIServiceIntegrationInstanceSecret.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "ACTIVE": .active
-            case "INACTIVE": .inactive
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .active: "ACTIVE"
-        case .inactive: "INACTIVE"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.APIServiceIntegrationInstanceSecret {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case active
-        case inactive
-        case other(String)
     }
 }

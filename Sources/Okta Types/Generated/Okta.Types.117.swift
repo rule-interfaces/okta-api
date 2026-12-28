@@ -1,38 +1,69 @@
+public import Coder
 import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Okta_Types_1
+public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserFactorPushTransactionTimeout: Hashable, Sendable, JSON.Coded {
-        @Named("factorResult")
-        public var factorResult: Okta.UserFactorPushTransactionTimeout.FactorResult?
-        public var profile: Okta.UserFactorPushTransactionTimeout.Profile?
+    public struct UserFactorSecurityQuestion: Hashable, Sendable, JSON.Coded {
+        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("factorType")
+        public var factorType: JSON?
+        public var id: String?
+        @Named("lastUpdated")
+        public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var profile: Okta.UserFactorSecurityQuestionProfile?
+        public var provider: String?
+        public var status: Okta.UserFactorSecurityQuestion.Status?
+        @Named("vendorName")
+        public var vendorName: String?
+        @Named("_embedded")
+        public var embedded: [String: JSON]?
         @Named("_links")
-        public var links: Okta.UserFactorPushTransactionTimeout.Links?
+        public var links: Okta.UserFactorLinks?
 
+        @inline(never)
         public init(
-            factorResult: Okta.UserFactorPushTransactionTimeout.FactorResult? = nil,
-            profile: Okta.UserFactorPushTransactionTimeout.Profile? = nil,
-            links: Okta.UserFactorPushTransactionTimeout.Links? = nil
+            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            factorType: JSON? = nil,
+            id: String? = nil,
+            lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            profile: Okta.UserFactorSecurityQuestionProfile? = nil,
+            provider: String? = nil,
+            status: Okta.UserFactorSecurityQuestion.Status? = nil,
+            vendorName: String? = nil,
+            embedded: [String: JSON]? = nil,
+            links: Okta.UserFactorLinks? = nil
         ) {
-            self.factorResult = factorResult
+            self.created = created
+            self.factorType = factorType
+            self.id = id
+            self.lastUpdated = lastUpdated
             self.profile = profile
+            self.provider = provider
+            self.status = status
+            self.vendorName = vendorName
+            self.embedded = embedded
             self.links = links
         }
     }
 }
 
-extension Okta.UserFactorPushTransactionTimeout.FactorResult {
+extension Okta.UserFactorSecurityQuestion.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "WAITING (with number matching challenge)": .waitingWithNumberMatchingChallenge
-            case "WAITING": .waiting
-            case "SUCCESS": .success
-            case "REJECTED": .rejected
-            case "TIMEOUT": .timeout
+            case "ACTIVE": .active
+            case "DISABLED": .disabled
+            case "ENROLLED": .enrolled
+            case "EXPIRED": .expired
+            case "INACTIVE": .inactive
+            case "NOT_SETUP": .notSetup
+            case "PENDING_ACTIVATION": .pendingActivation
             default: .other(rawValue)
             }
     }
@@ -41,48 +72,27 @@ extension Okta.UserFactorPushTransactionTimeout.FactorResult {
 
     public var description: String {
         switch self {
-        case .waitingWithNumberMatchingChallenge: "WAITING (with number matching challenge)"
-        case .waiting: "WAITING"
-        case .success: "SUCCESS"
-        case .rejected: "REJECTED"
-        case .timeout: "TIMEOUT"
+        case .active: "ACTIVE"
+        case .disabled: "DISABLED"
+        case .enrolled: "ENROLLED"
+        case .expired: "EXPIRED"
+        case .inactive: "INACTIVE"
+        case .notSetup: "NOT_SETUP"
+        case .pendingActivation: "PENDING_ACTIVATION"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.UserFactorPushTransactionTimeout {
-    public enum FactorResult: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case waitingWithNumberMatchingChallenge
-        case waiting
-        case success
-        case rejected
-        case timeout
+extension Okta.UserFactorSecurityQuestion {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case disabled
+        case enrolled
+        case expired
+        case inactive
+        case notSetup
+        case pendingActivation
         case other(String)
-    }
-}
-
-extension Okta.UserFactorPushTransactionTimeout {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Profile: Hashable, Sendable, JSON.Coded {
-        @Named("credentialId")
-        public var credentialId: String?
-
-        public init(credentialId: String? = nil) {
-            self.credentialId = credentialId
-        }
-    }
-}
-
-extension Okta.UserFactorPushTransactionTimeout {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Links: Hashable, Sendable, JSON.Coded {
-        public var verify: Okta.HrefObject?
-        public var factor: Okta.UserFactor?
-
-        public init(verify: Okta.HrefObject? = nil, factor: Okta.UserFactor? = nil) {
-            self.verify = verify
-            self.factor = factor
-        }
     }
 }

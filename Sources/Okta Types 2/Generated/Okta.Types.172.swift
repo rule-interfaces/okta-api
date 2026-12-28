@@ -4,44 +4,19 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InlineHookChannelHttpCreate: Hashable, Sendable, JSON.Coded {
-        public var type: Okta.InlineHookChannelHttpCreate.TypeValue?
-        public var version: String?
-        public var config: Okta.InlineHookHttpConfigCreate?
+    public struct InlineHookLinks: Hashable, Sendable, JSON.Coded {
+        public var `self`: Okta.HrefObjectSelfLink?
+        public var activate: Okta.HrefObject?
+        public var deactivate: Okta.HrefObject?
+        public var delete: Okta.HrefObject?
+        public var execute: Okta.HrefObject?
 
-        public init(type: Okta.InlineHookChannelHttpCreate.TypeValue? = nil, version: String? = nil, config: Okta.InlineHookHttpConfigCreate? = nil) {
-            self.type = type
-            self.version = version
-            self.config = config
+        public init(self _self: Okta.HrefObjectSelfLink? = nil, activate: Okta.HrefObject? = nil, deactivate: Okta.HrefObject? = nil, delete: Okta.HrefObject? = nil, execute: Okta.HrefObject? = nil) {
+            self.`self` = _self
+            self.activate = activate
+            self.deactivate = deactivate
+            self.delete = delete
+            self.execute = execute
         }
-    }
-}
-
-extension Okta.InlineHookChannelHttpCreate.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "HTTP": .http
-            case "OAUTH": .oauth
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .http: "HTTP"
-        case .oauth: "OAUTH"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.InlineHookChannelHttpCreate {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case http
-        case oauth
-        case other(String)
     }
 }

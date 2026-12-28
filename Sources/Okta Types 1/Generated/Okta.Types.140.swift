@@ -298,6 +298,7 @@ extension Okta {
         @Named("TypographyWeightHeadingBold")
         public var typographyWeightHeadingBold: String?
 
+        @inline(never)
         public init(
             borderColorDangerControl: String? = nil,
             borderColorDangerDark: String? = nil,

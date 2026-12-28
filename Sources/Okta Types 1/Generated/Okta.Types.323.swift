@@ -3,22 +3,45 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct HrefObjectRevokeAerialConsent: Hashable, Sendable, JSON.Coded {
-        public var href: String
-        public var hints: Okta.HrefHints?
-        public var name: String?
-        public var templated: Bool?
+    public struct SimulateResultConditions: Hashable, Sendable, JSON.Coded {
+        public var status: Okta.SimulateResultConditions.Status?
         public var type: String?
-        @Rest
-        public var additional: [String: JSON]
 
-        public init(href: String, hints: Okta.HrefHints? = nil, name: String? = nil, templated: Bool? = nil, type: String? = nil, additional: [String: JSON] = [:]) {
-            self.href = href
-            self.hints = hints
-            self.name = name
-            self.templated = templated
+        public init(status: Okta.SimulateResultConditions.Status? = nil, type: String? = nil) {
+            self.status = status
             self.type = type
-            self.additional = additional
         }
+    }
+}
+
+extension Okta.SimulateResultConditions.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "MATCH": .match
+            case "NOT_MATCH": .notMatch
+            case "UNDEFINED": .undefined
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .match: "MATCH"
+        case .notMatch: "NOT_MATCH"
+        case .undefined: "UNDEFINED"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.SimulateResultConditions {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case match
+        case notMatch
+        case undefined
+        case other(String)
     }
 }

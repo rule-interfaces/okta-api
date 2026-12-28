@@ -9,20 +9,20 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionViolationDetectionPolicyRule: Hashable, Sendable, JSON.Coded {
+    public struct DeviceSignalCollectionPolicyRule: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var name: String?
         public var priority: Int64?
-        public var status: Okta.SessionViolationDetectionPolicyRule.Status?
+        public var status: Okta.DeviceSignalCollectionPolicyRule.Status?
         public var system: Bool?
-        public var type: Okta.SessionViolationDetectionPolicyRule.TypeValue?
+        public var type: Okta.DeviceSignalCollectionPolicyRule.TypeValue?
         @Named("_links")
         public var links: Okta.PolicyLinks?
-        public var actions: Okta.SessionViolationDetectionPolicyRule.Actions?
-        public var conditions: Okta.SessionViolationDetectionPolicyRule.Conditions?
+        public var actions: Okta.DeviceSignalCollectionPolicyRuleActions?
+        public var conditions: Okta.DeviceSignalCollectionPolicyRuleConditions?
 
         public init(
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
@@ -30,12 +30,12 @@ extension Okta {
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             name: String? = nil,
             priority: Int64? = nil,
-            status: Okta.SessionViolationDetectionPolicyRule.Status? = nil,
+            status: Okta.DeviceSignalCollectionPolicyRule.Status? = nil,
             system: Bool? = nil,
-            type: Okta.SessionViolationDetectionPolicyRule.TypeValue? = nil,
+            type: Okta.DeviceSignalCollectionPolicyRule.TypeValue? = nil,
             links: Okta.PolicyLinks? = nil,
-            actions: Okta.SessionViolationDetectionPolicyRule.Actions? = nil,
-            conditions: Okta.SessionViolationDetectionPolicyRule.Conditions? = nil
+            actions: Okta.DeviceSignalCollectionPolicyRuleActions? = nil,
+            conditions: Okta.DeviceSignalCollectionPolicyRuleConditions? = nil
         ) {
             self.created = created
             self.id = id
@@ -52,7 +52,7 @@ extension Okta {
     }
 }
 
-extension Okta.SessionViolationDetectionPolicyRule.Status {
+extension Okta.DeviceSignalCollectionPolicyRule.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -73,7 +73,7 @@ extension Okta.SessionViolationDetectionPolicyRule.Status {
     }
 }
 
-extension Okta.SessionViolationDetectionPolicyRule.TypeValue {
+extension Okta.DeviceSignalCollectionPolicyRule.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -114,19 +114,7 @@ extension Okta.SessionViolationDetectionPolicyRule.TypeValue {
     }
 }
 
-extension Okta.SessionViolationDetectionPolicyRule.Actions {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionViolationDetection: Hashable, Sendable, JSON.Coded {
-        @Named("policyEvaluation")
-        public var policyEvaluation: Okta.SessionViolationDetectionPolicyEvaluation?
-
-        public init(policyEvaluation: Okta.SessionViolationDetectionPolicyEvaluation? = nil) {
-            self.policyEvaluation = policyEvaluation
-        }
-    }
-}
-
-extension Okta.SessionViolationDetectionPolicyRule {
+extension Okta.DeviceSignalCollectionPolicyRule {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case inactive
@@ -134,7 +122,7 @@ extension Okta.SessionViolationDetectionPolicyRule {
     }
 }
 
-extension Okta.SessionViolationDetectionPolicyRule {
+extension Okta.DeviceSignalCollectionPolicyRule {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case accessPolicy
         case deviceSignalCollection
@@ -149,31 +137,5 @@ extension Okta.SessionViolationDetectionPolicyRule {
         case clientUpdate
         case identityClaimSourcing
         case other(String)
-    }
-}
-
-extension Okta.SessionViolationDetectionPolicyRule {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Actions: Hashable, Sendable, JSON.Coded {
-        @Named("sessionViolationDetection")
-        public var sessionViolationDetection: Okta.SessionViolationDetectionPolicyRule.Actions.SessionViolationDetection?
-
-        public init(sessionViolationDetection: Okta.SessionViolationDetectionPolicyRule.Actions.SessionViolationDetection? = nil) {
-            self.sessionViolationDetection = sessionViolationDetection
-        }
-    }
-}
-
-extension Okta.SessionViolationDetectionPolicyRule {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Conditions: Hashable, Sendable, JSON.Coded {
-        public var network: Okta.PolicyNetworkCondition?
-        @Named("riskScore")
-        public var riskScore: Okta.SessionViolationDetectionRiskScoreCondition?
-
-        public init(network: Okta.PolicyNetworkCondition? = nil, riskScore: Okta.SessionViolationDetectionRiskScoreCondition? = nil) {
-            self.network = network
-            self.riskScore = riskScore
-        }
     }
 }

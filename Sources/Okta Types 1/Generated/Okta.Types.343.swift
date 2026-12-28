@@ -3,23 +3,25 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AuthenticatorEnrollmentPolicyRuleActionEnroll: Hashable, Sendable, JSON.Coded {
-        public var `self`: Okta.AuthenticatorEnrollmentPolicyRuleActionEnroll.SelfValue?
+    public struct PasswordPolicyAuthenticationProviderCondition: Hashable, Sendable, JSON.Coded {
+        public var include: [String]?
+        public var provider: Okta.PasswordPolicyAuthenticationProviderCondition.Provider?
 
-        public init(self _self: Okta.AuthenticatorEnrollmentPolicyRuleActionEnroll.SelfValue? = nil) {
-            self.`self` = _self
+        public init(include: [String]? = nil, provider: Okta.PasswordPolicyAuthenticationProviderCondition.Provider? = nil) {
+            self.include = include
+            self.provider = provider
         }
     }
 }
 
-extension Okta.AuthenticatorEnrollmentPolicyRuleActionEnroll.SelfValue {
+extension Okta.PasswordPolicyAuthenticationProviderCondition.Provider {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "CHALLENGE": .challenge
-            case "LOGIN": .login
-            case "NEVER": .never
-            case "NEVER_INCLUDING_RECOVERY": .neverIncludingRecovery
+            case "ACTIVE_DIRECTORY": .activeDirectory
+            case "ANY": .any
+            case "LDAP": .ldap
+            case "OKTA": .okta
             default: .other(rawValue)
             }
     }
@@ -28,21 +30,21 @@ extension Okta.AuthenticatorEnrollmentPolicyRuleActionEnroll.SelfValue {
 
     public var description: String {
         switch self {
-        case .challenge: "CHALLENGE"
-        case .login: "LOGIN"
-        case .never: "NEVER"
-        case .neverIncludingRecovery: "NEVER_INCLUDING_RECOVERY"
+        case .activeDirectory: "ACTIVE_DIRECTORY"
+        case .any: "ANY"
+        case .ldap: "LDAP"
+        case .okta: "OKTA"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.AuthenticatorEnrollmentPolicyRuleActionEnroll {
-    public enum SelfValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case challenge
-        case login
-        case never
-        case neverIncludingRecovery
+extension Okta.PasswordPolicyAuthenticationProviderCondition {
+    public enum Provider: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case activeDirectory
+        case any
+        case ldap
+        case okta
         case other(String)
     }
 }

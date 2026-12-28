@@ -5,49 +5,44 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AutoLoginApplicationSettings: Hashable, Sendable, JSON.Coded {
-        @Named("emOptInStatus")
-        public var emOptInStatus: Okta.AutoLoginApplicationSettings.EmOptInStatus?
-        @Named("identityStoreId")
-        public var identityStoreId: String?
-        @Named("implicitAssignment")
-        public var implicitAssignment: Bool?
-        @Named("inlineHookId")
-        public var inlineHookId: String?
-        public var notes: Okta.ApplicationSettingsNotes?
-        public var notifications: Okta.ApplicationSettingsNotifications?
-        @Named("signOn")
-        public var signOn: Okta.AutoLoginApplicationSettingsSignOn?
+    public struct SchemeApplicationCredentials: Hashable, Sendable, JSON.Coded {
+        public var signing: Okta.ApplicationCredentialsSigning?
+        @Named("userNameTemplate")
+        public var userNameTemplate: Okta.ApplicationCredentialsUsernameTemplate?
+        public var password: Okta.PasswordCredential?
+        @Named("revealPassword")
+        public var revealPassword: Bool?
+        public var scheme: Okta.SchemeApplicationCredentials.Scheme?
+        @Named("userName")
+        public var userName: String?
 
         public init(
-            emOptInStatus: Okta.AutoLoginApplicationSettings.EmOptInStatus? = nil,
-            identityStoreId: String? = nil,
-            implicitAssignment: Bool? = nil,
-            inlineHookId: String? = nil,
-            notes: Okta.ApplicationSettingsNotes? = nil,
-            notifications: Okta.ApplicationSettingsNotifications? = nil,
-            signOn: Okta.AutoLoginApplicationSettingsSignOn? = nil
+            signing: Okta.ApplicationCredentialsSigning? = nil,
+            userNameTemplate: Okta.ApplicationCredentialsUsernameTemplate? = nil,
+            password: Okta.PasswordCredential? = nil,
+            revealPassword: Bool? = nil,
+            scheme: Okta.SchemeApplicationCredentials.Scheme? = nil,
+            userName: String? = nil
         ) {
-            self.emOptInStatus = emOptInStatus
-            self.identityStoreId = identityStoreId
-            self.implicitAssignment = implicitAssignment
-            self.inlineHookId = inlineHookId
-            self.notes = notes
-            self.notifications = notifications
-            self.signOn = signOn
+            self.signing = signing
+            self.userNameTemplate = userNameTemplate
+            self.password = password
+            self.revealPassword = revealPassword
+            self.scheme = scheme
+            self.userName = userName
         }
     }
 }
 
-extension Okta.AutoLoginApplicationSettings.EmOptInStatus {
+extension Okta.SchemeApplicationCredentials.Scheme {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "DISABLED": .disabled
-            case "DISABLING": .disabling
-            case "ENABLED": .enabled
-            case "ENABLING": .enabling
-            case "NONE": .none
+            case "ADMIN_SETS_CREDENTIALS": .adminSetsCredentials
+            case "EDIT_PASSWORD_ONLY": .editPasswordOnly
+            case "EDIT_USERNAME_AND_PASSWORD": .editUsernameAndPassword
+            case "EXTERNAL_PASSWORD_SYNC": .externalPasswordSync
+            case "SHARED_USERNAME_AND_PASSWORD": .sharedUsernameAndPassword
             default: .other(rawValue)
             }
     }
@@ -56,23 +51,23 @@ extension Okta.AutoLoginApplicationSettings.EmOptInStatus {
 
     public var description: String {
         switch self {
-        case .disabled: "DISABLED"
-        case .disabling: "DISABLING"
-        case .enabled: "ENABLED"
-        case .enabling: "ENABLING"
-        case .none: "NONE"
+        case .adminSetsCredentials: "ADMIN_SETS_CREDENTIALS"
+        case .editPasswordOnly: "EDIT_PASSWORD_ONLY"
+        case .editUsernameAndPassword: "EDIT_USERNAME_AND_PASSWORD"
+        case .externalPasswordSync: "EXTERNAL_PASSWORD_SYNC"
+        case .sharedUsernameAndPassword: "SHARED_USERNAME_AND_PASSWORD"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.AutoLoginApplicationSettings {
-    public enum EmOptInStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case disabled
-        case disabling
-        case enabled
-        case enabling
-        case none
+extension Okta.SchemeApplicationCredentials {
+    public enum Scheme: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case adminSetsCredentials
+        case editPasswordOnly
+        case editUsernameAndPassword
+        case externalPasswordSync
+        case sharedUsernameAndPassword
         case other(String)
     }
 }

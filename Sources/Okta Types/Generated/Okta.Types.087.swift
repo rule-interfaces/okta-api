@@ -9,50 +9,54 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IdentityClaimSourcingPolicyRule: Hashable, Sendable, JSON.Coded {
+    public struct IdpDiscoveryPolicy: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var type: Okta.IdpDiscoveryPolicy.TypeValue
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var description: String?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var name: String?
         public var priority: Int64?
-        public var status: Okta.IdentityClaimSourcingPolicyRule.Status?
+        public var status: Okta.IdpDiscoveryPolicy.Status?
         public var system: Bool?
-        public var type: Okta.IdentityClaimSourcingPolicyRule.TypeValue?
+        @Named("_embedded")
+        public var embedded: [String: JSON]?
         @Named("_links")
         public var links: Okta.PolicyLinks?
-        public var actions: Okta.IdentityClaimSourcingPolicyRuleAction?
         public var conditions: String?
 
         public init(
+            name: String,
+            type: Okta.IdpDiscoveryPolicy.TypeValue,
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            description: String? = nil,
             id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            name: String? = nil,
             priority: Int64? = nil,
-            status: Okta.IdentityClaimSourcingPolicyRule.Status? = nil,
+            status: Okta.IdpDiscoveryPolicy.Status? = nil,
             system: Bool? = nil,
-            type: Okta.IdentityClaimSourcingPolicyRule.TypeValue? = nil,
+            embedded: [String: JSON]? = nil,
             links: Okta.PolicyLinks? = nil,
-            actions: Okta.IdentityClaimSourcingPolicyRuleAction? = nil,
             conditions: String? = nil
         ) {
+            self.name = name
+            self.type = type
             self.created = created
+            self.description = description
             self.id = id
             self.lastUpdated = lastUpdated
-            self.name = name
             self.priority = priority
             self.status = status
             self.system = system
-            self.type = type
+            self.embedded = embedded
             self.links = links
-            self.actions = actions
             self.conditions = conditions
         }
     }
 }
 
-extension Okta.IdentityClaimSourcingPolicyRule.Status {
+extension Okta.IdpDiscoveryPolicy.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -73,19 +77,19 @@ extension Okta.IdentityClaimSourcingPolicyRule.Status {
     }
 }
 
-extension Okta.IdentityClaimSourcingPolicyRule.TypeValue {
+extension Okta.IdpDiscoveryPolicy.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "ACCESS_POLICY": .accessPolicy
-            case "DEVICE_SIGNAL_COLLECTION": .deviceSignalCollection
             case "ENTITY_RISK": .entityRisk
             case "IDP_DISCOVERY": .idpDiscovery
             case "MFA_ENROLL": .mfaEnroll
+            case "OKTA_SIGN_ON": .oktaSignOn
             case "PASSWORD": .password
             case "POST_AUTH_SESSION": .postAuthSession
             case "PROFILE_ENROLLMENT": .profileEnrollment
-            case "SIGN_ON": .signOn
+            case "DEVICE_SIGNAL_COLLECTION": .deviceSignalCollection
             case "SESSION_VIOLATION_DETECTION": .sessionViolationDetection
             case "CLIENT_UPDATE": .clientUpdate
             case "IDENTITY_CLAIM_SOURCING": .identityClaimSourcing
@@ -98,14 +102,14 @@ extension Okta.IdentityClaimSourcingPolicyRule.TypeValue {
     public var description: String {
         switch self {
         case .accessPolicy: "ACCESS_POLICY"
-        case .deviceSignalCollection: "DEVICE_SIGNAL_COLLECTION"
         case .entityRisk: "ENTITY_RISK"
         case .idpDiscovery: "IDP_DISCOVERY"
         case .mfaEnroll: "MFA_ENROLL"
+        case .oktaSignOn: "OKTA_SIGN_ON"
         case .password: "PASSWORD"
         case .postAuthSession: "POST_AUTH_SESSION"
         case .profileEnrollment: "PROFILE_ENROLLMENT"
-        case .signOn: "SIGN_ON"
+        case .deviceSignalCollection: "DEVICE_SIGNAL_COLLECTION"
         case .sessionViolationDetection: "SESSION_VIOLATION_DETECTION"
         case .clientUpdate: "CLIENT_UPDATE"
         case .identityClaimSourcing: "IDENTITY_CLAIM_SOURCING"
@@ -114,7 +118,7 @@ extension Okta.IdentityClaimSourcingPolicyRule.TypeValue {
     }
 }
 
-extension Okta.IdentityClaimSourcingPolicyRule {
+extension Okta.IdpDiscoveryPolicy {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case inactive
@@ -122,17 +126,17 @@ extension Okta.IdentityClaimSourcingPolicyRule {
     }
 }
 
-extension Okta.IdentityClaimSourcingPolicyRule {
+extension Okta.IdpDiscoveryPolicy {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case accessPolicy
-        case deviceSignalCollection
         case entityRisk
         case idpDiscovery
         case mfaEnroll
+        case oktaSignOn
         case password
         case postAuthSession
         case profileEnrollment
-        case signOn
+        case deviceSignalCollection
         case sessionViolationDetection
         case clientUpdate
         case identityClaimSourcing

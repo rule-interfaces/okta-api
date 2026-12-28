@@ -3,18 +3,18 @@ import Okta_Contracts_5
 public import Okta_Types
 
 extension Okta.Path.Api.V1.SecurityEventsProvidersStep.Lifecycle {
-    public struct Activate: Sendable {
+    public struct Deactivate: Sendable {
         package let contract: OktaContracts.API
         package let securityEventProviderId: String
     }
 }
 
 extension Okta.Path.Api.V1.SecurityEventsProvidersStep.Lifecycle {
-    public var activate: Okta.Path.Api.V1.SecurityEventsProvidersStep.Lifecycle.Activate { .init(contract: contract, securityEventProviderId: securityEventProviderId) }
+    public var deactivate: Okta.Path.Api.V1.SecurityEventsProvidersStep.Lifecycle.Deactivate { .init(contract: contract, securityEventProviderId: securityEventProviderId) }
 }
 
-extension Okta.Path.Api.V1.SecurityEventsProvidersStep.Lifecycle.Activate {
+extension Okta.Path.Api.V1.SecurityEventsProvidersStep.Lifecycle.Deactivate {
     public func callAsFunction() async throws(Okta.Failure) -> Okta.SecurityEventsProviderResponse {
-        try await self.contract.api.v1.securityEventsProviders.lifecycle.activate(securityEventProviderId: self.securityEventProviderId)
+        try await self.contract.api.v1.securityEventsProviders.lifecycle.deactivate(securityEventProviderId: self.securityEventProviderId)
     }
 }

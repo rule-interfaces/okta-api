@@ -3,11 +3,11 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TokenAuthorizationServerPolicyRuleActionInlineHook: Hashable, Sendable, JSON.Coded {
-        public var id: String?
+    public struct AuthorizationServerPolicyRuleUserCondition: Hashable, Sendable, JSON.Coded {
+        public var include: [String]?
 
-        public init(id: String? = nil) {
-            self.id = id
+        public init(include: [String]? = nil) {
+            self.include = include
         }
     }
 }

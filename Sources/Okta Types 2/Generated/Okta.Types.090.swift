@@ -8,54 +8,35 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IdentityProviderApplicationUser: Hashable, Sendable, JSON.Coded {
+    public struct IdPCsr: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("externalId")
-        public var externalId: String?
+        public var csr: String?
         public var id: String?
-        @Named("lastUpdated")
-        public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var profile: [String: JSON]?
-        @Named("_embedded")
-        public var embedded: [String: JSON]?
+        public var kty: String?
         @Named("_links")
-        public var links: Okta.IdentityProviderApplicationUser.Links?
+        public var links: Okta.IdPCsr.Links?
 
-        public init(
-            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            externalId: String? = nil,
-            id: String? = nil,
-            lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            profile: [String: JSON]? = nil,
-            embedded: [String: JSON]? = nil,
-            links: Okta.IdentityProviderApplicationUser.Links? = nil
-        ) {
+        public init(created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, csr: String? = nil, id: String? = nil, kty: String? = nil, links: Okta.IdPCsr.Links? = nil) {
             self.created = created
-            self.externalId = externalId
+            self.csr = csr
             self.id = id
-            self.lastUpdated = lastUpdated
-            self.profile = profile
-            self.embedded = embedded
+            self.kty = kty
             self.links = links
         }
     }
 }
 
-extension Okta.IdentityProviderApplicationUser {
+extension Okta.IdPCsr {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Links: Hashable, Sendable, JSON.Coded {
         public var `self`: Okta.HrefObjectSelfLink?
-        public var next: Okta.HrefObjectNextLink?
-        public var idp: Okta.HrefObject?
-        public var user: Okta.HrefObject?
+        public var publish: Okta.HrefObject?
         @Rest
         public var additional: [String: JSON]
 
-        public init(self _self: Okta.HrefObjectSelfLink? = nil, next: Okta.HrefObjectNextLink? = nil, idp: Okta.HrefObject? = nil, user: Okta.HrefObject? = nil, additional: [String: JSON] = [:]) {
+        public init(self _self: Okta.HrefObjectSelfLink? = nil, publish: Okta.HrefObject? = nil, additional: [String: JSON] = [:]) {
             self.`self` = _self
-            self.next = next
-            self.idp = idp
-            self.user = user
+            self.publish = publish
             self.additional = additional
         }
     }

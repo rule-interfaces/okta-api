@@ -4,12 +4,12 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PasswordPolicyRecoveryEmailRecoveryToken: Hashable, Sendable, JSON.Coded {
-        @Named("tokenLifetimeMinutes")
-        public var tokenLifetimeMinutes: Int64?
+    public struct PasswordPolicyRecoveryQuestionComplexity: Hashable, Sendable, JSON.Coded {
+        @Named("minLength")
+        public var minLength: Int64?
 
-        public init(tokenLifetimeMinutes: Int64? = nil) {
-            self.tokenLifetimeMinutes = tokenLifetimeMinutes
+        public init(minLength: Int64? = nil) {
+            self.minLength = minLength
         }
     }
 }
