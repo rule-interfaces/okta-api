@@ -4,7 +4,9 @@ An unofficial interface for the Okta API. Not affiliated with or endorsed by Okt
 
 An unofficial interface for the Okta Admin Management API. Not affiliated with Okta.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Class: composition.
+
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -12,6 +14,30 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Okta", package: "okta-api")`
 - `.product(name: "Okta HTTP Client", package: "okta-api")`, which needs `traits: ["HTTPClient"]` on the `.package` line
 - `.product(name: "Okta Test Support", package: "okta-api")`
+
+Module `Async` here has the same name as the one of vapor/core; to use both, write:
+
+`.product(name: "Async", package: "core", moduleAliases: ["Async": "VaporAsync"])`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `HTTP` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
+
+Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
+
+`.product(name: "Path", package: "path.swift", moduleAliases: ["Path": "MXPath"])`
+
+Module `Path` here has the same name as the one of mxcl/swift-sh, and no alias is known to build both into one app.
+
+Module `Storage` here has the same name as the one of supabase/supabase-swift; to use both, write:
+
+`.product(name: "Storage", package: "supabase-swift", moduleAliases: ["Storage": "SupabaseStorage"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
@@ -31,6 +57,327 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - tvOS 27
 - watchOS 27
 - visionOS 27
+
+## Interface
+
+### Okta
+
+- `Okta.Access` (enum)
+- `Okta.Access.Token` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Pages` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Pages.Error` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Pages.Error.Customized` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Pages.Error.Default` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Pages.Error.Preview` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Pages.SignIn` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Pages.SignIn.Customized` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Pages.SignIn.Default` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Pages.SignIn.Preview` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Pages.SignIn.WidgetVersions` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Pages.SignOut` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Pages.SignOut.Customized` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Templates` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Templates.Email` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Templates.EmailStep` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Templates.EmailStep.Customizations` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Templates.EmailStep.CustomizationsStep` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Templates.EmailStep.CustomizationsStep.Preview` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Templates.EmailStep.DefaultContent` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Templates.EmailStep.DefaultContent.Preview` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Templates.EmailStep.Settings` (struct)
+- `Okta.Path.Api.V1.BrandsStep.Themes` (struct)
+- `Okta.Path.Api.V1.BrandsStep.ThemesStep` (struct)
+- `Okta.Path.Api.V1.BrandsStep.ThemesStep.BackgroundImage` (struct)
+- `Okta.Path.Api.V1.BrandsStep.ThemesStep.Favicon` (struct)
+- `Okta.Path.Api.V1.BrandsStep.ThemesStep.Logo` (struct)
+- `Okta.Path.Api.V1.BrandsStep.WellKnownUris` (struct)
+- `Okta.Path.Api.V1.BrandsStep.WellKnownUrisStep` (struct)
+- `Okta.Path.Api.V1.BrandsStep.WellKnownUrisStep.Customized` (struct)
+- `Okta.Path.Api.V1.CaptchasStep` (struct)
+- `Okta.Path.Api.V1.DeviceAssurancesStep` (struct)
+- `Okta.Path.Api.V1.DeviceIntegrationsStep` (struct)
+- `Okta.Path.Api.V1.DeviceIntegrationsStep.Lifecycle` (struct)
+- `Okta.Path.Api.V1.DeviceIntegrationsStep.Lifecycle.Activate` (struct)
+- `Okta.Path.Api.V1.DeviceIntegrationsStep.Lifecycle.Deactivate` (struct)
+- `Okta.Path.Api.V1.DevicePostureChecksStep` (struct)
+- `Okta.Path.Api.V1.DevicesStep` (struct)
+- `Okta.Path.Api.V1.DevicesStep.Lifecycle` (struct)
+- `Okta.Path.Api.V1.DevicesStep.Lifecycle.Activate` (struct)
+- `Okta.Path.Api.V1.DevicesStep.Lifecycle.Deactivate` (struct)
+- `Okta.Path.Api.V1.DevicesStep.Lifecycle.Suspend` (struct)
+- `Okta.Path.Api.V1.DevicesStep.Lifecycle.Unsuspend` (struct)
+- `Okta.Path.Api.V1.DevicesStep.OsAccounts` (struct)
+- `Okta.Path.Api.V1.DevicesStep.OsAccountsStep` (struct)
+- `Okta.Path.Api.V1.DevicesStep.Users` (struct)
+- `Okta.Path.Api.V1.DirectoriesStep` (struct)
+- `Okta.Path.Api.V1.DirectoriesStep.Groups` (struct)
+- `Okta.Path.Api.V1.DirectoriesStep.Groups.Modify` (struct)
+- `Okta.Path.Api.V1.DirectoriesStep.GroupsStep` (struct)
+- `Okta.Path.Api.V1.DirectoriesStep.GroupsStep.Query` (struct)
+- `Okta.Path.Api.V1.DirectoriesStep.GroupsStep.QueryStep` (struct)
+- `Okta.Path.Api.V1.DomainsStep` (struct)
+- `Okta.Path.Api.V1.DomainsStep.Certificate` (struct)
+- `Okta.Path.Api.V1.EmailDomainsStep` (struct)
+- `Okta.Path.Api.V1.EmailServersStep` (struct)
+- `Okta.Path.Api.V1.EventHooksStep` (struct)
+- `Okta.Path.Api.V1.EventHooksStep.Lifecycle` (struct)
+- `Okta.Path.Api.V1.EventHooksStep.Lifecycle.Activate` (struct)
+- `Okta.Path.Api.V1.EventHooksStep.Lifecycle.Deactivate` (struct)
+- `Okta.Path.Api.V1.EventHooksStep.Lifecycle.Verify` (struct)
+- `Okta.Path.Api.V1.FeatureLifecycle` (struct)
+- `Okta.Path.Api.V1.FeaturesStep` (struct)
+- `Okta.Path.Api.V1.FeaturesStep.Dependencies` (struct)
+- `Okta.Path.Api.V1.FeaturesStep.Dependents` (struct)
+- `Okta.Path.Api.V1.FirstPartyAppSettingsStep` (struct)
+- `Okta.Path.Api.V1.GroupsStep` (struct)
+- `Okta.Path.Api.V1.GroupsStep.Apps` (struct)
+- `Okta.Path.Api.V1.GroupsStep.Owners` (struct)
+- `Okta.Path.Api.V1.GroupsStep.OwnersStep` (struct)
+- `Okta.Path.Api.V1.GroupsStep.Roles` (struct)
+- `Okta.Path.Api.V1.GroupsStep.RolesStep` (struct)
+- `Okta.Path.Api.V1.GroupsStep.RolesStep.Targets` (struct)
+- `Okta.Path.Api.V1.GroupsStep.RolesStep.Targets.Catalog` (struct)
+- `Okta.Path.Api.V1.GroupsStep.RolesStep.Targets.Catalog.App` (struct)
+- `Okta.Path.Api.V1.GroupsStep.RolesStep.Targets.Catalog.AppInstance` (struct)
+- `Okta.Path.Api.V1.GroupsStep.RolesStep.Targets.Catalog.Apps` (struct)
+- `Okta.Path.Api.V1.GroupsStep.RolesStep.Targets.Group` (struct)
+- `Okta.Path.Api.V1.GroupsStep.RolesStep.Targets.Groups` (struct)
+- `Okta.Path.Api.V1.GroupsStep.Users` (struct)
+- `Okta.Path.Api.V1.GroupsStep.UsersStep` (struct)
+- `Okta.Path.Api.V1.HookKeysStep` (struct)
+- `Okta.Path.Api.V1.IdentitySourcesStep` (struct)
+- `Okta.Path.Api.V1.IdentitySourcesStep.Groups` (struct)
+- `Okta.Path.Api.V1.IdentitySourcesStep.GroupsStep` (struct)
+- `Okta.Path.Api.V1.IdentitySourcesStep.GroupsStep.Membership` (struct)
+- `Okta.Path.Api.V1.IdentitySourcesStep.GroupsStep.MembershipStep` (struct)
+- `Okta.Path.Api.V1.IdentitySourcesStep.Sessions` (struct)
+- `Okta.Path.Api.V1.IdentitySourcesStep.SessionsStep` (struct)
+- `Okta.Path.Api.V1.IdentitySourcesStep.Users` (struct)
+- `Okta.Path.Api.V1.IdentitySourcesStep.UsersStep` (struct)
+- `Okta.Path.Api.V1.IdpsStep` (struct)
+- `Okta.Path.Api.V1.IdpsStep.Credentials` (struct)
+- `Okta.Path.Api.V1.IdpsStep.Credentials.Csrs` (struct)
+- `Okta.Path.Api.V1.IdpsStep.Credentials.CsrsStep` (struct)
+- `Okta.Path.Api.V1.IdpsStep.Credentials.CsrsStep.Lifecycle` (struct)
+- `Okta.Path.Api.V1.IdpsStep.Credentials.CsrsStep.Lifecycle.Publish` (struct)
+- `Okta.Path.Api.V1.IdpsStep.Credentials.Keys` (struct)
+- `Okta.Path.Api.V1.IdpsStep.Credentials.Keys.Active` (struct)
+- `Okta.Path.Api.V1.IdpsStep.Credentials.Keys.Generate` (struct)
+- `Okta.Path.Api.V1.IdpsStep.Credentials.KeysStep` (struct)
+- `Okta.Path.Api.V1.IdpsStep.Lifecycle` (struct)
+- `Okta.Path.Api.V1.IdpsStep.Lifecycle.Activate` (struct)
+- `Okta.Path.Api.V1.IdpsStep.Lifecycle.Deactivate` (struct)
+- `Okta.Path.Api.V1.IdpsStep.Users` (struct)
+- `Okta.Path.Api.V1.IdpsStep.UsersStep` (struct)
+- `Okta.Path.Api.V1.IdpsStep.UsersStep.Credentials` (struct)
+- `Okta.Path.Api.V1.IdpsStep.UsersStep.Credentials.Tokens` (struct)
+- `Okta.Path.Api.V1.InlineHooksStep` (struct)
+- `Okta.Path.Api.V1.InlineHooksStep.Lifecycle` (struct)
+- `Okta.Path.Api.V1.InlineHooksStep.Lifecycle.Activate` (struct)
+- `Okta.Path.Api.V1.InlineHooksStep.Lifecycle.Deactivate` (struct)
+- `Okta.Path.Api.V1.LogStreamsStep` (struct)
+- `Okta.Path.Api.V1.LogStreamsStep.Lifecycle` (struct)
+- `Okta.Path.Api.V1.LogStreamsStep.Lifecycle.Activate` (struct)
+- `Okta.Path.Api.V1.LogStreamsStep.Lifecycle.Deactivate` (struct)
+- `Okta.Path.Api.V1.MappingsStep` (struct)
+- `Okta.Path.Api.V1.PoliciesStep` (struct)
+- `Okta.Path.Api.V1.PoliciesStep.App` (struct)
+- `Okta.Path.Api.V1.PoliciesStep.Lifecycle` (struct)
+- `Okta.Path.Api.V1.PoliciesStep.Lifecycle.Activate` (struct)
+- `Okta.Path.Api.V1.PoliciesStep.Lifecycle.Deactivate` (struct)
+- `Okta.Path.Api.V1.PoliciesStep.Mappings` (struct)
+- `Okta.Path.Api.V1.PoliciesStep.MappingsStep` (struct)
+- `Okta.Path.Api.V1.PoliciesStep.Rules` (struct)
+- `Okta.Path.Api.V1.PoliciesStep.RulesStep` (struct)
+- `Okta.Path.Api.V1.PoliciesStep.RulesStep.Lifecycle` (struct)
+- `Okta.Path.Api.V1.PoliciesStep.RulesStep.Lifecycle.Activate` (struct)
+- `Okta.Path.Api.V1.PoliciesStep.RulesStep.Lifecycle.Deactivate` (struct)
+- `Okta.Path.Api.V1.PrincipalRateLimitsStep` (struct)
+- `Okta.Path.Api.V1.PushProvidersStep` (struct)
+- `Okta.Path.Api.V1.RealmAssignmentsStep` (struct)
+- `Okta.Path.Api.V1.RealmAssignmentsStep.Lifecycle` (struct)
+- `Okta.Path.Api.V1.RealmAssignmentsStep.Lifecycle.Activate` (struct)
+- `Okta.Path.Api.V1.RealmAssignmentsStep.Lifecycle.Deactivate` (struct)
+- `Okta.Path.Api.V1.RealmsStep` (struct)
+- `Okta.Path.Api.V1.RolesStep` (struct)
+- `Okta.Path.Api.V1.RolesStep.Subscriptions` (struct)
+- `Okta.Path.Api.V1.RolesStep.SubscriptionsStep` (struct)
+- `Okta.Path.Api.V1.SecurityEventsProvidersStep` (struct)
+- `Okta.Path.Api.V1.SecurityEventsProvidersStep.Lifecycle` (struct)
+- `Okta.Path.Api.V1.SecurityEventsProvidersStep.Lifecycle.Activate` (struct)
+- `Okta.Path.Api.V1.SecurityEventsProvidersStep.Lifecycle.Deactivate` (struct)
+- `Okta.Path.Api.V1.SessionsStep` (struct)
+- `Okta.Path.Api.V1.SessionsStep.Lifecycle` (struct)
+- `Okta.Path.Api.V1.SessionsStep.Lifecycle.Refresh` (struct)
+- `Okta.Path.Api.V1.TelephonyProvidersStep` (struct)
+- `Okta.Path.Api.V1.TelephonyProvidersStep.Lifecycle` (struct)
+- `Okta.Path.Api.V1.TelephonyProvidersStep.Lifecycle.Activate` (struct)
+- `Okta.Path.Api.V1.TelephonyProvidersStep.Lifecycle.Deactivate` (struct)
+- `Okta.Path.Api.V1.TrustedOriginsStep` (struct)
+- `Okta.Path.Api.V1.TrustedOriginsStep.Lifecycle` (struct)
+- `Okta.Path.Api.V1.TrustedOriginsStep.Lifecycle.Activate` (struct)
+- `Okta.Path.Api.V1.TrustedOriginsStep.Lifecycle.Deactivate` (struct)
+- `Okta.Path.Api.V1.UsersStep` (struct)
+- `Okta.Path.Api.V1.UsersStep.AppLinks` (struct)
+- `Okta.Path.Api.V1.UsersStep.AuthenticatorEnrollments` (struct)
+- `Okta.Path.Api.V1.UsersStep.AuthenticatorEnrollments.Phone` (struct)
+- `Okta.Path.Api.V1.UsersStep.AuthenticatorEnrollments.Tac` (struct)
+- `Okta.Path.Api.V1.UsersStep.AuthenticatorEnrollmentsStep` (struct)
+- `Okta.Path.Api.V1.UsersStep.Blocks` (struct)
+- `Okta.Path.Api.V1.UsersStep.Classification` (struct)
+- `Okta.Path.Api.V1.UsersStep.Clients` (struct)
+- `Okta.Path.Api.V1.UsersStep.ClientsStep` (struct)
+- `Okta.Path.Api.V1.UsersStep.ClientsStep.Grants` (struct)
+- `Okta.Path.Api.V1.UsersStep.ClientsStep.Tokens` (struct)
+- `Okta.Path.Api.V1.UsersStep.ClientsStep.TokensStep` (struct)
+- `Okta.Path.Api.V1.UsersStep.Credentials` (struct)
+- `Okta.Path.Api.V1.UsersStep.Credentials.ChangePassword` (struct)
+- `Okta.Path.Api.V1.UsersStep.Credentials.ChangeRecoveryQuestion` (struct)
+- `Okta.Path.Api.V1.UsersStep.Credentials.ForgotPassword` (struct)
+- `Okta.Path.Api.V1.UsersStep.Credentials.ForgotPasswordRecoveryQuestion` (struct)
+- `Okta.Path.Api.V1.UsersStep.Devices` (struct)
+- `Okta.Path.Api.V1.UsersStep.Factors` (struct)
+- `Okta.Path.Api.V1.UsersStep.Factors.Catalog` (struct)
+- `Okta.Path.Api.V1.UsersStep.Factors.Questions` (struct)
+- `Okta.Path.Api.V1.UsersStep.FactorsStep` (struct)
+- `Okta.Path.Api.V1.UsersStep.FactorsStep.Lifecycle` (struct)
+- `Okta.Path.Api.V1.UsersStep.FactorsStep.Lifecycle.Activate` (struct)
+- `Okta.Path.Api.V1.UsersStep.FactorsStep.Transactions` (struct)
+- `Okta.Path.Api.V1.UsersStep.FactorsStep.TransactionsStep` (struct)
+- `Okta.Path.Api.V1.UsersStep.Grants` (struct)
+- `Okta.Path.Api.V1.UsersStep.GrantsStep` (struct)
+- `Okta.Path.Api.V1.UsersStep.Groups` (struct)
+- `Okta.Path.Api.V1.UsersStep.Idps` (struct)
+- `Okta.Path.Api.V1.UsersStep.Lifecycle` (struct)
+- `Okta.Path.Api.V1.UsersStep.Lifecycle.Activate` (struct)
+- `Okta.Path.Api.V1.UsersStep.Lifecycle.Deactivate` (struct)
+- `Okta.Path.Api.V1.UsersStep.Lifecycle.ExpirePassword` (struct)
+- `Okta.Path.Api.V1.UsersStep.Lifecycle.ExpirePasswordWithTempPassword` (struct)
+- `Okta.Path.Api.V1.UsersStep.Lifecycle.Reactivate` (struct)
+- `Okta.Path.Api.V1.UsersStep.Lifecycle.ResetFactors` (struct)
+- `Okta.Path.Api.V1.UsersStep.Lifecycle.ResetPassword` (struct)
+- `Okta.Path.Api.V1.UsersStep.Lifecycle.Suspend` (struct)
+- `Okta.Path.Api.V1.UsersStep.Lifecycle.Unlock` (struct)
+- `Okta.Path.Api.V1.UsersStep.Lifecycle.Unsuspend` (struct)
+- `Okta.Path.Api.V1.UsersStep.LinkedObject` (struct)
+- `Okta.Path.Api.V1.UsersStep.LinkedObjects` (struct)
+- `Okta.Path.Api.V1.UsersStep.PrimaryUser` (struct)
+- `Okta.Path.Api.V1.UsersStep.Risk` (struct)
+- `Okta.Path.Api.V1.UsersStep.Roles` (struct)
+- `Okta.Path.Api.V1.UsersStep.RolesStep` (struct)
+- `Okta.Path.Api.V1.UsersStep.RolesStep.Governance` (struct)
+- `Okta.Path.Api.V1.UsersStep.RolesStep.GovernanceStep` (struct)
+- `Okta.Path.Api.V1.UsersStep.RolesStep.GovernanceStep.Resources` (struct)
+- `Okta.Path.Api.V1.UsersStep.RolesStep.Targets` (struct)
+- `Okta.Path.Api.V1.UsersStep.RolesStep.Targets.Catalog` (struct)
+- `Okta.Path.Api.V1.UsersStep.RolesStep.Targets.Catalog.App` (struct)
+- `Okta.Path.Api.V1.UsersStep.RolesStep.Targets.Catalog.AppInstance` (struct)
+- `Okta.Path.Api.V1.UsersStep.RolesStep.Targets.Catalog.Apps` (struct)
+- `Okta.Path.Api.V1.UsersStep.RolesStep.Targets.Group` (struct)
+- `Okta.Path.Api.V1.UsersStep.RolesStep.Targets.Groups` (struct)
+- `Okta.Path.Api.V1.UsersStep.Sessions` (struct)
+- `Okta.Path.Api.V1.UsersStep.Subscriptions` (struct)
+- `Okta.Path.Api.V1.UsersStep.SubscriptionsStep` (struct)
+- `Okta.Path.Api.V1.ZonesStep` (struct)
+- `Okta.Path.Api.V1.ZonesStep.Lifecycle` (struct)
+- `Okta.Path.Api.V1.ZonesStep.Lifecycle.Activate` (struct)
+- `Okta.Path.Api.V1.ZonesStep.Lifecycle.Deactivate` (struct)
+- `Okta.Path.AttackProtection` (struct)
+- `Okta.Path.AttackProtection.Api` (struct)
+- `Okta.Path.AttackProtection.Api.V1` (struct)
+- `Okta.Path.AttackProtection.Api.V1.AuthenticatorSettings` (struct)
+- `Okta.Path.AttackProtection.Api.V1.UserLockoutSettings` (struct)
+- `Okta.Path.Integrations` (struct)
+- `Okta.Path.Integrations.Api` (struct)
+- `Okta.Path.Integrations.Api.V1` (struct)
+- `Okta.Path.Integrations.Api.V1.ApiServices` (struct)
+- `Okta.Path.Integrations.Api.V1.ApiServicesStep` (struct)
+- `Okta.Path.Integrations.Api.V1.ApiServicesStep.Credentials` (struct)
+- `Okta.Path.Integrations.Api.V1.ApiServicesStep.Credentials.Secrets` (struct)
+- `Okta.Path.Integrations.Api.V1.ApiServicesStep.Credentials.SecretsStep` (struct)
+- `Okta.Path.Integrations.Api.V1.ApiServicesStep.Credentials.SecretsStep.Lifecycle` (struct)
+- `Okta.Path.Integrations.Api.V1.ApiServicesStep.Credentials.SecretsStep.Lifecycle.Activate` (struct)
+- `Okta.Path.Integrations.Api.V1.ApiServicesStep.Credentials.SecretsStep.Lifecycle.Deactivate` (struct)
+- `Okta.Path.Oauth2` (struct)
+- `Okta.Path.Oauth2.V1` (struct)
+- `Okta.Path.Oauth2.V1.Clients` (struct)
+- `Okta.Path.Oauth2.V1.ClientsStep` (struct)
+- `Okta.Path.Oauth2.V1.ClientsStep.Roles` (struct)
+- `Okta.Path.Oauth2.V1.ClientsStep.RolesStep` (struct)
+- `Okta.Path.Oauth2.V1.ClientsStep.RolesStep.Targets` (struct)
+- `Okta.Path.Oauth2.V1.ClientsStep.RolesStep.Targets.Catalog` (struct)
+- `Okta.Path.Oauth2.V1.ClientsStep.RolesStep.Targets.Catalog.App` (struct)
+- `Okta.Path.Oauth2.V1.ClientsStep.RolesStep.Targets.Catalog.AppInstance` (struct)
+- `Okta.Path.Oauth2.V1.ClientsStep.RolesStep.Targets.Catalog.Apps` (struct)
+- `Okta.Path.Oauth2.V1.ClientsStep.RolesStep.Targets.Group` (struct)
+- `Okta.Path.Oauth2.V1.ClientsStep.RolesStep.Targets.Groups` (struct)
+- `Okta.Path.PrivilegedAccess` (struct)
+- `Okta.Path.PrivilegedAccess.Api` (struct)
+- `Okta.Path.PrivilegedAccess.Api.V1` (struct)
+- `Okta.Path.PrivilegedAccess.Api.V1.OktaServiceAccounts` (struct)
+- `Okta.Path.PrivilegedAccess.Api.V1.OktaServiceAccountsStep` (struct)
+- `Okta.Path.PrivilegedAccess.Api.V1.ServiceAccounts` (struct)
+- `Okta.Path.PrivilegedAccess.Api.V1.ServiceAccountsStep` (struct)
+- `Okta.Path.Security` (struct)
+- `Okta.Path.Security.Api` (struct)
+- `Okta.Path.Security.Api.V1` (struct)
+- `Okta.Path.Security.Api.V1.SecurityEvents` (struct)
+- `Okta.Path.WebauthnRegistration` (struct)
+- `Okta.Path.WebauthnRegistration.Api` (struct)
+- `Okta.Path.WebauthnRegistration.Api.V1` (struct)
+- `Okta.Path.WebauthnRegistration.Api.V1.Activate` (struct)
+- `Okta.Path.WebauthnRegistration.Api.V1.Enroll` (struct)
+- `Okta.Path.WebauthnRegistration.Api.V1.InitiateFulfillmentRequest` (struct)
+- `Okta.Path.WebauthnRegistration.Api.V1.SendPin` (struct)
+- `Okta.Path.WebauthnRegistration.Api.V1.Users` (struct)
+- `Okta.Path.WebauthnRegistration.Api.V1.UsersStep` (struct)
+- `Okta.Path.WebauthnRegistration.Api.V1.UsersStep.Enrollments` (struct)
+- `Okta.Path.WebauthnRegistration.Api.V1.UsersStep.EnrollmentsStep` (struct)
+- `Okta.Token` (struct)
+
+### Okta_Calls_1
+
+- `457` (generated declarations)
+
+### Okta_Contracts_1
+
+- `248` (generated declarations)
+
+### Okta_Contracts_2
+
+- `322` (generated declarations)
+
+### Okta_Contracts_3
+
+- `292` (generated declarations)
+
+### Okta_Contracts_4
+
+- `310` (generated declarations)
+
+### Okta_Contracts_5
+
+- `343` (generated declarations)
+
+### Okta_Contracts_6
+
+- `24` (generated declarations)
+
+### Okta_Test_Support
+
+- `OktaContracts.API.Laws` (enum)
+
+### Okta_Types
+
+- `459` (generated declarations)
+
+### Okta_Types_1
+
+- `784` (generated declarations)
+
+### Okta_Types_2
+
+- `616` (generated declarations)
 
 ## Operations
 
@@ -77,8 +424,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `list(clientId:roleAssignmentId:_:)`: `GET /oauth2/v1/clients/{clientId}/roles/{roleAssignmentId}/targets/catalog/apps`
 - `replace(clientId:roleAssignmentId:appName:)`: `PUT /oauth2/v1/clients/{clientId}/roles/{roleAssignmentId}/targets/catalog/apps/{appName}`
 - `delete(clientId:roleAssignmentId:appName:)`: `DELETE /oauth2/v1/clients/{clientId}/roles/{roleAssignmentId}/targets/catalog/apps/{appName}`
-- `replace(clientId:roleAssignmentId:appName:appId:)`: `PUT /oauth2/v1/clients/{clientId}/roles/{roleAssignmentId}/targets/catalog/apps/{appName}/{appId}`
-- `delete(clientId:roleAssignmentId:appName:appId:)`: `DELETE /oauth2/v1/clients/{clientId}/roles/{roleAssignmentId}/targets/catalog/apps/{appName}/{appId}`
+- `replace(clientId:roleAssignmentId:appName:appId:)`: `PUT /oauth2/v1/clients/{clientId}/{roleAssignmentId}/targets/catalog/apps/{appName}/{appId}`
+- `delete(clientId:roleAssignmentId:appName:appId:)`: `DELETE /oauth2/v1/clients/{clientId}/{roleAssignmentId}/targets/catalog/apps/{appName}/{appId}`
 
 ### `OktaContracts.API.Oauth2.V1.Clients.Roles.Targets.Groups`
 
@@ -222,6 +569,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### `OktaContracts1.Api.V1.Apps.Credentials.Csrs.Lifecycle.Publish`
 
 - `callAsFunction(appId:csrId:_:)`: `POST /api/v1/apps/{appId}/credentials/csrs/{csrId}/lifecycle/publish`
+- `pkixCert(appId:csrId:_:)`: `POST /api/v1/apps/{appId}/credentials/csrs/{csrId}/lifecycle/publish`
+- `pemFile(appId:csrId:_:)`: `POST /api/v1/apps/{appId}/credentials/csrs/{csrId}/lifecycle/publish`
 
 ### `OktaContracts1.Api.V1.Apps.Credentials.Jwks`
 
@@ -829,8 +1178,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `list(groupId:roleAssignmentId:_:)`: `GET /api/v1/groups/{groupId}/roles/{roleAssignmentId}/targets/catalog/apps`
 - `replace(groupId:roleAssignmentId:appName:)`: `PUT /api/v1/groups/{groupId}/roles/{roleAssignmentId}/targets/catalog/apps/{appName}`
 - `delete(groupId:roleAssignmentId:appName:)`: `DELETE /api/v1/groups/{groupId}/roles/{roleAssignmentId}/targets/catalog/apps/{appName}`
-- `replace(groupId:roleAssignmentId:appName:appId:)`: `PUT /api/v1/groups/{groupId}/roles/{roleAssignmentId}/targets/catalog/apps/{appName}/{appId}`
-- `delete(groupId:roleAssignmentId:appName:appId:)`: `DELETE /api/v1/groups/{groupId}/roles/{roleAssignmentId}/targets/catalog/apps/{appName}/{appId}`
+- `replace(groupId:roleAssignmentId:appName:appId:)`: `PUT /api/v1/groups/{groupId}/{roleAssignmentId}/targets/catalog/apps/{appName}/{appId}`
+- `delete(groupId:roleAssignmentId:appName:appId:)`: `DELETE /api/v1/groups/{groupId}/{roleAssignmentId}/targets/catalog/apps/{appName}/{appId}`
 
 ### `OktaContracts3.Api.V1.Groups.Roles.Targets.Groups`
 
@@ -1001,6 +1350,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### `OktaContracts4.Api.V1.Idps.Credentials.Csrs.Lifecycle.Publish`
 
 - `callAsFunction(idpId:idpCsrId:_:)`: `POST /api/v1/idps/{idpId}/credentials/csrs/{idpCsrId}/lifecycle/publish`
+- `x509CaCert(idpId:idpCsrId:_:)`: `POST /api/v1/idps/{idpId}/credentials/csrs/{idpCsrId}/lifecycle/publish`
+- `pemFile(idpId:idpCsrId:_:)`: `POST /api/v1/idps/{idpId}/credentials/csrs/{idpCsrId}/lifecycle/publish`
 
 ### `OktaContracts4.Api.V1.Idps.Credentials.Keys`
 
@@ -1624,8 +1975,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `replace(userId:roleAssignmentId:)`: `PUT /api/v1/users/{userId}/roles/{roleAssignmentId}/targets/catalog/apps`
 - `replace(userId:roleAssignmentId:appName:)`: `PUT /api/v1/users/{userId}/roles/{roleAssignmentId}/targets/catalog/apps/{appName}`
 - `delete(userId:roleAssignmentId:appName:)`: `DELETE /api/v1/users/{userId}/roles/{roleAssignmentId}/targets/catalog/apps/{appName}`
-- `replace(userId:roleAssignmentId:appName:appId:)`: `PUT /api/v1/users/{userId}/roles/{roleAssignmentId}/targets/catalog/apps/{appName}/{appId}`
-- `delete(userId:roleAssignmentId:appName:appId:)`: `DELETE /api/v1/users/{userId}/roles/{roleAssignmentId}/targets/catalog/apps/{appName}/{appId}`
+- `replace(userId:roleAssignmentId:appName:appId:)`: `PUT /api/v1/users/{userId}/{roleAssignmentId}/targets/catalog/apps/{appName}/{appId}`
+- `delete(userId:roleAssignmentId:appName:appId:)`: `DELETE /api/v1/users/{userId}/{roleAssignmentId}/targets/catalog/apps/{appName}/{appId}`
 
 ### `OktaContracts5.Api.V1.Users.Roles.Targets.Groups`
 
