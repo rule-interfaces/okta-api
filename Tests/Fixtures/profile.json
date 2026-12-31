@@ -1,5 +1,6 @@
 {
   "namespace": "Okta",
+  "description": "Tests/Fixtures/openapi.yaml",
   "module": "Okta",
   "steps": {
     "/api/v1/agentPools/{poolId}": "agentPools",
