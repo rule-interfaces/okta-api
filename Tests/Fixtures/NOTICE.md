@@ -1,9 +1,10 @@
 # Notice
 
 `openapi.yaml` in this folder is Okta's description of its Management API, copied from
-https://github.com/okta/okta-management-openapi-spec at commit `68eed9d2039a59b5c7cf045ba1993a6cac7e0ec5`, where it is
-`dist/current/management-oneOfInheritance.yaml`, version 2026.44.0. It was copied on 27 December 2026. The newest commit
-then, `ec20a8e9f2f204912d9b0f03a866ea5d181e69d5`, holds the same file. The file says it is licensed under the Apache
+https://github.com/okta/okta-management-openapi-spec, where it is
+`dist/current/management-oneOfInheritance.yaml`. The weekly update
+(`.github/workflows/update.yml`) copies it again from the address in `source.json`, so the history of the file says
+when its copy was made. The file says it is licensed under the Apache
 License 2.0; that repository has no licence file, so `LICENSE` holds the licence's standard text. The file names
 Okta's developer terms at https://developer.okta.com/terms/.
 
