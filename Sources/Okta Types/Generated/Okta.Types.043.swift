@@ -9,74 +9,80 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct StandardRole: Hashable, Sendable, JSON.Coded {
-        public var type: Okta.StandardRole.TypeValue
-        @Named("assignmentType")
-        public var assignmentType: Okta.StandardRole.AssignmentType?
+    public struct User: Hashable, Sendable, JSON.Coded {
+        public var activated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var credentials: Okta.UserCredentials?
         public var id: String?
-        public var label: String?
+        @Named("lastLogin")
+        public var lastLogin: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var status: Okta.StandardRole.Status?
+        @Named("passwordChanged")
+        public var passwordChanged: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var profile: Okta.UserProfile?
+        @Named("realmId")
+        public var realmId: String?
+        public var status: Okta.User.Status?
+        @Named("statusChanged")
+        public var statusChanged: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("transitioningToStatus")
+        public var transitioningToStatus: Okta.User.TransitioningToStatus?
+        public var type: Okta.User.TypeValue?
         @Named("_embedded")
-        public var embedded: Okta.StandardRole.Embedded?
+        public var embedded: [String: JSON]?
         @Named("_links")
-        public var links: Okta.LinksAssignee?
+        public var links: Okta.User.Links?
 
+        @inline(never)
         public init(
-            type: Okta.StandardRole.TypeValue,
-            assignmentType: Okta.StandardRole.AssignmentType? = nil,
+            activated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            credentials: Okta.UserCredentials? = nil,
             id: String? = nil,
-            label: String? = nil,
+            lastLogin: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            status: Okta.StandardRole.Status? = nil,
-            embedded: Okta.StandardRole.Embedded? = nil,
-            links: Okta.LinksAssignee? = nil
+            passwordChanged: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            profile: Okta.UserProfile? = nil,
+            realmId: String? = nil,
+            status: Okta.User.Status? = nil,
+            statusChanged: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            transitioningToStatus: Okta.User.TransitioningToStatus? = nil,
+            type: Okta.User.TypeValue? = nil,
+            embedded: [String: JSON]? = nil,
+            links: Okta.User.Links? = nil
         ) {
-            self.type = type
-            self.assignmentType = assignmentType
+            self.activated = activated
             self.created = created
+            self.credentials = credentials
             self.id = id
-            self.label = label
+            self.lastLogin = lastLogin
             self.lastUpdated = lastUpdated
+            self.passwordChanged = passwordChanged
+            self.profile = profile
+            self.realmId = realmId
             self.status = status
+            self.statusChanged = statusChanged
+            self.transitioningToStatus = transitioningToStatus
+            self.type = type
             self.embedded = embedded
             self.links = links
         }
     }
 }
 
-extension Okta.StandardRole.AssignmentType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "CLIENT": .client
-            case "GROUP": .group
-            case "USER": .user
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .client: "CLIENT"
-        case .group: "GROUP"
-        case .user: "USER"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.StandardRole.Status {
+extension Okta.User.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "ACTIVE": .active
-            case "INACTIVE": .inactive
+            case "DEPROVISIONED": .deprovisioned
+            case "LOCKED_OUT": .lockedOut
+            case "PASSWORD_EXPIRED": .passwordExpired
+            case "PROVISIONED": .provisioned
+            case "RECOVERY": .recovery
+            case "STAGED": .staged
+            case "SUSPENDED": .suspended
             default: .other(rawValue)
             }
     }
@@ -86,29 +92,25 @@ extension Okta.StandardRole.Status {
     public var description: String {
         switch self {
         case .active: "ACTIVE"
-        case .inactive: "INACTIVE"
+        case .deprovisioned: "DEPROVISIONED"
+        case .lockedOut: "LOCKED_OUT"
+        case .passwordExpired: "PASSWORD_EXPIRED"
+        case .provisioned: "PROVISIONED"
+        case .recovery: "RECOVERY"
+        case .staged: "STAGED"
+        case .suspended: "SUSPENDED"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.StandardRole.TypeValue {
+extension Okta.User.TransitioningToStatus {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ACCESS_CERTIFICATIONS_ADMIN": .accessCertificationsAdmin
-            case "ACCESS_REQUESTS_ADMIN": .accessRequestsAdmin
-            case "API_ACCESS_MANAGEMENT_ADMIN": .apiAccessManagementAdmin
-            case "APP_ADMIN": .appAdmin
-            case "CUSTOM": .custom
-            case "GROUP_MEMBERSHIP_ADMIN": .groupMembershipAdmin
-            case "HELP_DESK_ADMIN": .helpDeskAdmin
-            case "ORG_ADMIN": .orgAdmin
-            case "READ_ONLY_ADMIN": .readOnlyAdmin
-            case "REPORT_ADMIN": .reportAdmin
-            case "SUPER_ADMIN": .superAdmin
-            case "USER_ADMIN": .userAdmin
-            case "WORKFLOWS_ADMIN": .workflowsAdmin
+            case "ACTIVE": .active
+            case "DEPROVISIONED": .deprovisioned
+            case "PROVISIONED": .provisioned
             default: .other(rawValue)
             }
     }
@@ -117,91 +119,106 @@ extension Okta.StandardRole.TypeValue {
 
     public var description: String {
         switch self {
-        case .accessCertificationsAdmin: "ACCESS_CERTIFICATIONS_ADMIN"
-        case .accessRequestsAdmin: "ACCESS_REQUESTS_ADMIN"
-        case .apiAccessManagementAdmin: "API_ACCESS_MANAGEMENT_ADMIN"
-        case .appAdmin: "APP_ADMIN"
-        case .custom: "CUSTOM"
-        case .groupMembershipAdmin: "GROUP_MEMBERSHIP_ADMIN"
-        case .helpDeskAdmin: "HELP_DESK_ADMIN"
-        case .orgAdmin: "ORG_ADMIN"
-        case .readOnlyAdmin: "READ_ONLY_ADMIN"
-        case .reportAdmin: "REPORT_ADMIN"
-        case .superAdmin: "SUPER_ADMIN"
-        case .userAdmin: "USER_ADMIN"
-        case .workflowsAdmin: "WORKFLOWS_ADMIN"
+        case .active: "ACTIVE"
+        case .deprovisioned: "DEPROVISIONED"
+        case .provisioned: "PROVISIONED"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.StandardRole.Embedded.Targets {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Catalog: Hashable, Sendable, JSON.Coded {
-        public var apps: [Okta.CatalogApplication]?
-
-        public init(apps: [Okta.CatalogApplication]? = nil) {
-            self.apps = apps
-        }
-    }
-}
-
-extension Okta.StandardRole.Embedded {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Targets: Hashable, Sendable, JSON.Coded {
-        public var groups: [Okta.Group]?
-        public var catalog: Okta.StandardRole.Embedded.Targets.Catalog?
-
-        public init(groups: [Okta.Group]? = nil, catalog: Okta.StandardRole.Embedded.Targets.Catalog? = nil) {
-            self.groups = groups
-            self.catalog = catalog
-        }
-    }
-}
-
-extension Okta.StandardRole {
-    public enum AssignmentType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case client
-        case group
-        case user
-        case other(String)
-    }
-}
-
-extension Okta.StandardRole {
+extension Okta.User {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
-        case inactive
+        case deprovisioned
+        case lockedOut
+        case passwordExpired
+        case provisioned
+        case recovery
+        case staged
+        case suspended
         case other(String)
     }
 }
 
-extension Okta.StandardRole {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case accessCertificationsAdmin
-        case accessRequestsAdmin
-        case apiAccessManagementAdmin
-        case appAdmin
-        case custom
-        case groupMembershipAdmin
-        case helpDeskAdmin
-        case orgAdmin
-        case readOnlyAdmin
-        case reportAdmin
-        case superAdmin
-        case userAdmin
-        case workflowsAdmin
+extension Okta.User {
+    public enum TransitioningToStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case deprovisioned
+        case provisioned
         case other(String)
     }
 }
 
-extension Okta.StandardRole {
+extension Okta.User {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Embedded: Hashable, Sendable, JSON.Coded {
-        public var targets: Okta.StandardRole.Embedded.Targets?
+    public struct TypeValue: Hashable, Sendable, JSON.Coded {
+        public var id: String?
 
-        public init(targets: Okta.StandardRole.Embedded.Targets? = nil) {
-            self.targets = targets
+        public init(id: String? = nil) {
+            self.id = id
+        }
+    }
+}
+
+extension Okta.User {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Links: Hashable, Sendable, JSON.Coded {
+        public var `self`: Okta.HrefObject?
+        public var activate: Okta.HrefObject?
+        @Named("resetPassword")
+        public var resetPassword: Okta.HrefObject?
+        @Named("resetFactors")
+        public var resetFactors: Okta.HrefObject?
+        @Named("expirePassword")
+        public var expirePassword: Okta.HrefObject?
+        @Named("forgotPassword")
+        public var forgotPassword: Okta.HrefObject?
+        @Named("changeRecoveryQuestion")
+        public var changeRecoveryQuestion: Okta.HrefObject?
+        public var deactivate: Okta.HrefObject?
+        public var reactivate: Okta.HrefObject?
+        @Named("changePassword")
+        public var changePassword: Okta.HrefObject?
+        public var schema: Okta.HrefObject?
+        public var suspend: Okta.HrefObject?
+        public var unsuspend: Okta.HrefObject?
+        public var unlock: Okta.HrefObject?
+        public var type: Okta.HrefObject?
+
+        @inline(never)
+        public init(
+            self _self: Okta.HrefObject? = nil,
+            activate: Okta.HrefObject? = nil,
+            resetPassword: Okta.HrefObject? = nil,
+            resetFactors: Okta.HrefObject? = nil,
+            expirePassword: Okta.HrefObject? = nil,
+            forgotPassword: Okta.HrefObject? = nil,
+            changeRecoveryQuestion: Okta.HrefObject? = nil,
+            deactivate: Okta.HrefObject? = nil,
+            reactivate: Okta.HrefObject? = nil,
+            changePassword: Okta.HrefObject? = nil,
+            schema: Okta.HrefObject? = nil,
+            suspend: Okta.HrefObject? = nil,
+            unsuspend: Okta.HrefObject? = nil,
+            unlock: Okta.HrefObject? = nil,
+            type: Okta.HrefObject? = nil
+        ) {
+            self.`self` = _self
+            self.activate = activate
+            self.resetPassword = resetPassword
+            self.resetFactors = resetFactors
+            self.expirePassword = expirePassword
+            self.forgotPassword = forgotPassword
+            self.changeRecoveryQuestion = changeRecoveryQuestion
+            self.deactivate = deactivate
+            self.reactivate = reactivate
+            self.changePassword = changePassword
+            self.schema = schema
+            self.suspend = suspend
+            self.unsuspend = unsuspend
+            self.unlock = unlock
+            self.type = type
         }
     }
 }

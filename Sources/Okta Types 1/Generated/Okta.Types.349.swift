@@ -3,13 +3,11 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ImportScheduleSettings: Hashable, Sendable, JSON.Coded {
-        public var expression: String
-        public var timezone: String?
+    public struct CsrPublishHrefHints: Hashable, Sendable, JSON.Coded {
+        public var allow: [String]?
 
-        public init(expression: String, timezone: String? = nil) {
-            self.expression = expression
-            self.timezone = timezone
+        public init(allow: [String]? = nil) {
+            self.allow = allow
         }
     }
 }

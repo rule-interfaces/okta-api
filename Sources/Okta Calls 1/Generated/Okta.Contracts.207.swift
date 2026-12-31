@@ -1,5 +1,4 @@
 public import Okta_Contracts_1
-public import Okta_Types
 public import Okta_Types_1
 
 extension Okta.Path.Api.V1.AgentPoolsStep.Updates {

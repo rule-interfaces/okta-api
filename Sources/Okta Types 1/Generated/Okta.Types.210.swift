@@ -1,26 +1,26 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ClientUpdatePolicyRuleActionsObject: Hashable, Sendable, JSON.Coded {
-        public var action: String?
-        public var value: Okta.ClientUpdatePolicyRuleActionsObject.Value?
+    public struct SessionViolationDetectionRiskScoreCondition: Hashable, Sendable, JSON.Coded {
+        @Named("minRiskLevel")
+        public var minRiskLevel: Okta.SessionViolationDetectionRiskScoreCondition.MinRiskLevel
 
-        public init(action: String? = nil, value: Okta.ClientUpdatePolicyRuleActionsObject.Value? = nil) {
-            self.action = action
-            self.value = value
+        public init(minRiskLevel: Okta.SessionViolationDetectionRiskScoreCondition.MinRiskLevel) {
+            self.minRiskLevel = minRiskLevel
         }
     }
 }
 
-extension Okta.ClientUpdatePolicyRuleActionsObject.Value {
+extension Okta.SessionViolationDetectionRiskScoreCondition.MinRiskLevel {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ALLOW": .allow
-            case "HOTFIX_ONLY": .hotfixOnly
-            case "DENY": .deny
+            case "LOW": .low
+            case "MEDIUM": .medium
+            case "HIGH": .high
             default: .other(rawValue)
             }
     }
@@ -29,19 +29,19 @@ extension Okta.ClientUpdatePolicyRuleActionsObject.Value {
 
     public var description: String {
         switch self {
-        case .allow: "ALLOW"
-        case .hotfixOnly: "HOTFIX_ONLY"
-        case .deny: "DENY"
+        case .low: "LOW"
+        case .medium: "MEDIUM"
+        case .high: "HIGH"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.ClientUpdatePolicyRuleActionsObject {
-    public enum Value: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case allow
-        case hotfixOnly
-        case deny
+extension Okta.SessionViolationDetectionRiskScoreCondition {
+    public enum MinRiskLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case low
+        case medium
+        case high
         case other(String)
     }
 }

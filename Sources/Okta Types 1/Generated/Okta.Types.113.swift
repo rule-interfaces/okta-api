@@ -1,27 +1,32 @@
-public import Coder
-public import IETF_RFC_3986
+import Coder_Macros
 public import JSON
-import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WellKnownSSFMetadataSpecUrn: Hashable, Sendable, JSON.Coded {
-        public var specUrn: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+    public struct ProvisioningConnectionTokenRequestProfile: Hashable, Sendable, JSON.Coded {
+        @Named("authScheme")
+        public let authScheme: Okta.ProvisioningConnectionTokenRequestProfile.AuthScheme
+        public var token: String?
 
-        public init(specUrn: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil) {
-            self.specUrn = specUrn
+        public init(token: String? = nil) {
+            self.token = token
+            self.authScheme = .token
+        }
+
+        private init(authScheme: Okta.ProvisioningConnectionTokenRequestProfile.AuthScheme, token: String?) {
+            self.authScheme = authScheme
+            self.token = token
         }
     }
 }
 
-extension Okta {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AppConnectionUserProvisionJWKList: Hashable, Sendable, JSON.Coded {
-        public var keys: [Okta.JsonWebKey]
+extension Okta.ProvisioningConnectionTokenRequestProfile.AuthScheme {
+    public var description: String { rawValue }
+}
 
-        public init(keys: [Okta.JsonWebKey]) {
-            self.keys = keys
-        }
+extension Okta.ProvisioningConnectionTokenRequestProfile {
+    public enum AuthScheme: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case token = "TOKEN"
     }
 }

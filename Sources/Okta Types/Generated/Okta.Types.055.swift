@@ -6,22 +6,29 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IdentityProviderPolicy: Hashable, Sendable, JSON.Coded {
-        @Named("accountLink")
-        public var accountLink: Okta.PolicyAccountLink?
-        @Named("maxClockSkew")
-        public var maxClockSkew: Int64?
-        @Named("trustClaims")
-        public var trustClaims: Bool?
-        public var provisioning: Okta.Provisioning?
-        public var subject: Okta.PolicySubject?
+    public struct ProtocolSaml: Hashable, Sendable, JSON.Coded {
+        public var algorithms: Okta.SamlAlgorithms?
+        public var credentials: Okta.SamlCredentials?
+        public var endpoints: Okta.SamlEndpoints?
+        @Named("relayState")
+        public var relayState: Okta.SamlRelayState?
+        public var settings: Okta.SamlSettings?
+        public var type: String?
 
-        public init(accountLink: Okta.PolicyAccountLink? = nil, maxClockSkew: Int64? = nil, trustClaims: Bool? = nil, provisioning: Okta.Provisioning? = nil, subject: Okta.PolicySubject? = nil) {
-            self.accountLink = accountLink
-            self.maxClockSkew = maxClockSkew
-            self.trustClaims = trustClaims
-            self.provisioning = provisioning
-            self.subject = subject
+        public init(
+            algorithms: Okta.SamlAlgorithms? = nil,
+            credentials: Okta.SamlCredentials? = nil,
+            endpoints: Okta.SamlEndpoints? = nil,
+            relayState: Okta.SamlRelayState? = nil,
+            settings: Okta.SamlSettings? = nil,
+            type: String? = nil
+        ) {
+            self.algorithms = algorithms
+            self.credentials = credentials
+            self.endpoints = endpoints
+            self.relayState = relayState
+            self.settings = settings
+            self.type = type
         }
     }
 }

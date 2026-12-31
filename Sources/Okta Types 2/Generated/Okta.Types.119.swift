@@ -8,54 +8,50 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AccessPolicy: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var type: Okta.AccessPolicy.TypeValue
+    public struct ClientUpdatePolicyRule: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var description: String?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var name: String?
         public var priority: Int64?
-        public var status: Okta.AccessPolicy.Status?
+        public var status: Okta.ClientUpdatePolicyRule.Status?
         public var system: Bool?
-        @Named("_embedded")
-        public var embedded: Okta.AccessPolicy.Embedded?
+        public var type: Okta.ClientUpdatePolicyRule.TypeValue?
         @Named("_links")
         public var links: Okta.PolicyLinks?
+        public var actions: Okta.ClientUpdatePolicyRule.Actions?
         public var conditions: String?
 
         public init(
-            name: String,
-            type: Okta.AccessPolicy.TypeValue,
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            description: String? = nil,
             id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            name: String? = nil,
             priority: Int64? = nil,
-            status: Okta.AccessPolicy.Status? = nil,
+            status: Okta.ClientUpdatePolicyRule.Status? = nil,
             system: Bool? = nil,
-            embedded: Okta.AccessPolicy.Embedded? = nil,
+            type: Okta.ClientUpdatePolicyRule.TypeValue? = nil,
             links: Okta.PolicyLinks? = nil,
+            actions: Okta.ClientUpdatePolicyRule.Actions? = nil,
             conditions: String? = nil
         ) {
-            self.name = name
-            self.type = type
             self.created = created
-            self.description = description
             self.id = id
             self.lastUpdated = lastUpdated
+            self.name = name
             self.priority = priority
             self.status = status
             self.system = system
-            self.embedded = embedded
+            self.type = type
             self.links = links
+            self.actions = actions
             self.conditions = conditions
         }
     }
 }
 
-extension Okta.AccessPolicy.Status {
+extension Okta.ClientUpdatePolicyRule.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -76,19 +72,19 @@ extension Okta.AccessPolicy.Status {
     }
 }
 
-extension Okta.AccessPolicy.TypeValue {
+extension Okta.ClientUpdatePolicyRule.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "ACCESS_POLICY": .accessPolicy
+            case "DEVICE_SIGNAL_COLLECTION": .deviceSignalCollection
             case "ENTITY_RISK": .entityRisk
             case "IDP_DISCOVERY": .idpDiscovery
             case "MFA_ENROLL": .mfaEnroll
-            case "OKTA_SIGN_ON": .oktaSignOn
             case "PASSWORD": .password
             case "POST_AUTH_SESSION": .postAuthSession
             case "PROFILE_ENROLLMENT": .profileEnrollment
-            case "DEVICE_SIGNAL_COLLECTION": .deviceSignalCollection
+            case "SIGN_ON": .signOn
             case "SESSION_VIOLATION_DETECTION": .sessionViolationDetection
             case "CLIENT_UPDATE": .clientUpdate
             case "IDENTITY_CLAIM_SOURCING": .identityClaimSourcing
@@ -101,14 +97,14 @@ extension Okta.AccessPolicy.TypeValue {
     public var description: String {
         switch self {
         case .accessPolicy: "ACCESS_POLICY"
+        case .deviceSignalCollection: "DEVICE_SIGNAL_COLLECTION"
         case .entityRisk: "ENTITY_RISK"
         case .idpDiscovery: "IDP_DISCOVERY"
         case .mfaEnroll: "MFA_ENROLL"
-        case .oktaSignOn: "OKTA_SIGN_ON"
         case .password: "PASSWORD"
         case .postAuthSession: "POST_AUTH_SESSION"
         case .profileEnrollment: "PROFILE_ENROLLMENT"
-        case .deviceSignalCollection: "DEVICE_SIGNAL_COLLECTION"
+        case .signOn: "SIGN_ON"
         case .sessionViolationDetection: "SESSION_VIOLATION_DETECTION"
         case .clientUpdate: "CLIENT_UPDATE"
         case .identityClaimSourcing: "IDENTITY_CLAIM_SOURCING"
@@ -117,7 +113,18 @@ extension Okta.AccessPolicy.TypeValue {
     }
 }
 
-extension Okta.AccessPolicy {
+extension Okta.ClientUpdatePolicyRule.Actions {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct UpdateControls: Hashable, Sendable, JSON.Coded {
+        public var actions: [Okta.ClientUpdatePolicyRuleActionsObject]?
+
+        public init(actions: [Okta.ClientUpdatePolicyRuleActionsObject]? = nil) {
+            self.actions = actions
+        }
+    }
+}
+
+extension Okta.ClientUpdatePolicyRule {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case inactive
@@ -125,17 +132,17 @@ extension Okta.AccessPolicy {
     }
 }
 
-extension Okta.AccessPolicy {
+extension Okta.ClientUpdatePolicyRule {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case accessPolicy
+        case deviceSignalCollection
         case entityRisk
         case idpDiscovery
         case mfaEnroll
-        case oktaSignOn
         case password
         case postAuthSession
         case profileEnrollment
-        case deviceSignalCollection
+        case signOn
         case sessionViolationDetection
         case clientUpdate
         case identityClaimSourcing
@@ -143,17 +150,14 @@ extension Okta.AccessPolicy {
     }
 }
 
-extension Okta.AccessPolicy {
+extension Okta.ClientUpdatePolicyRule {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Embedded: Hashable, Sendable, JSON.Coded {
-        @Named("resourceType")
-        public var resourceType: String?
-        @Rest
-        public var additional: [String: JSON]
+    public struct Actions: Hashable, Sendable, JSON.Coded {
+        @Named("updateControls")
+        public var updateControls: Okta.ClientUpdatePolicyRule.Actions.UpdateControls?
 
-        public init(resourceType: String? = nil, additional: [String: JSON] = [:]) {
-            self.resourceType = resourceType
-            self.additional = additional
+        public init(updateControls: Okta.ClientUpdatePolicyRule.Actions.UpdateControls? = nil) {
+            self.updateControls = updateControls
         }
     }
 }

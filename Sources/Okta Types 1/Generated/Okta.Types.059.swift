@@ -1,43 +1,53 @@
 public import Coder
 import Coder_Macros
-public import Email
-import Email_JSON
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IdentitySourceUserProfileForUpsertRequired: Hashable, Sendable, JSON.Coded {
-        public var email: Coder::Coder.Text<Email::Email.Address>
-        @Named("userName")
-        public var userName: String
-        @Named("firstName")
-        public var firstName: String?
-        @Named("homeAddress")
-        public var homeAddress: String?
-        @Named("lastName")
-        public var lastName: String?
-        @Named("mobilePhone")
-        public var mobilePhone: String?
-        @Named("secondEmail")
-        public var secondEmail: Coder::Coder.Text<Email::Email.Address>?
+    public struct IdPKeyCredential: Hashable, Sendable, JSON.Coded {
+        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var e: String?
+        @Named("expiresAt")
+        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var kid: String?
+        public var kty: String?
+        @Named("lastUpdated")
+        public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var n: String?
+        public var use: String?
+        public var x5c: [String]?
+        @Named("x5t#S256")
+        public var x5tS256: String?
+        @Rest
+        public var additional: [String: JSON]
 
         public init(
-            email: Coder::Coder.Text<Email::Email.Address>,
-            userName: String,
-            firstName: String? = nil,
-            homeAddress: String? = nil,
-            lastName: String? = nil,
-            mobilePhone: String? = nil,
-            secondEmail: Coder::Coder.Text<Email::Email.Address>? = nil
+            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            e: String? = nil,
+            expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            kid: String? = nil,
+            kty: String? = nil,
+            lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            n: String? = nil,
+            use: String? = nil,
+            x5c: [String]? = nil,
+            x5tS256: String? = nil,
+            additional: [String: JSON] = [:]
         ) {
-            self.email = email
-            self.userName = userName
-            self.firstName = firstName
-            self.homeAddress = homeAddress
-            self.lastName = lastName
-            self.mobilePhone = mobilePhone
-            self.secondEmail = secondEmail
+            self.created = created
+            self.e = e
+            self.expiresAt = expiresAt
+            self.kid = kid
+            self.kty = kty
+            self.lastUpdated = lastUpdated
+            self.n = n
+            self.use = use
+            self.x5c = x5c
+            self.x5tS256 = x5tS256
+            self.additional = additional
         }
     }
 }

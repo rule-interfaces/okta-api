@@ -5,13 +5,13 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DeviceAssuranceIOSPlatform: Hashable, Sendable, JSON.Coded {
+    public struct DeviceAssuranceChromeOSPlatform: Hashable, Sendable, JSON.Coded {
         @Named("createdBy")
         public var createdBy: String?
         @Named("createdDate")
         public var createdDate: String?
         @Named("displayRemediationMode")
-        public var displayRemediationMode: Okta.DeviceAssuranceIOSPlatform.DisplayRemediationMode?
+        public var displayRemediationMode: Okta.DeviceAssuranceChromeOSPlatform.DisplayRemediationMode?
         @Named("gracePeriod")
         public var gracePeriod: Okta.GracePeriod?
         public var id: String?
@@ -20,32 +20,24 @@ extension Okta {
         @Named("lastUpdatedBy")
         public var lastUpdatedBy: String?
         public var name: String?
-        public var platform: Okta.DeviceAssuranceIOSPlatform.Platform?
+        public var platform: Okta.DeviceAssuranceChromeOSPlatform.Platform?
         @Named("_links")
         public var links: Okta.LinksSelf?
-        public var jailbreak: Bool?
-        @Named("osVersion")
-        public var osVersion: Okta.OSVersion?
-        @Named("screenLockType")
-        public var screenLockType: Okta.DeviceAssuranceIOSPlatform.ScreenLockType?
         @Named("thirdPartySignalProviders")
-        public var thirdPartySignalProviders: Okta.DeviceAssuranceIOSPlatform.ThirdPartySignalProviders?
+        public var thirdPartySignalProviders: Okta.DeviceAssuranceChromeOSPlatform.ThirdPartySignalProviders?
 
         public init(
             createdBy: String? = nil,
             createdDate: String? = nil,
-            displayRemediationMode: Okta.DeviceAssuranceIOSPlatform.DisplayRemediationMode? = nil,
+            displayRemediationMode: Okta.DeviceAssuranceChromeOSPlatform.DisplayRemediationMode? = nil,
             gracePeriod: Okta.GracePeriod? = nil,
             id: String? = nil,
             lastUpdate: String? = nil,
             lastUpdatedBy: String? = nil,
             name: String? = nil,
-            platform: Okta.DeviceAssuranceIOSPlatform.Platform? = nil,
+            platform: Okta.DeviceAssuranceChromeOSPlatform.Platform? = nil,
             links: Okta.LinksSelf? = nil,
-            jailbreak: Bool? = nil,
-            osVersion: Okta.OSVersion? = nil,
-            screenLockType: Okta.DeviceAssuranceIOSPlatform.ScreenLockType? = nil,
-            thirdPartySignalProviders: Okta.DeviceAssuranceIOSPlatform.ThirdPartySignalProviders? = nil
+            thirdPartySignalProviders: Okta.DeviceAssuranceChromeOSPlatform.ThirdPartySignalProviders? = nil
         ) {
             self.createdBy = createdBy
             self.createdDate = createdDate
@@ -57,15 +49,12 @@ extension Okta {
             self.name = name
             self.platform = platform
             self.links = links
-            self.jailbreak = jailbreak
-            self.osVersion = osVersion
-            self.screenLockType = screenLockType
             self.thirdPartySignalProviders = thirdPartySignalProviders
         }
     }
 }
 
-extension Okta.DeviceAssuranceIOSPlatform.DisplayRemediationMode {
+extension Okta.DeviceAssuranceChromeOSPlatform.DisplayRemediationMode {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -86,7 +75,7 @@ extension Okta.DeviceAssuranceIOSPlatform.DisplayRemediationMode {
     }
 }
 
-extension Okta.DeviceAssuranceIOSPlatform.Platform {
+extension Okta.DeviceAssuranceChromeOSPlatform.Platform {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -113,39 +102,7 @@ extension Okta.DeviceAssuranceIOSPlatform.Platform {
     }
 }
 
-extension Okta.DeviceAssuranceIOSPlatform.ScreenLockType.Include {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "BIOMETRIC": .biometric
-            case "NONE": .none
-            case "PASSCODE": .passcode
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .biometric: "BIOMETRIC"
-        case .none: "NONE"
-        case .passcode: "PASSCODE"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.DeviceAssuranceIOSPlatform.ScreenLockType {
-    public enum Include: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case biometric
-        case none
-        case passcode
-        case other(String)
-    }
-}
-
-extension Okta.DeviceAssuranceIOSPlatform {
+extension Okta.DeviceAssuranceChromeOSPlatform {
     public enum DisplayRemediationMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case hide
         case show
@@ -153,7 +110,7 @@ extension Okta.DeviceAssuranceIOSPlatform {
     }
 }
 
-extension Okta.DeviceAssuranceIOSPlatform {
+extension Okta.DeviceAssuranceChromeOSPlatform {
     public enum Platform: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case android
         case chromeos
@@ -164,24 +121,15 @@ extension Okta.DeviceAssuranceIOSPlatform {
     }
 }
 
-extension Okta.DeviceAssuranceIOSPlatform {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ScreenLockType: Hashable, Sendable, JSON.Coded {
-        public var include: [Okta.DeviceAssuranceIOSPlatform.ScreenLockType.Include]?
-
-        public init(include: [Okta.DeviceAssuranceIOSPlatform.ScreenLockType.Include]? = nil) {
-            self.include = include
-        }
-    }
-}
-
-extension Okta.DeviceAssuranceIOSPlatform {
+extension Okta.DeviceAssuranceChromeOSPlatform {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ThirdPartySignalProviders: Hashable, Sendable, JSON.Coded {
+        public var dtc: Okta.DTCChromeOS?
         @Named("devicePostureIdP")
         public var devicePostureIdP: Okta.DevicePostureIdP?
 
-        public init(devicePostureIdP: Okta.DevicePostureIdP? = nil) {
+        public init(dtc: Okta.DTCChromeOS? = nil, devicePostureIdP: Okta.DevicePostureIdP? = nil) {
+            self.dtc = dtc
             self.devicePostureIdP = devicePostureIdP
         }
     }

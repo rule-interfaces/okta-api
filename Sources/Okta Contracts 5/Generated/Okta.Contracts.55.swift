@@ -154,7 +154,7 @@ extension OktaContracts5.Api.V1.Users.Factors.Request {
 }
 
 extension OktaContracts5.Api.V1.Users.Factors.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var acceptLanguage: String?
 
         public init(acceptLanguage: String? = nil) {
@@ -230,7 +230,7 @@ extension OktaContracts5.Api.V1.Users.Factors.Request {
 }
 
 extension OktaContracts5.Api.V1.Users.Factors.Request {
-    public struct VerifyHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct VerifyHeaders: Hashable, HTTP.Header.Record {
         public var xForwardedFor: String?
         public var userAgent: String?
         public var acceptLanguage: String?

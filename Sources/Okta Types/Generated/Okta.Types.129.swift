@@ -9,36 +9,36 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IPNetworkZone: Hashable, Sendable, JSON.Coded {
+    public struct DynamicNetworkZone: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public var type: Okta.IPNetworkZone.TypeValue
+        public var type: Okta.DynamicNetworkZone.TypeValue
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var status: Okta.IPNetworkZone.Status?
+        public var status: Okta.DynamicNetworkZone.Status?
         public var system: Bool?
-        public var usage: Okta.IPNetworkZone.Usage?
+        public var usage: Okta.DynamicNetworkZone.Usage?
         @Named("_links")
         public var links: Okta.LinksSelfAndLifecycle?
-        @Named("useAsExemptList")
-        public var useAsExemptList: Bool?
-        public var gateways: [Okta.NetworkZoneAddress]?
-        public var proxies: [Okta.NetworkZoneAddress]?
+        public var asns: [String]?
+        @Named("proxyType")
+        public var proxyType: Okta.DynamicNetworkZone.ProxyType?
+        public var locations: [Okta.NetworkZoneLocation]?
 
         public init(
             name: String,
-            type: Okta.IPNetworkZone.TypeValue,
+            type: Okta.DynamicNetworkZone.TypeValue,
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            status: Okta.IPNetworkZone.Status? = nil,
+            status: Okta.DynamicNetworkZone.Status? = nil,
             system: Bool? = nil,
-            usage: Okta.IPNetworkZone.Usage? = nil,
+            usage: Okta.DynamicNetworkZone.Usage? = nil,
             links: Okta.LinksSelfAndLifecycle? = nil,
-            useAsExemptList: Bool? = nil,
-            gateways: [Okta.NetworkZoneAddress]? = nil,
-            proxies: [Okta.NetworkZoneAddress]? = nil
+            asns: [String]? = nil,
+            proxyType: Okta.DynamicNetworkZone.ProxyType? = nil,
+            locations: [Okta.NetworkZoneLocation]? = nil
         ) {
             self.name = name
             self.type = type
@@ -49,14 +49,14 @@ extension Okta {
             self.system = system
             self.usage = usage
             self.links = links
-            self.useAsExemptList = useAsExemptList
-            self.gateways = gateways
-            self.proxies = proxies
+            self.asns = asns
+            self.proxyType = proxyType
+            self.locations = locations
         }
     }
 }
 
-extension Okta.IPNetworkZone.Status {
+extension Okta.DynamicNetworkZone.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -77,7 +77,7 @@ extension Okta.IPNetworkZone.Status {
     }
 }
 
-extension Okta.IPNetworkZone.TypeValue {
+extension Okta.DynamicNetworkZone.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -100,7 +100,7 @@ extension Okta.IPNetworkZone.TypeValue {
     }
 }
 
-extension Okta.IPNetworkZone.Usage {
+extension Okta.DynamicNetworkZone.Usage {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -121,7 +121,32 @@ extension Okta.IPNetworkZone.Usage {
     }
 }
 
-extension Okta.IPNetworkZone {
+extension Okta.DynamicNetworkZone.ProxyType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "null": .null
+            case "Any": .any
+            case "Tor": .tor
+            case "NotTorAnonymizer": .notTorAnonymizer
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .null: "null"
+        case .any: "Any"
+        case .tor: "Tor"
+        case .notTorAnonymizer: "NotTorAnonymizer"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.DynamicNetworkZone {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case inactive
@@ -129,7 +154,7 @@ extension Okta.IPNetworkZone {
     }
 }
 
-extension Okta.IPNetworkZone {
+extension Okta.DynamicNetworkZone {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case dynamic
         case ip
@@ -138,10 +163,20 @@ extension Okta.IPNetworkZone {
     }
 }
 
-extension Okta.IPNetworkZone {
+extension Okta.DynamicNetworkZone {
     public enum Usage: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case blocklist
         case policy
+        case other(String)
+    }
+}
+
+extension Okta.DynamicNetworkZone {
+    public enum ProxyType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case null
+        case any
+        case tor
+        case notTorAnonymizer
         case other(String)
     }
 }

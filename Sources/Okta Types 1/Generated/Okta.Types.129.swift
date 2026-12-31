@@ -3,40 +3,33 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Compliance: Hashable, Sendable, JSON.Coded {
-        public var fips: Okta.Compliance.Fips?
+    public struct GrantResourcesHrefObject: Hashable, Sendable, JSON.Coded {
+        public var href: String?
 
-        public init(fips: Okta.Compliance.Fips? = nil) {
-            self.fips = fips
+        public init(href: String? = nil) {
+            self.href = href
         }
     }
 }
 
-extension Okta.Compliance.Fips {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "OPTIONAL": .optional
-            case "REQUIRED": .required
-            default: .other(rawValue)
-            }
-    }
+extension Okta {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct TokenResourcesHrefObject: Hashable, Sendable, JSON.Coded {
+        public var href: String?
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .optional: "OPTIONAL"
-        case .required: "REQUIRED"
-        case .other(let value): value
+        public init(href: String? = nil) {
+            self.href = href
         }
     }
 }
 
-extension Okta.Compliance {
-    public enum Fips: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case optional
-        case required
-        case other(String)
+extension Okta {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GrantTypePolicyRuleCondition: Hashable, Sendable, JSON.Coded {
+        public var include: [String]?
+
+        public init(include: [String]? = nil) {
+            self.include = include
+        }
     }
 }

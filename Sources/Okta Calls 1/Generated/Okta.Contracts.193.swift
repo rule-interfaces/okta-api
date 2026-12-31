@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_3986
 public import Okta_Contracts_5
-public import Okta_Types
 public import Okta_Types_1
 public import Okta_Types_2
 

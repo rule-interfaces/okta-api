@@ -5,31 +5,34 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BundleEntitlement: Hashable, Sendable, JSON.Coded {
-        public var description: String?
+    public struct EntitlementValue: Hashable, Sendable, JSON.Coded {
         public var id: String?
         public var name: String?
-        public var role: String?
+        public var value: String?
         @Named("_links")
-        public var links: Okta.BundleEntitlement.Links?
+        public var links: Okta.EntitlementValue.Links?
 
-        public init(description: String? = nil, id: String? = nil, name: String? = nil, role: String? = nil, links: Okta.BundleEntitlement.Links? = nil) {
-            self.description = description
+        public init(id: String? = nil, name: String? = nil, value: String? = nil, links: Okta.EntitlementValue.Links? = nil) {
             self.id = id
             self.name = name
-            self.role = role
+            self.value = value
             self.links = links
         }
     }
 }
 
-extension Okta.BundleEntitlement {
+extension Okta.EntitlementValue {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Links: Hashable, Sendable, JSON.Coded {
-        public var values: Okta.HrefObject?
+        public var group: Okta.HrefObjectGroupLink?
+        public var app: Okta.HrefObjectAppLink?
+        @Named("resource-set")
+        public var resourceSet: Okta.HrefObjectResourceSetLink?
 
-        public init(values: Okta.HrefObject? = nil) {
-            self.values = values
+        public init(group: Okta.HrefObjectGroupLink? = nil, app: Okta.HrefObjectAppLink? = nil, resourceSet: Okta.HrefObjectResourceSetLink? = nil) {
+            self.group = group
+            self.app = app
+            self.resourceSet = resourceSet
         }
     }
 }

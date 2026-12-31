@@ -1,44 +1,33 @@
-public import Coder
-import Coder_Macros
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AuthorizationServerCredentialsSigningConfig: Hashable, Sendable, JSON.Coded {
+    public struct ResourceServerJsonWebKey: Hashable, Sendable, JSON.Coded {
+        public var e: String?
         public var kid: String?
-        @Named("lastRotated")
-        public var lastRotated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("nextRotation")
-        public var nextRotation: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("rotationMode")
-        public var rotationMode: Okta.AuthorizationServerCredentialsSigningConfig.RotationMode?
+        public var kty: String?
+        public var n: String?
+        public var status: Okta.ResourceServerJsonWebKey.Status?
         public var use: String?
 
-        public init(
-            kid: String? = nil,
-            lastRotated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            nextRotation: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            rotationMode: Okta.AuthorizationServerCredentialsSigningConfig.RotationMode? = nil,
-            use: String? = nil
-        ) {
+        public init(e: String? = nil, kid: String? = nil, kty: String? = nil, n: String? = nil, status: Okta.ResourceServerJsonWebKey.Status? = nil, use: String? = nil) {
+            self.e = e
             self.kid = kid
-            self.lastRotated = lastRotated
-            self.nextRotation = nextRotation
-            self.rotationMode = rotationMode
+            self.kty = kty
+            self.n = n
+            self.status = status
             self.use = use
         }
     }
 }
 
-extension Okta.AuthorizationServerCredentialsSigningConfig.RotationMode {
+extension Okta.ResourceServerJsonWebKey.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "AUTO": .auto
-            case "MANUAL": .manual
+            case "ACTIVE": .active
+            case "INACTIVE": .inactive
             default: .other(rawValue)
             }
     }
@@ -47,17 +36,17 @@ extension Okta.AuthorizationServerCredentialsSigningConfig.RotationMode {
 
     public var description: String {
         switch self {
-        case .auto: "AUTO"
-        case .manual: "MANUAL"
+        case .active: "ACTIVE"
+        case .inactive: "INACTIVE"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.AuthorizationServerCredentialsSigningConfig {
-    public enum RotationMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auto
-        case manual
+extension Okta.ResourceServerJsonWebKey {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case inactive
         case other(String)
     }
 }

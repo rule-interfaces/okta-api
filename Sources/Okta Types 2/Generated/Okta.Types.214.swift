@@ -4,28 +4,25 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SimulateResultRules: Hashable, Sendable, JSON.Coded {
-        public var conditions: [Okta.SimulateResultConditions]?
-        public var id: String?
-        public var name: String?
-        public var status: Okta.SimulateResultRules.Status?
+    public struct UserIdentifierPolicyRuleCondition: Hashable, Sendable, JSON.Coded {
+        public var attribute: String?
+        public var patterns: [Okta.UserIdentifierConditionEvaluatorPattern]?
+        public var type: Okta.UserIdentifierPolicyRuleCondition.TypeValue?
 
-        public init(conditions: [Okta.SimulateResultConditions]? = nil, id: String? = nil, name: String? = nil, status: Okta.SimulateResultRules.Status? = nil) {
-            self.conditions = conditions
-            self.id = id
-            self.name = name
-            self.status = status
+        public init(attribute: String? = nil, patterns: [Okta.UserIdentifierConditionEvaluatorPattern]? = nil, type: Okta.UserIdentifierPolicyRuleCondition.TypeValue? = nil) {
+            self.attribute = attribute
+            self.patterns = patterns
+            self.type = type
         }
     }
 }
 
-extension Okta.SimulateResultRules.Status {
+extension Okta.UserIdentifierPolicyRuleCondition.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "MATCH": .match
-            case "NOT_MATCH": .notMatch
-            case "UNDEFINED": .undefined
+            case "ATTRIBUTE": .attribute
+            case "IDENTIFIER": .identifier
             default: .other(rawValue)
             }
     }
@@ -34,19 +31,17 @@ extension Okta.SimulateResultRules.Status {
 
     public var description: String {
         switch self {
-        case .match: "MATCH"
-        case .notMatch: "NOT_MATCH"
-        case .undefined: "UNDEFINED"
+        case .attribute: "ATTRIBUTE"
+        case .identifier: "IDENTIFIER"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.SimulateResultRules {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case match
-        case notMatch
-        case undefined
+extension Okta.UserIdentifierPolicyRuleCondition {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case attribute
+        case identifier
         case other(String)
     }
 }

@@ -4,14 +4,17 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AuthenticatorMethodConstraint: Hashable, Sendable, JSON.Coded {
-        @Named("allowedAuthenticators")
-        public var allowedAuthenticators: [Okta.AuthenticatorIdentity]?
-        public var method: String?
+    public struct AuthenticationMethodChain: Hashable, Sendable, JSON.Coded {
+        @Named("authenticationMethods")
+        public var authenticationMethods: [Okta.AuthenticationMethod]?
+        public var next: [JSON]?
+        @Named("reauthenticateIn")
+        public var reauthenticateIn: String?
 
-        public init(allowedAuthenticators: [Okta.AuthenticatorIdentity]? = nil, method: String? = nil) {
-            self.allowedAuthenticators = allowedAuthenticators
-            self.method = method
+        public init(authenticationMethods: [Okta.AuthenticationMethod]? = nil, next: [JSON]? = nil, reauthenticateIn: String? = nil) {
+            self.authenticationMethods = authenticationMethods
+            self.next = next
+            self.reauthenticateIn = reauthenticateIn
         }
     }
 }

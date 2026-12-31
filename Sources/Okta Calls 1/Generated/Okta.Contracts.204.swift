@@ -1,5 +1,4 @@
 public import Okta_Contracts_6
-public import Okta_Types
 
 extension Okta.Path.Api.V1 {
     public struct Zones: Sendable {

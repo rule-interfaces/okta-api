@@ -1,26 +1,27 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionViolationDetectionRiskScoreCondition: Hashable, Sendable, JSON.Coded {
-        @Named("minRiskLevel")
-        public var minRiskLevel: Okta.SessionViolationDetectionRiskScoreCondition.MinRiskLevel
+    public struct PolicyNetworkCondition: Hashable, Sendable, JSON.Coded {
+        public var connection: Okta.PolicyNetworkCondition.Connection?
+        public var exclude: [String]?
+        public var include: [String]?
 
-        public init(minRiskLevel: Okta.SessionViolationDetectionRiskScoreCondition.MinRiskLevel) {
-            self.minRiskLevel = minRiskLevel
+        public init(connection: Okta.PolicyNetworkCondition.Connection? = nil, exclude: [String]? = nil, include: [String]? = nil) {
+            self.connection = connection
+            self.exclude = exclude
+            self.include = include
         }
     }
 }
 
-extension Okta.SessionViolationDetectionRiskScoreCondition.MinRiskLevel {
+extension Okta.PolicyNetworkCondition.Connection {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "LOW": .low
-            case "MEDIUM": .medium
-            case "HIGH": .high
+            case "ANYWHERE": .anywhere
+            case "ZONE": .zone
             default: .other(rawValue)
             }
     }
@@ -29,19 +30,17 @@ extension Okta.SessionViolationDetectionRiskScoreCondition.MinRiskLevel {
 
     public var description: String {
         switch self {
-        case .low: "LOW"
-        case .medium: "MEDIUM"
-        case .high: "HIGH"
+        case .anywhere: "ANYWHERE"
+        case .zone: "ZONE"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.SessionViolationDetectionRiskScoreCondition {
-    public enum MinRiskLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case low
-        case medium
-        case high
+extension Okta.PolicyNetworkCondition {
+    public enum Connection: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case anywhere
+        case zone
         case other(String)
     }
 }

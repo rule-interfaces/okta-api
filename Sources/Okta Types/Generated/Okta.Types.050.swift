@@ -6,28 +6,26 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResourceSetBindings: Hashable, Sendable, JSON.Coded {
-        public var roles: [Okta.ResourceSetBindingRole]?
+    public struct ResourceSetResources: Hashable, Sendable, JSON.Coded {
+        public var resources: [Okta.ResourceSetResource]?
         @Named("_links")
-        public var links: Okta.ResourceSetBindings.Links?
+        public var links: Okta.ResourceSetResources.Links?
 
-        public init(roles: [Okta.ResourceSetBindingRole]? = nil, links: Okta.ResourceSetBindings.Links? = nil) {
-            self.roles = roles
+        public init(resources: [Okta.ResourceSetResource]? = nil, links: Okta.ResourceSetResources.Links? = nil) {
+            self.resources = resources
             self.links = links
         }
     }
 }
 
-extension Okta.ResourceSetBindings {
+extension Okta.ResourceSetResources {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Links: Hashable, Sendable, JSON.Coded {
-        public var `self`: Okta.HrefObjectSelfLink?
-        public var next: Okta.HrefObject?
+        public var next: Okta.HrefObjectNextLink?
         @Named("resource-set")
-        public var resourceSet: Okta.HrefObjectResourceSetLink?
+        public var resourceSet: Okta.HrefObject?
 
-        public init(self _self: Okta.HrefObjectSelfLink? = nil, next: Okta.HrefObject? = nil, resourceSet: Okta.HrefObjectResourceSetLink? = nil) {
-            self.`self` = _self
+        public init(next: Okta.HrefObjectNextLink? = nil, resourceSet: Okta.HrefObject? = nil) {
             self.next = next
             self.resourceSet = resourceSet
         }

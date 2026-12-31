@@ -9,34 +9,33 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IdpDiscoveryPolicyRule: Hashable, Sendable, JSON.Coded {
+    public struct PostAuthSessionPolicyRule: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var name: String?
         public var priority: Int64?
-        public var status: Okta.IdpDiscoveryPolicyRule.Status?
+        public var status: Okta.PostAuthSessionPolicyRule.Status?
         public var system: Bool?
-        public var type: Okta.IdpDiscoveryPolicyRule.TypeValue?
+        public var type: Okta.PostAuthSessionPolicyRule.TypeValue?
         @Named("_links")
         public var links: Okta.PolicyLinks?
-        public var actions: Okta.IdpPolicyRuleAction?
-        public var conditions: Okta.IdpDiscoveryPolicyRuleCondition?
+        public var actions: Okta.PostAuthSessionPolicyRule.Actions?
+        public var conditions: Okta.PostAuthSessionPolicyRule.Conditions?
 
-        @inline(never)
         public init(
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             name: String? = nil,
             priority: Int64? = nil,
-            status: Okta.IdpDiscoveryPolicyRule.Status? = nil,
+            status: Okta.PostAuthSessionPolicyRule.Status? = nil,
             system: Bool? = nil,
-            type: Okta.IdpDiscoveryPolicyRule.TypeValue? = nil,
+            type: Okta.PostAuthSessionPolicyRule.TypeValue? = nil,
             links: Okta.PolicyLinks? = nil,
-            actions: Okta.IdpPolicyRuleAction? = nil,
-            conditions: Okta.IdpDiscoveryPolicyRuleCondition? = nil
+            actions: Okta.PostAuthSessionPolicyRule.Actions? = nil,
+            conditions: Okta.PostAuthSessionPolicyRule.Conditions? = nil
         ) {
             self.created = created
             self.id = id
@@ -53,7 +52,7 @@ extension Okta {
     }
 }
 
-extension Okta.IdpDiscoveryPolicyRule.Status {
+extension Okta.PostAuthSessionPolicyRule.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -74,7 +73,7 @@ extension Okta.IdpDiscoveryPolicyRule.Status {
     }
 }
 
-extension Okta.IdpDiscoveryPolicyRule.TypeValue {
+extension Okta.PostAuthSessionPolicyRule.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -115,7 +114,19 @@ extension Okta.IdpDiscoveryPolicyRule.TypeValue {
     }
 }
 
-extension Okta.IdpDiscoveryPolicyRule {
+extension Okta.PostAuthSessionPolicyRule.Actions {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PostAuthSession: Hashable, Sendable, JSON.Coded {
+        @Named("failureActions")
+        public var failureActions: [Okta.PostAuthSessionFailureActionsObject]?
+
+        public init(failureActions: [Okta.PostAuthSessionFailureActionsObject]? = nil) {
+            self.failureActions = failureActions
+        }
+    }
+}
+
+extension Okta.PostAuthSessionPolicyRule {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case inactive
@@ -123,7 +134,7 @@ extension Okta.IdpDiscoveryPolicyRule {
     }
 }
 
-extension Okta.IdpDiscoveryPolicyRule {
+extension Okta.PostAuthSessionPolicyRule {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case accessPolicy
         case deviceSignalCollection
@@ -138,5 +149,28 @@ extension Okta.IdpDiscoveryPolicyRule {
         case clientUpdate
         case identityClaimSourcing
         case other(String)
+    }
+}
+
+extension Okta.PostAuthSessionPolicyRule {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Actions: Hashable, Sendable, JSON.Coded {
+        @Named("postAuthSession")
+        public var postAuthSession: Okta.PostAuthSessionPolicyRule.Actions.PostAuthSession?
+
+        public init(postAuthSession: Okta.PostAuthSessionPolicyRule.Actions.PostAuthSession? = nil) {
+            self.postAuthSession = postAuthSession
+        }
+    }
+}
+
+extension Okta.PostAuthSessionPolicyRule {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Conditions: Hashable, Sendable, JSON.Coded {
+        public var people: Okta.PolicyPeopleCondition?
+
+        public init(people: Okta.PolicyPeopleCondition? = nil) {
+            self.people = people
+        }
     }
 }

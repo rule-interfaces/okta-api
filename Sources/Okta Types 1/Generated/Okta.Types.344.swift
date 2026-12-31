@@ -1,13 +1,15 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PasswordPolicyDelegationSettings: Hashable, Sendable, JSON.Coded {
-        public var options: Okta.PasswordPolicyDelegationSettingsOptions?
+    public struct DeviceSignalCollectionPolicyRuleDeviceSignalCollection: Hashable, Sendable, JSON.Coded {
+        @Named("deviceContextProviders")
+        public var deviceContextProviders: [Okta.DeviceContextProvider]?
 
-        public init(options: Okta.PasswordPolicyDelegationSettingsOptions? = nil) {
-            self.options = options
+        public init(deviceContextProviders: [Okta.DeviceContextProvider]? = nil) {
+            self.deviceContextProviders = deviceContextProviders
         }
     }
 }

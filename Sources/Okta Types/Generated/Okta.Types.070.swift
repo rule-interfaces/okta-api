@@ -9,44 +9,21 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserType: Hashable, Sendable, JSON.Coded {
-        @Named("displayName")
-        public var displayName: String
-        public var name: String
-        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("createdBy")
-        public var createdBy: String?
-        public var `default`: Bool?
-        public var description: String?
-        public var id: String?
+    public struct UISchemasResponseObject: Hashable, Sendable, JSON.Coded {
+        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var id: String
         @Named("lastUpdated")
-        public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("lastUpdatedBy")
-        public var lastUpdatedBy: String?
+        public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        @Named("uiSchema")
+        public var uiSchema: Okta.UISchemaObject
         @Named("_links")
-        public var links: Okta.UserTypeLinks?
+        public var links: Okta.LinksSelf
 
-        public init(
-            displayName: String,
-            name: String,
-            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            createdBy: String? = nil,
-            default: Bool? = nil,
-            description: String? = nil,
-            id: String? = nil,
-            lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            lastUpdatedBy: String? = nil,
-            links: Okta.UserTypeLinks? = nil
-        ) {
-            self.displayName = displayName
-            self.name = name
+        public init(created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, id: String, lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, uiSchema: Okta.UISchemaObject, links: Okta.LinksSelf) {
             self.created = created
-            self.createdBy = createdBy
-            self.`default` = `default`
-            self.description = description
             self.id = id
             self.lastUpdated = lastUpdated
-            self.lastUpdatedBy = lastUpdatedBy
+            self.uiSchema = uiSchema
             self.links = links
         }
     }

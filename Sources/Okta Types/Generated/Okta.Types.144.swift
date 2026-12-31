@@ -6,7 +6,7 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProfileMappingSource: Hashable, Sendable, JSON.Coded {
+    public struct ProfileMappingTarget: Hashable, Sendable, JSON.Coded {
         public var id: String?
         public var name: String?
         public var type: String?

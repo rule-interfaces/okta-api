@@ -6,48 +6,70 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DeviceIntegrations: Hashable, Sendable, JSON.Coded {
-        @Named("displayName")
-        public var displayName: String?
+    public struct DevicePostureCheck: Hashable, Sendable, JSON.Coded {
+        @Named("createdBy")
+        public var createdBy: String?
+        @Named("createdDate")
+        public var createdDate: String?
+        public var description: String?
         public var id: String?
-        public var metadata: Okta.DeviceIntegrationsMetadata?
-        public var name: Okta.DeviceIntegrations.Name?
-        public var platform: Okta.DeviceIntegrations.Platform?
-        public var status: Okta.DeviceIntegrations.Status?
+        @Named("lastUpdate")
+        public var lastUpdate: String?
+        @Named("lastUpdatedBy")
+        public var lastUpdatedBy: String?
+        @Named("mappingType")
+        public var mappingType: Okta.DevicePostureCheck.MappingType?
+        public var name: String?
+        public var platform: Okta.DevicePostureCheck.Platform?
+        public var query: String?
+        @Named("remediationSettings")
+        public var remediationSettings: Okta.DevicePostureChecksRemediationSettings?
+        public var type: Okta.DevicePostureCheck.TypeValue?
+        @Named("variableName")
+        public var variableName: String?
         @Named("_links")
-        public var links: Okta.LinksSelfAndLifecycle?
+        public var links: Okta.LinksSelf?
 
         public init(
-            displayName: String? = nil,
+            createdBy: String? = nil,
+            createdDate: String? = nil,
+            description: String? = nil,
             id: String? = nil,
-            metadata: Okta.DeviceIntegrationsMetadata? = nil,
-            name: Okta.DeviceIntegrations.Name? = nil,
-            platform: Okta.DeviceIntegrations.Platform? = nil,
-            status: Okta.DeviceIntegrations.Status? = nil,
-            links: Okta.LinksSelfAndLifecycle? = nil
+            lastUpdate: String? = nil,
+            lastUpdatedBy: String? = nil,
+            mappingType: Okta.DevicePostureCheck.MappingType? = nil,
+            name: String? = nil,
+            platform: Okta.DevicePostureCheck.Platform? = nil,
+            query: String? = nil,
+            remediationSettings: Okta.DevicePostureChecksRemediationSettings? = nil,
+            type: Okta.DevicePostureCheck.TypeValue? = nil,
+            variableName: String? = nil,
+            links: Okta.LinksSelf? = nil
         ) {
-            self.displayName = displayName
+            self.createdBy = createdBy
+            self.createdDate = createdDate
+            self.description = description
             self.id = id
-            self.metadata = metadata
+            self.lastUpdate = lastUpdate
+            self.lastUpdatedBy = lastUpdatedBy
+            self.mappingType = mappingType
             self.name = name
             self.platform = platform
-            self.status = status
+            self.query = query
+            self.remediationSettings = remediationSettings
+            self.type = type
+            self.variableName = variableName
             self.links = links
         }
     }
 }
 
-extension Okta.DeviceIntegrations.Name {
+extension Okta.DevicePostureCheck.MappingType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "com.android.zero.trust": .comAndroidZeroTrust
-            case "com.crowdstrike.zta": .comCrowdstrikeZta
-            case "com.google.dtc": .comGoogleDtc
-            case "com.okta.device.osquery": .comOktaDeviceOsquery
-            case "com.okta.deviceidp": .comOktaDeviceidp
-            case "com.okta.windowssecuritycenter": .comOktaWindowssecuritycenter
-            case "com.okta.workspaceone": .comOktaWorkspaceone
+            case "CHECKBOX": .checkbox
+            case "TEXTBOX": .textbox
             default: .other(rawValue)
             }
     }
@@ -56,25 +78,17 @@ extension Okta.DeviceIntegrations.Name {
 
     public var description: String {
         switch self {
-        case .comAndroidZeroTrust: "com.android.zero.trust"
-        case .comCrowdstrikeZta: "com.crowdstrike.zta"
-        case .comGoogleDtc: "com.google.dtc"
-        case .comOktaDeviceOsquery: "com.okta.device.osquery"
-        case .comOktaDeviceidp: "com.okta.deviceidp"
-        case .comOktaWindowssecuritycenter: "com.okta.windowssecuritycenter"
-        case .comOktaWorkspaceone: "com.okta.workspaceone"
+        case .checkbox: "CHECKBOX"
+        case .textbox: "TEXTBOX"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.DeviceIntegrations.Platform {
+extension Okta.DevicePostureCheck.Platform {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ANDROID": .android
-            case "CHROMEOS": .chromeos
-            case "IOS": .ios
             case "MACOS": .macos
             case "WINDOWS": .windows
             default: .other(rawValue)
@@ -85,9 +99,6 @@ extension Okta.DeviceIntegrations.Platform {
 
     public var description: String {
         switch self {
-        case .android: "ANDROID"
-        case .chromeos: "CHROMEOS"
-        case .ios: "IOS"
         case .macos: "MACOS"
         case .windows: "WINDOWS"
         case .other(let value): value
@@ -95,12 +106,12 @@ extension Okta.DeviceIntegrations.Platform {
     }
 }
 
-extension Okta.DeviceIntegrations.Status {
+extension Okta.DevicePostureCheck.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ACTIVE": .active
-            case "DEACTIVATED": .deactivated
+            case "BUILTIN": .builtin
+            case "CUSTOM": .custom
             default: .other(rawValue)
             }
     }
@@ -109,41 +120,33 @@ extension Okta.DeviceIntegrations.Status {
 
     public var description: String {
         switch self {
-        case .active: "ACTIVE"
-        case .deactivated: "DEACTIVATED"
+        case .builtin: "BUILTIN"
+        case .custom: "CUSTOM"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.DeviceIntegrations {
-    public enum Name: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case comAndroidZeroTrust
-        case comCrowdstrikeZta
-        case comGoogleDtc
-        case comOktaDeviceOsquery
-        case comOktaDeviceidp
-        case comOktaWindowssecuritycenter
-        case comOktaWorkspaceone
+extension Okta.DevicePostureCheck {
+    public enum MappingType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case checkbox
+        case textbox
         case other(String)
     }
 }
 
-extension Okta.DeviceIntegrations {
+extension Okta.DevicePostureCheck {
     public enum Platform: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case android
-        case chromeos
-        case ios
         case macos
         case windows
         case other(String)
     }
 }
 
-extension Okta.DeviceIntegrations {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case active
-        case deactivated
+extension Okta.DevicePostureCheck {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case builtin
+        case custom
         case other(String)
     }
 }

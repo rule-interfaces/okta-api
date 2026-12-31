@@ -1,32 +1,24 @@
 public import JSON
+public import JSON_Macros
 
 extension Okta {
-    public enum GroupProfile: Hashable, Sendable, JSON.Coded {
-        indirect case oktaUserGroupProfile(Okta.OktaUserGroupProfile)
-        indirect case oktaActiveDirectoryGroupProfile(Okta.OktaActiveDirectoryGroupProfile)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct BundleLink: Hashable, Sendable, JSON.Coded {
+        public var href: String
+        public var hints: Okta.HrefHints?
+        public var name: String?
+        public var templated: Bool?
+        public var type: String?
+        @Rest
+        public var additional: [String: JSON]
 
-extension Okta.GroupProfile {
-    public static var coder: Okta.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject {
-                    do throws(JSON.Error) {
-                        return .oktaUserGroupProfile(try Okta.OktaUserGroupProfile.coder.parse(json: json))
-                    } catch {}
-                }
-                if json.isObject { return .oktaActiveDirectoryGroupProfile(try Okta.OktaActiveDirectoryGroupProfile.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .oktaUserGroupProfile(let value): try Okta.OktaUserGroupProfile.coder.json(value)
-                case .oktaActiveDirectoryGroupProfile(let value): try Okta.OktaActiveDirectoryGroupProfile.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(href: String, hints: Okta.HrefHints? = nil, name: String? = nil, templated: Bool? = nil, type: String? = nil, additional: [String: JSON] = [:]) {
+            self.href = href
+            self.hints = hints
+            self.name = name
+            self.templated = templated
+            self.type = type
+            self.additional = additional
+        }
     }
 }

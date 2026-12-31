@@ -1,14 +1,16 @@
 public import Coder
 import Coder_Macros
 public import IETF_RFC_3339
+public import IETF_RFC_3986
 public import JSON
 import JSON_IETF_RFC_3339
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SAMLPayloadExecute: Hashable, Sendable, JSON.Coded {
+    public struct TokenRequest: Hashable, Sendable, JSON.Coded {
         @Named("cloudEventVersion")
         public var cloudEventVersion: String?
         @Named("contentType")
@@ -19,7 +21,7 @@ extension Okta {
         public var eventTime: String?
         @Named("eventTypeVersion")
         public var eventTypeVersion: String?
-        public var data: Okta.SAMLPayloadExecute.Data?
+        public var data: Okta.TokenRequest.Data?
         @Named("eventType")
         public var eventType: String?
         public var source: String?
@@ -31,7 +33,7 @@ extension Okta {
             eventId: String? = nil,
             eventTime: String? = nil,
             eventTypeVersion: String? = nil,
-            data: Okta.SAMLPayloadExecute.Data? = nil,
+            data: Okta.TokenRequest.Data? = nil,
             eventType: String? = nil,
             source: String? = nil
         ) {
@@ -47,7 +49,7 @@ extension Okta {
     }
 }
 
-extension Okta.SAMLPayloadExecute.Data.Context.User {
+extension Okta.TokenRequest.Data.Context.User {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Profile: Hashable, Sendable, JSON.Coded {
         public var login: String?
@@ -69,7 +71,7 @@ extension Okta.SAMLPayloadExecute.Data.Context.User {
     }
 }
 
-extension Okta.SAMLPayloadExecute.Data.Context.User {
+extension Okta.TokenRequest.Data.Context.User {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Links: Hashable, Sendable, JSON.Coded {
         public var groups: Okta.HrefObject?
@@ -82,22 +84,57 @@ extension Okta.SAMLPayloadExecute.Data.Context.User {
     }
 }
 
-extension Okta.SAMLPayloadExecute.Data.Context.ProtocolValue {
+extension Okta.TokenRequest.Data.Context.ProtocolValue {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct OriginalGrant: Hashable, Sendable, JSON.Coded {
+        public var authorization: Okta.TokenProtocolRequest?
+        public var refreshToken: Okta.RefreshToken?
+
+        public init(authorization: Okta.TokenProtocolRequest? = nil, refreshToken: Okta.RefreshToken? = nil) {
+            self.authorization = authorization
+            self.refreshToken = refreshToken
+        }
+    }
+}
+
+extension Okta.TokenRequest.Data.Context.ProtocolValue {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Issuer: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var name: String?
-        public var uri: String?
+        public var uri: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
 
-        public init(id: String? = nil, name: String? = nil, uri: String? = nil) {
-            self.id = id
-            self.name = name
+        public init(uri: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil) {
             self.uri = uri
         }
     }
 }
 
-extension Okta.SAMLPayloadExecute.Data.Context {
+extension Okta.TokenRequest.Data.Context.ProtocolValue {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Client: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var name: String?
+        public var type: String?
+
+        public init(id: String? = nil, name: String? = nil, type: String? = nil) {
+            self.id = id
+            self.name = name
+            self.type = type
+        }
+    }
+}
+
+extension Okta.TokenRequest.Data.Context.Policy {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Rule: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+
+        public init(id: String? = nil) {
+            self.id = id
+        }
+    }
+}
+
+extension Okta.TokenRequest.Data.Context {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Session: Hashable, Sendable, JSON.Coded {
         public var id: String?
@@ -142,21 +179,21 @@ extension Okta.SAMLPayloadExecute.Data.Context {
     }
 }
 
-extension Okta.SAMLPayloadExecute.Data.Context {
+extension Okta.TokenRequest.Data.Context {
     @Coded(keys: .snake, nulls: .omitted)
     public struct User: Hashable, Sendable, JSON.Coded {
         public var id: String?
         @Named("passwordChanged")
         public var passwordChanged: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var profile: Okta.SAMLPayloadExecute.Data.Context.User.Profile?
+        public var profile: Okta.TokenRequest.Data.Context.User.Profile?
         @Named("_links")
-        public var links: Okta.SAMLPayloadExecute.Data.Context.User.Links?
+        public var links: Okta.TokenRequest.Data.Context.User.Links?
 
         public init(
             id: String? = nil,
             passwordChanged: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            profile: Okta.SAMLPayloadExecute.Data.Context.User.Profile? = nil,
-            links: Okta.SAMLPayloadExecute.Data.Context.User.Links? = nil
+            profile: Okta.TokenRequest.Data.Context.User.Profile? = nil,
+            links: Okta.TokenRequest.Data.Context.User.Links? = nil
         ) {
             self.id = id
             self.passwordChanged = passwordChanged
@@ -166,151 +203,46 @@ extension Okta.SAMLPayloadExecute.Data.Context {
     }
 }
 
-extension Okta.SAMLPayloadExecute.Data.Context {
+extension Okta.TokenRequest.Data.Context {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ProtocolValue: Hashable, Sendable, JSON.Coded {
         public var type: String?
-        public var issuer: Okta.SAMLPayloadExecute.Data.Context.ProtocolValue.Issuer?
+        public var request: Okta.TokenProtocolRequest?
+        @Named("OriginalGrant")
+        public var originalGrant: Okta.TokenRequest.Data.Context.ProtocolValue.OriginalGrant?
+        public var issuer: Okta.TokenRequest.Data.Context.ProtocolValue.Issuer?
+        public var client: Okta.TokenRequest.Data.Context.ProtocolValue.Client?
 
-        public init(type: String? = nil, issuer: Okta.SAMLPayloadExecute.Data.Context.ProtocolValue.Issuer? = nil) {
+        public init(
+            type: String? = nil,
+            request: Okta.TokenProtocolRequest? = nil,
+            originalGrant: Okta.TokenRequest.Data.Context.ProtocolValue.OriginalGrant? = nil,
+            issuer: Okta.TokenRequest.Data.Context.ProtocolValue.Issuer? = nil,
+            client: Okta.TokenRequest.Data.Context.ProtocolValue.Client? = nil
+        ) {
             self.type = type
+            self.request = request
+            self.originalGrant = originalGrant
             self.issuer = issuer
+            self.client = client
         }
     }
 }
 
-extension Okta.SAMLPayloadExecute.Data.Assertion.Subject.Confirmation {
+extension Okta.TokenRequest.Data.Context {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Data: Hashable, Sendable, JSON.Coded {
-        public var recipient: String?
+    public struct Policy: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var rule: Okta.TokenRequest.Data.Context.Policy.Rule?
 
-        public init(recipient: String? = nil) {
-            self.recipient = recipient
+        public init(id: String? = nil, rule: Okta.TokenRequest.Data.Context.Policy.Rule? = nil) {
+            self.id = id
+            self.rule = rule
         }
     }
 }
 
-extension Okta.SAMLPayloadExecute.Data.Assertion.Subject {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Confirmation: Hashable, Sendable, JSON.Coded {
-        public var method: String?
-        public var data: Okta.SAMLPayloadExecute.Data.Assertion.Subject.Confirmation.Data?
-
-        public init(method: String? = nil, data: Okta.SAMLPayloadExecute.Data.Assertion.Subject.Confirmation.Data? = nil) {
-            self.method = method
-            self.data = data
-        }
-    }
-}
-
-extension Okta.SAMLPayloadExecute.Data.Assertion.Authentication {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AuthnContext: Hashable, Sendable, JSON.Coded {
-        @Named("authnContextClassRef")
-        public var authnContextClassRef: String?
-
-        public init(authnContextClassRef: String? = nil) {
-            self.authnContextClassRef = authnContextClassRef
-        }
-    }
-}
-
-extension Okta.SAMLPayloadExecute.Data.Assertion.Claims.AttributeValues {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Attributes: Hashable, Sendable, JSON.Coded {
-        @Named("xsi:type")
-        public var xsiType: String?
-
-        public init(xsiType: String? = nil) {
-            self.xsiType = xsiType
-        }
-    }
-}
-
-extension Okta.SAMLPayloadExecute.Data.Assertion.Claims {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Attributes: Hashable, Sendable, JSON.Coded {
-        @Named("NameFormat")
-        public var nameFormat: String?
-
-        public init(nameFormat: String? = nil) {
-            self.nameFormat = nameFormat
-        }
-    }
-}
-
-extension Okta.SAMLPayloadExecute.Data.Assertion.Claims {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AttributeValues: Hashable, Sendable, JSON.Coded {
-        public var attributes: Okta.SAMLPayloadExecute.Data.Assertion.Claims.AttributeValues.Attributes?
-        public var value: String?
-
-        public init(attributes: Okta.SAMLPayloadExecute.Data.Assertion.Claims.AttributeValues.Attributes? = nil, value: String? = nil) {
-            self.attributes = attributes
-            self.value = value
-        }
-    }
-}
-
-extension Okta.SAMLPayloadExecute.Data.Assertion {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Subject: Hashable, Sendable, JSON.Coded {
-        @Named("nameId")
-        public var nameId: String?
-        @Named("nameFormat")
-        public var nameFormat: String?
-        public var confirmation: Okta.SAMLPayloadExecute.Data.Assertion.Subject.Confirmation?
-
-        public init(nameId: String? = nil, nameFormat: String? = nil, confirmation: Okta.SAMLPayloadExecute.Data.Assertion.Subject.Confirmation? = nil) {
-            self.nameId = nameId
-            self.nameFormat = nameFormat
-            self.confirmation = confirmation
-        }
-    }
-}
-
-extension Okta.SAMLPayloadExecute.Data.Assertion {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Authentication: Hashable, Sendable, JSON.Coded {
-        @Named("sessionIndex")
-        public var sessionIndex: String?
-        @Named("authnContext")
-        public var authnContext: Okta.SAMLPayloadExecute.Data.Assertion.Authentication.AuthnContext?
-
-        public init(sessionIndex: String? = nil, authnContext: Okta.SAMLPayloadExecute.Data.Assertion.Authentication.AuthnContext? = nil) {
-            self.sessionIndex = sessionIndex
-            self.authnContext = authnContext
-        }
-    }
-}
-
-extension Okta.SAMLPayloadExecute.Data.Assertion {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Conditions: Hashable, Sendable, JSON.Coded {
-        @Named("audienceRestriction")
-        public var audienceRestriction: [String]?
-
-        public init(audienceRestriction: [String]? = nil) {
-            self.audienceRestriction = audienceRestriction
-        }
-    }
-}
-
-extension Okta.SAMLPayloadExecute.Data.Assertion {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Claims: Hashable, Sendable, JSON.Coded {
-        public var attributes: Okta.SAMLPayloadExecute.Data.Assertion.Claims.Attributes?
-        @Named("attributeValues")
-        public var attributeValues: [Okta.SAMLPayloadExecute.Data.Assertion.Claims.AttributeValues]?
-
-        public init(attributes: Okta.SAMLPayloadExecute.Data.Assertion.Claims.Attributes? = nil, attributeValues: [Okta.SAMLPayloadExecute.Data.Assertion.Claims.AttributeValues]? = nil) {
-            self.attributes = attributes
-            self.attributeValues = attributeValues
-        }
-    }
-}
-
-extension Okta.SAMLPayloadExecute.Data.Assertion {
+extension Okta.TokenRequest.Data.Access.Token {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Lifetime: Hashable, Sendable, JSON.Coded {
         public var expiration: Int64?
@@ -321,64 +253,72 @@ extension Okta.SAMLPayloadExecute.Data.Assertion {
     }
 }
 
-extension Okta.SAMLPayloadExecute.Data {
+extension Okta.TokenRequest.Data.Access {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Context: Hashable, Sendable, JSON.Coded {
-        public var request: Okta.InlineHookRequestObject?
-        public var session: Okta.SAMLPayloadExecute.Data.Context.Session?
-        public var user: Okta.SAMLPayloadExecute.Data.Context.User?
-        public var `protocol`: Okta.SAMLPayloadExecute.Data.Context.ProtocolValue?
+    public struct Token: Hashable, Sendable, JSON.Coded {
+        public var lifetime: Okta.TokenRequest.Data.Access.Token.Lifetime?
 
-        @inline(never)
-        public init(
-            request: Okta.InlineHookRequestObject? = nil,
-            session: Okta.SAMLPayloadExecute.Data.Context.Session? = nil,
-            user: Okta.SAMLPayloadExecute.Data.Context.User? = nil,
-            protocol: Okta.SAMLPayloadExecute.Data.Context.ProtocolValue? = nil
-        ) {
-            self.request = request
-            self.session = session
-            self.user = user
-            self.`protocol` = `protocol`
-        }
-    }
-}
-
-extension Okta.SAMLPayloadExecute.Data {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Assertion: Hashable, Sendable, JSON.Coded {
-        public var subject: Okta.SAMLPayloadExecute.Data.Assertion.Subject?
-        public var authentication: Okta.SAMLPayloadExecute.Data.Assertion.Authentication?
-        public var conditions: Okta.SAMLPayloadExecute.Data.Assertion.Conditions?
-        public var claims: [String: Okta.SAMLPayloadExecute.Data.Assertion.Claims]?
-        public var lifetime: Okta.SAMLPayloadExecute.Data.Assertion.Lifetime?
-
-        public init(
-            subject: Okta.SAMLPayloadExecute.Data.Assertion.Subject? = nil,
-            authentication: Okta.SAMLPayloadExecute.Data.Assertion.Authentication? = nil,
-            conditions: Okta.SAMLPayloadExecute.Data.Assertion.Conditions? = nil,
-            claims: [String: Okta.SAMLPayloadExecute.Data.Assertion.Claims]? = nil,
-            lifetime: Okta.SAMLPayloadExecute.Data.Assertion.Lifetime? = nil
-        ) {
-            self.subject = subject
-            self.authentication = authentication
-            self.conditions = conditions
-            self.claims = claims
+        public init(lifetime: Okta.TokenRequest.Data.Access.Token.Lifetime? = nil) {
             self.lifetime = lifetime
         }
     }
 }
 
-extension Okta.SAMLPayloadExecute {
+extension Okta.TokenRequest.Data {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Data: Hashable, Sendable, JSON.Coded {
-        public var context: Okta.SAMLPayloadExecute.Data.Context?
-        public var assertion: Okta.SAMLPayloadExecute.Data.Assertion?
+    public struct Context: Hashable, Sendable, JSON.Coded {
+        public var request: Okta.InlineHookRequestObject?
+        public var session: Okta.TokenRequest.Data.Context.Session?
+        public var user: Okta.TokenRequest.Data.Context.User?
+        public var `protocol`: Okta.TokenRequest.Data.Context.ProtocolValue?
+        public var policy: Okta.TokenRequest.Data.Context.Policy?
 
         @inline(never)
-        public init(context: Okta.SAMLPayloadExecute.Data.Context? = nil, assertion: Okta.SAMLPayloadExecute.Data.Assertion? = nil) {
+        public init(
+            request: Okta.InlineHookRequestObject? = nil,
+            session: Okta.TokenRequest.Data.Context.Session? = nil,
+            user: Okta.TokenRequest.Data.Context.User? = nil,
+            protocol: Okta.TokenRequest.Data.Context.ProtocolValue? = nil,
+            policy: Okta.TokenRequest.Data.Context.Policy? = nil
+        ) {
+            self.request = request
+            self.session = session
+            self.user = user
+            self.`protocol` = `protocol`
+            self.policy = policy
+        }
+    }
+}
+
+extension Okta.TokenRequest.Data {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Access: Hashable, Sendable, JSON.Coded {
+        public var claims: JSON?
+        public var token: Okta.TokenRequest.Data.Access.Token?
+        public var scopes: JSON?
+
+        public init(claims: JSON? = nil, token: Okta.TokenRequest.Data.Access.Token? = nil, scopes: JSON? = nil) {
+            self.claims = claims
+            self.token = token
+            self.scopes = scopes
+        }
+    }
+}
+
+extension Okta.TokenRequest {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Data: Hashable, Sendable, JSON.Coded {
+        public var context: Okta.TokenRequest.Data.Context?
+        public var identity: Okta.BaseToken?
+        public var access: Okta.TokenRequest.Data.Access?
+        public var refreshToken: Okta.RefreshToken?
+
+        @inline(never)
+        public init(context: Okta.TokenRequest.Data.Context? = nil, identity: Okta.BaseToken? = nil, access: Okta.TokenRequest.Data.Access? = nil, refreshToken: Okta.RefreshToken? = nil) {
             self.context = context
-            self.assertion = assertion
+            self.identity = identity
+            self.access = access
+            self.refreshToken = refreshToken
         }
     }
 }

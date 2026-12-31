@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BehaviorRuleSettingsAnomalousIP: Hashable, Sendable, JSON.Coded {
+    public struct BehaviorRuleSettingsAnomalousDevice: Hashable, Sendable, JSON.Coded {
         @Named("maxEventsUsedForEvaluation")
         public var maxEventsUsedForEvaluation: Int64?
         @Named("minEventsNeededForEvaluation")

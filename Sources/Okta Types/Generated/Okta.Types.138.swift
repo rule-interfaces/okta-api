@@ -6,9 +6,9 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SecurePasswordStoreApplicationSettings: Hashable, Sendable, JSON.Coded {
+    public struct WsFederationApplicationSettings: Hashable, Sendable, JSON.Coded {
         @Named("emOptInStatus")
-        public var emOptInStatus: Okta.SecurePasswordStoreApplicationSettings.EmOptInStatus?
+        public var emOptInStatus: Okta.WsFederationApplicationSettings.EmOptInStatus?
         @Named("identityStoreId")
         public var identityStoreId: String?
         @Named("implicitAssignment")
@@ -17,16 +17,16 @@ extension Okta {
         public var inlineHookId: String?
         public var notes: Okta.ApplicationSettingsNotes?
         public var notifications: Okta.ApplicationSettingsNotifications?
-        public var app: Okta.SecurePasswordStoreApplicationSettingsApplication?
+        public var app: Okta.WsFederationApplicationSettingsApplication?
 
         public init(
-            emOptInStatus: Okta.SecurePasswordStoreApplicationSettings.EmOptInStatus? = nil,
+            emOptInStatus: Okta.WsFederationApplicationSettings.EmOptInStatus? = nil,
             identityStoreId: String? = nil,
             implicitAssignment: Bool? = nil,
             inlineHookId: String? = nil,
             notes: Okta.ApplicationSettingsNotes? = nil,
             notifications: Okta.ApplicationSettingsNotifications? = nil,
-            app: Okta.SecurePasswordStoreApplicationSettingsApplication? = nil
+            app: Okta.WsFederationApplicationSettingsApplication? = nil
         ) {
             self.emOptInStatus = emOptInStatus
             self.identityStoreId = identityStoreId
@@ -39,7 +39,7 @@ extension Okta {
     }
 }
 
-extension Okta.SecurePasswordStoreApplicationSettings.EmOptInStatus {
+extension Okta.WsFederationApplicationSettings.EmOptInStatus {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -66,7 +66,7 @@ extension Okta.SecurePasswordStoreApplicationSettings.EmOptInStatus {
     }
 }
 
-extension Okta.SecurePasswordStoreApplicationSettings {
+extension Okta.WsFederationApplicationSettings {
     public enum EmOptInStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case disabled
         case disabling

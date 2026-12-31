@@ -6,9 +6,9 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SamlApplicationSettings: Hashable, Sendable, JSON.Coded {
+    public struct SecurePasswordStoreApplicationSettings: Hashable, Sendable, JSON.Coded {
         @Named("emOptInStatus")
-        public var emOptInStatus: Okta.SamlApplicationSettings.EmOptInStatus?
+        public var emOptInStatus: Okta.SecurePasswordStoreApplicationSettings.EmOptInStatus?
         @Named("identityStoreId")
         public var identityStoreId: String?
         @Named("implicitAssignment")
@@ -17,18 +17,16 @@ extension Okta {
         public var inlineHookId: String?
         public var notes: Okta.ApplicationSettingsNotes?
         public var notifications: Okta.ApplicationSettingsNotifications?
-        @Named("signOn")
-        public var signOn: Okta.SamlApplicationSettingsSignOn?
+        public var app: Okta.SecurePasswordStoreApplicationSettingsApplication?
 
-        @inline(never)
         public init(
-            emOptInStatus: Okta.SamlApplicationSettings.EmOptInStatus? = nil,
+            emOptInStatus: Okta.SecurePasswordStoreApplicationSettings.EmOptInStatus? = nil,
             identityStoreId: String? = nil,
             implicitAssignment: Bool? = nil,
             inlineHookId: String? = nil,
             notes: Okta.ApplicationSettingsNotes? = nil,
             notifications: Okta.ApplicationSettingsNotifications? = nil,
-            signOn: Okta.SamlApplicationSettingsSignOn? = nil
+            app: Okta.SecurePasswordStoreApplicationSettingsApplication? = nil
         ) {
             self.emOptInStatus = emOptInStatus
             self.identityStoreId = identityStoreId
@@ -36,12 +34,12 @@ extension Okta {
             self.inlineHookId = inlineHookId
             self.notes = notes
             self.notifications = notifications
-            self.signOn = signOn
+            self.app = app
         }
     }
 }
 
-extension Okta.SamlApplicationSettings.EmOptInStatus {
+extension Okta.SecurePasswordStoreApplicationSettings.EmOptInStatus {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -68,7 +66,7 @@ extension Okta.SamlApplicationSettings.EmOptInStatus {
     }
 }
 
-extension Okta.SamlApplicationSettings {
+extension Okta.SecurePasswordStoreApplicationSettings {
     public enum EmOptInStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case disabled
         case disabling

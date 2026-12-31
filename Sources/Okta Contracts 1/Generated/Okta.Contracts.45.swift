@@ -160,7 +160,7 @@ extension OktaContracts1.Api.V1.Apps.Request {
 }
 
 extension OktaContracts1.Api.V1.Apps.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var oktaAccessGatewayAgent: String?
 
         public init(oktaAccessGatewayAgent: String? = nil) {

@@ -3,11 +3,11 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct HrefCsrSelfLink: Hashable, Sendable, JSON.Coded {
+    public struct HrefCsrPublishLink: Hashable, Sendable, JSON.Coded {
         public var href: String
-        public var hints: Okta.CsrSelfHrefHints?
+        public var hints: Okta.CsrPublishHrefHints?
 
-        public init(href: String, hints: Okta.CsrSelfHrefHints? = nil) {
+        public init(href: String, hints: Okta.CsrPublishHrefHints? = nil) {
             self.href = href
             self.hints = hints
         }

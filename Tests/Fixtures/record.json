@@ -6562,6 +6562,21 @@
       "object 6": "u2f",
       "object 7": "webauthn"
     },
+    "Okta.UserFactorCall.FactorType": {
+      "call": "call",
+      "email": "email",
+      "push": "push",
+      "question": "question",
+      "signed_nonce": "signedNonce",
+      "sms": "sms",
+      "token": "token",
+      "token:hardware": "tokenHardware",
+      "token:hotp": "tokenHotp",
+      "token:software:totp": "tokenSoftwareTotp",
+      "u2f": "u2f",
+      "web": "web",
+      "webauthn": "webauthn"
+    },
     "Okta.UserFactorCall.Status": {
       "ACTIVE": "active",
       "DISABLED": "disabled",
@@ -6570,6 +6585,21 @@
       "INACTIVE": "inactive",
       "NOT_SETUP": "notSetup",
       "PENDING_ACTIVATION": "pendingActivation"
+    },
+    "Okta.UserFactorEmail.FactorType": {
+      "call": "call",
+      "email": "email",
+      "push": "push",
+      "question": "question",
+      "signed_nonce": "signedNonce",
+      "sms": "sms",
+      "token": "token",
+      "token:hardware": "tokenHardware",
+      "token:hotp": "tokenHotp",
+      "token:software:totp": "tokenSoftwareTotp",
+      "u2f": "u2f",
+      "web": "web",
+      "webauthn": "webauthn"
     },
     "Okta.UserFactorEmail.Status": {
       "ACTIVE": "active",
@@ -6639,6 +6669,21 @@
       "WAITING": "waiting",
       "WAITING (with number matching challenge)": "waitingWithNumberMatchingChallenge"
     },
+    "Okta.UserFactorSMS.FactorType": {
+      "call": "call",
+      "email": "email",
+      "push": "push",
+      "question": "question",
+      "signed_nonce": "signedNonce",
+      "sms": "sms",
+      "token": "token",
+      "token:hardware": "tokenHardware",
+      "token:hotp": "tokenHotp",
+      "token:software:totp": "tokenSoftwareTotp",
+      "u2f": "u2f",
+      "web": "web",
+      "webauthn": "webauthn"
+    },
     "Okta.UserFactorSMS.Status": {
       "ACTIVE": "active",
       "DISABLED": "disabled",
@@ -6647,6 +6692,21 @@
       "INACTIVE": "inactive",
       "NOT_SETUP": "notSetup",
       "PENDING_ACTIVATION": "pendingActivation"
+    },
+    "Okta.UserFactorSecurityQuestion.FactorType": {
+      "call": "call",
+      "email": "email",
+      "push": "push",
+      "question": "question",
+      "signed_nonce": "signedNonce",
+      "sms": "sms",
+      "token": "token",
+      "token:hardware": "tokenHardware",
+      "token:hotp": "tokenHotp",
+      "token:software:totp": "tokenSoftwareTotp",
+      "u2f": "u2f",
+      "web": "web",
+      "webauthn": "webauthn"
     },
     "Okta.UserFactorSecurityQuestion.Status": {
       "ACTIVE": "active",
@@ -6717,6 +6777,21 @@
       "NOT_SETUP": "notSetup",
       "PENDING_ACTIVATION": "pendingActivation"
     },
+    "Okta.UserFactorToken.FactorType": {
+      "call": "call",
+      "email": "email",
+      "push": "push",
+      "question": "question",
+      "signed_nonce": "signedNonce",
+      "sms": "sms",
+      "token": "token",
+      "token:hardware": "tokenHardware",
+      "token:hotp": "tokenHotp",
+      "token:software:totp": "tokenSoftwareTotp",
+      "u2f": "u2f",
+      "web": "web",
+      "webauthn": "webauthn"
+    },
     "Okta.UserFactorToken.Provider": {
       "RSA": "rsa",
       "SYMANTEC": "symantec"
@@ -6734,6 +6809,21 @@
       "UserFactorTokenVerifyRSA": "userFactorTokenVerifyRsa",
       "UserFactorTokenVerifySymantec": "userFactorTokenVerifySymantec"
     },
+    "Okta.UserFactorTokenHOTP.FactorType": {
+      "call": "call",
+      "email": "email",
+      "push": "push",
+      "question": "question",
+      "signed_nonce": "signedNonce",
+      "sms": "sms",
+      "token": "token",
+      "token:hardware": "tokenHardware",
+      "token:hotp": "tokenHotp",
+      "token:software:totp": "tokenSoftwareTotp",
+      "u2f": "u2f",
+      "web": "web",
+      "webauthn": "webauthn"
+    },
     "Okta.UserFactorTokenHOTP.Status": {
       "ACTIVE": "active",
       "DISABLED": "disabled",
@@ -6743,6 +6833,21 @@
       "NOT_SETUP": "notSetup",
       "PENDING_ACTIVATION": "pendingActivation"
     },
+    "Okta.UserFactorTokenHardware.FactorType": {
+      "call": "call",
+      "email": "email",
+      "push": "push",
+      "question": "question",
+      "signed_nonce": "signedNonce",
+      "sms": "sms",
+      "token": "token",
+      "token:hardware": "tokenHardware",
+      "token:hotp": "tokenHotp",
+      "token:software:totp": "tokenSoftwareTotp",
+      "u2f": "u2f",
+      "web": "web",
+      "webauthn": "webauthn"
+    },
     "Okta.UserFactorTokenHardware.Status": {
       "ACTIVE": "active",
       "DISABLED": "disabled",
@@ -6751,6 +6856,21 @@
       "INACTIVE": "inactive",
       "NOT_SETUP": "notSetup",
       "PENDING_ACTIVATION": "pendingActivation"
+    },
+    "Okta.UserFactorTokenSoftwareTOTP.FactorType": {
+      "call": "call",
+      "email": "email",
+      "push": "push",
+      "question": "question",
+      "signed_nonce": "signedNonce",
+      "sms": "sms",
+      "token": "token",
+      "token:hardware": "tokenHardware",
+      "token:hotp": "tokenHotp",
+      "token:software:totp": "tokenSoftwareTotp",
+      "u2f": "u2f",
+      "web": "web",
+      "webauthn": "webauthn"
     },
     "Okta.UserFactorTokenSoftwareTOTP.Provider": {
       "GOOGLE": "google",
@@ -6764,6 +6884,21 @@
       "INACTIVE": "inactive",
       "NOT_SETUP": "notSetup",
       "PENDING_ACTIVATION": "pendingActivation"
+    },
+    "Okta.UserFactorU2F.FactorType": {
+      "call": "call",
+      "email": "email",
+      "push": "push",
+      "question": "question",
+      "signed_nonce": "signedNonce",
+      "sms": "sms",
+      "token": "token",
+      "token:hardware": "tokenHardware",
+      "token:hotp": "tokenHotp",
+      "token:software:totp": "tokenSoftwareTotp",
+      "u2f": "u2f",
+      "web": "web",
+      "webauthn": "webauthn"
     },
     "Okta.UserFactorU2F.Status": {
       "ACTIVE": "active",
@@ -6798,6 +6933,21 @@
       "TIMEOUT": "timeout",
       "TIME_WINDOW_EXCEEDED": "timeWindowExceeded"
     },
+    "Okta.UserFactorWeb.FactorType": {
+      "call": "call",
+      "email": "email",
+      "push": "push",
+      "question": "question",
+      "signed_nonce": "signedNonce",
+      "sms": "sms",
+      "token": "token",
+      "token:hardware": "tokenHardware",
+      "token:hotp": "tokenHotp",
+      "token:software:totp": "tokenSoftwareTotp",
+      "u2f": "u2f",
+      "web": "web",
+      "webauthn": "webauthn"
+    },
     "Okta.UserFactorWeb.Status": {
       "ACTIVE": "active",
       "DISABLED": "disabled",
@@ -6806,6 +6956,21 @@
       "INACTIVE": "inactive",
       "NOT_SETUP": "notSetup",
       "PENDING_ACTIVATION": "pendingActivation"
+    },
+    "Okta.UserFactorWebAuthn.FactorType": {
+      "call": "call",
+      "email": "email",
+      "push": "push",
+      "question": "question",
+      "signed_nonce": "signedNonce",
+      "sms": "sms",
+      "token": "token",
+      "token:hardware": "tokenHardware",
+      "token:hotp": "tokenHotp",
+      "token:software:totp": "tokenSoftwareTotp",
+      "u2f": "u2f",
+      "web": "web",
+      "webauthn": "webauthn"
     },
     "Okta.UserFactorWebAuthn.Status": {
       "ACTIVE": "active",
@@ -8579,7 +8744,9 @@
     "Okta.UserFactorActivateRequest.TokenSoftwareTotp",
     "Okta.UserFactorActivateRequest.U2f",
     "Okta.UserFactorActivateRequest.Webauthn",
+    "Okta.UserFactorCall.FactorType",
     "Okta.UserFactorCall.Status",
+    "Okta.UserFactorEmail.FactorType",
     "Okta.UserFactorEmail.Status",
     "Okta.UserFactorPush.FactorType",
     "Okta.UserFactorPush.Status",
@@ -8596,21 +8763,28 @@
     "Okta.UserFactorPushTransactionWaitingNoNMC.FactorResult",
     "Okta.UserFactorPushTransactionWaitingNoNMC.Links",
     "Okta.UserFactorPushTransactionWaitingNoNMC.Profile",
+    "Okta.UserFactorSMS.FactorType",
     "Okta.UserFactorSMS.Status",
+    "Okta.UserFactorSecurityQuestion.FactorType",
     "Okta.UserFactorSecurityQuestion.Status",
     "Okta.UserFactorSecurityQuestionProfile.Question",
     "Okta.UserFactorSupported.Enrollment",
     "Okta.UserFactorSupported.FactorType",
     "Okta.UserFactorSupported.Provider",
     "Okta.UserFactorSupported.Status",
+    "Okta.UserFactorToken.FactorType",
     "Okta.UserFactorToken.Provider",
     "Okta.UserFactorToken.Status",
     "Okta.UserFactorToken.Verify",
+    "Okta.UserFactorTokenHOTP.FactorType",
     "Okta.UserFactorTokenHOTP.Status",
+    "Okta.UserFactorTokenHardware.FactorType",
     "Okta.UserFactorTokenHardware.Status",
     "Okta.UserFactorTokenHardware.Verify",
+    "Okta.UserFactorTokenSoftwareTOTP.FactorType",
     "Okta.UserFactorTokenSoftwareTOTP.Provider",
     "Okta.UserFactorTokenSoftwareTOTP.Status",
+    "Okta.UserFactorU2F.FactorType",
     "Okta.UserFactorU2F.Status",
     "Okta.UserFactorVerifyRequest.Call",
     "Okta.UserFactorVerifyRequest.Email",
@@ -8626,7 +8800,9 @@
     "Okta.UserFactorVerifyResponse.FactorResult",
     "Okta.UserFactorVerifyResponseWaiting.Embedded",
     "Okta.UserFactorVerifyResponseWaiting.Embedded.Challenge",
+    "Okta.UserFactorWeb.FactorType",
     "Okta.UserFactorWeb.Status",
+    "Okta.UserFactorWebAuthn.FactorType",
     "Okta.UserFactorWebAuthn.Status",
     "Okta.UserFactorYubikeyOtpToken.Status",
     "Okta.UserGetSingleton.Embedded",

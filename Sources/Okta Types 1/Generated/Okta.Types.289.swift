@@ -3,22 +3,13 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PolicyUserNameTemplate: Hashable, Sendable, JSON.Coded {
-        public var template: String?
+    public struct PolicyAccountLinkFilter: Hashable, Sendable, JSON.Coded {
+        public var groups: Okta.PolicyAccountLinkFilterGroups?
+        public var users: Okta.PolicyAccountLinkFilterUsers?
 
-        public init(template: String? = nil) {
-            self.template = template
-        }
-    }
-}
-
-extension Okta {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SamlSigningCredentials: Hashable, Sendable, JSON.Coded {
-        public var kid: String?
-
-        public init(kid: String? = nil) {
-            self.kid = kid
+        public init(groups: Okta.PolicyAccountLinkFilterGroups? = nil, users: Okta.PolicyAccountLinkFilterUsers? = nil) {
+            self.groups = groups
+            self.users = users
         }
     }
 }

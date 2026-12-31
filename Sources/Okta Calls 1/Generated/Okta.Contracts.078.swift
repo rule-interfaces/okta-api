@@ -1,5 +1,4 @@
 public import Okta_Contracts_3
-public import Okta_Types
 
 extension Okta.Path.Api.V1.Dr {
     public struct Failback: Sendable {

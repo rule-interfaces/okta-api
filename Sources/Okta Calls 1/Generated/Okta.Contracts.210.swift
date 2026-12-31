@@ -2,7 +2,6 @@ public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Multipart
 public import Okta_Contracts_1
-public import Okta_Types
 
 extension Okta.Path.Api.V1 {
     public struct AppsStep: Sendable {

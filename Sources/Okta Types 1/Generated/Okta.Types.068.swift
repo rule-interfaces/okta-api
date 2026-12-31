@@ -1,28 +1,27 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserImportResponse: Hashable, Sendable, JSON.Coded {
-        public var commands: [Okta.UserImportResponse.Commands]?
-        public var error: Okta.UserImportResponse.Error?
+    public struct LogStreamAwsPutSchema: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var type: Okta.LogStreamAwsPutSchema.TypeValue
+        public var settings: Okta.LogStreamSettingsAws
 
-        public init(commands: [Okta.UserImportResponse.Commands]? = nil, error: Okta.UserImportResponse.Error? = nil) {
-            self.commands = commands
-            self.error = error
+        public init(name: String, type: Okta.LogStreamAwsPutSchema.TypeValue, settings: Okta.LogStreamSettingsAws) {
+            self.name = name
+            self.type = type
+            self.settings = settings
         }
     }
 }
 
-extension Okta.UserImportResponse.Commands.TypeValue {
+extension Okta.LogStreamAwsPutSchema.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "com.okta.appUser.profile.update": .comOktaAppUserProfileUpdate
-            case "com.okta.user.profile.update": .comOktaUserProfileUpdate
-            case "com.okta.action.update": .comOktaActionUpdate
-            case "com.okta.user.update": .comOktaUserUpdate
+            case "aws_eventbridge": .awsEventbridge
+            case "splunk_cloud_logstreaming": .splunkCloudLogstreaming
             default: .other(rawValue)
             }
     }
@@ -31,46 +30,17 @@ extension Okta.UserImportResponse.Commands.TypeValue {
 
     public var description: String {
         switch self {
-        case .comOktaAppUserProfileUpdate: "com.okta.appUser.profile.update"
-        case .comOktaUserProfileUpdate: "com.okta.user.profile.update"
-        case .comOktaActionUpdate: "com.okta.action.update"
-        case .comOktaUserUpdate: "com.okta.user.update"
+        case .awsEventbridge: "aws_eventbridge"
+        case .splunkCloudLogstreaming: "splunk_cloud_logstreaming"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.UserImportResponse.Commands {
+extension Okta.LogStreamAwsPutSchema {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case comOktaAppUserProfileUpdate
-        case comOktaUserProfileUpdate
-        case comOktaActionUpdate
-        case comOktaUserUpdate
+        case awsEventbridge
+        case splunkCloudLogstreaming
         case other(String)
-    }
-}
-
-extension Okta.UserImportResponse {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Commands: Hashable, Sendable, JSON.Coded {
-        public var type: Okta.UserImportResponse.Commands.TypeValue?
-        public var value: [String: String]?
-
-        public init(type: Okta.UserImportResponse.Commands.TypeValue? = nil, value: [String: String]? = nil) {
-            self.type = type
-            self.value = value
-        }
-    }
-}
-
-extension Okta.UserImportResponse {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Error: Hashable, Sendable, JSON.Coded {
-        @Named("errorSummary")
-        public var errorSummary: String?
-
-        public init(errorSummary: String? = nil) {
-            self.errorSummary = errorSummary
-        }
     }
 }

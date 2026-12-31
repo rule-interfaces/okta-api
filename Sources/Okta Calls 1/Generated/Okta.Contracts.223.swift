@@ -1,7 +1,6 @@
 public import HTTP
 public import HTTP_Router_Reply
 public import Okta_Contracts_1
-public import Okta_Types
 public import Okta_Types_2
 
 extension Okta.Path.Api.V1.AppsStep.Credentials {

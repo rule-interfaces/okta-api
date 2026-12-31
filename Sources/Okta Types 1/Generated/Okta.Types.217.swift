@@ -4,23 +4,18 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AssignUserToRealm: Hashable, Sendable, JSON.Coded {
-        @Named("realmId")
-        public var realmId: String?
+    public struct FCMConfiguration: Hashable, Sendable, JSON.Coded {
+        @Named("fileName")
+        public var fileName: String?
+        @Named("projectId")
+        public var projectId: String?
+        @Named("serviceAccountJson")
+        public var serviceAccountJson: JSON?
 
-        public init(realmId: String? = nil) {
-            self.realmId = realmId
-        }
-    }
-}
-
-extension Okta {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Expression: Hashable, Sendable, JSON.Coded {
-        public var value: String?
-
-        public init(value: String? = nil) {
-            self.value = value
+        public init(fileName: String? = nil, projectId: String? = nil, serviceAccountJson: JSON? = nil) {
+            self.fileName = fileName
+            self.projectId = projectId
+            self.serviceAccountJson = serviceAccountJson
         }
     }
 }

@@ -4,23 +4,25 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SamlRequestAlgorithm: Hashable, Sendable, JSON.Coded {
-        public var digest: Okta.SamlRequestAlgorithm.Digest?
-        public var signature: Okta.SamlRequestSignatureAlgorithm?
+    public struct InlineHookChannelHttp: Hashable, Sendable, JSON.Coded {
+        public var type: Okta.InlineHookChannelHttp.TypeValue?
+        public var version: String?
+        public var config: Okta.InlineHookHttpConfig?
 
-        public init(digest: Okta.SamlRequestAlgorithm.Digest? = nil, signature: Okta.SamlRequestSignatureAlgorithm? = nil) {
-            self.digest = digest
-            self.signature = signature
+        public init(type: Okta.InlineHookChannelHttp.TypeValue? = nil, version: String? = nil, config: Okta.InlineHookHttpConfig? = nil) {
+            self.type = type
+            self.version = version
+            self.config = config
         }
     }
 }
 
-extension Okta.SamlRequestAlgorithm.Digest {
+extension Okta.InlineHookChannelHttp.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "SHA-1": .sha1
-            case "SHA-256": .sha256
+            case "HTTP": .http
+            case "OAUTH": .oauth
             default: .other(rawValue)
             }
     }
@@ -29,17 +31,17 @@ extension Okta.SamlRequestAlgorithm.Digest {
 
     public var description: String {
         switch self {
-        case .sha1: "SHA-1"
-        case .sha256: "SHA-256"
+        case .http: "HTTP"
+        case .oauth: "OAUTH"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.SamlRequestAlgorithm {
-    public enum Digest: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case sha1
-        case sha256
+extension Okta.InlineHookChannelHttp {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case http
+        case oauth
         case other(String)
     }
 }

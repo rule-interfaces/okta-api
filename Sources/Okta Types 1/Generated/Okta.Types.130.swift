@@ -3,29 +3,20 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GrantResourcesHrefObject: Hashable, Sendable, JSON.Coded {
-        public var href: String?
+    public struct AuthorizationServerPolicyPeopleCondition: Hashable, Sendable, JSON.Coded {
+        public var groups: Okta.AuthorizationServerPolicyRuleGroupCondition?
+        public var users: Okta.AuthorizationServerPolicyRuleUserCondition?
 
-        public init(href: String? = nil) {
-            self.href = href
+        public init(groups: Okta.AuthorizationServerPolicyRuleGroupCondition? = nil, users: Okta.AuthorizationServerPolicyRuleUserCondition? = nil) {
+            self.groups = groups
+            self.users = users
         }
     }
 }
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TokenResourcesHrefObject: Hashable, Sendable, JSON.Coded {
-        public var href: String?
-
-        public init(href: String? = nil) {
-            self.href = href
-        }
-    }
-}
-
-extension Okta {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct GrantTypePolicyRuleCondition: Hashable, Sendable, JSON.Coded {
+    public struct OAuth2ScopesMediationPolicyRuleCondition: Hashable, Sendable, JSON.Coded {
         public var include: [String]?
 
         public init(include: [String]? = nil) {

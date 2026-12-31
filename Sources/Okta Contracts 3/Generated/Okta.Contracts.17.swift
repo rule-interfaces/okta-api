@@ -71,7 +71,7 @@ extension OktaContracts3.Api.V1.Dr.Status {
 }
 
 extension OktaContracts3.Api.V1.Dr.Status.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var link: String?
 
         public init(link: String? = nil) {
@@ -92,7 +92,7 @@ extension OktaContracts3.Api.V1.Dr.Status.Reply {
 }
 
 extension OktaContracts3.Api.V1.Dr.Status.Reply {
-    public struct GetDomainHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetDomainHeaders: Hashable, HTTP.Header.Record {
         public var link: String?
 
         public init(link: String? = nil) {

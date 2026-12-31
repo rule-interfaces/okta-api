@@ -3,11 +3,13 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PasswordDictionary: Hashable, Sendable, JSON.Coded {
-        public var common: Okta.PasswordDictionaryCommon?
+    public struct ByDateTimeAuthenticatorGracePeriodExpiry: Hashable, Sendable, JSON.Coded {
+        public var type: String?
+        public var expiry: String?
 
-        public init(common: Okta.PasswordDictionaryCommon? = nil) {
-            self.common = common
+        public init(type: String? = nil, expiry: String? = nil) {
+            self.type = type
+            self.expiry = expiry
         }
     }
 }

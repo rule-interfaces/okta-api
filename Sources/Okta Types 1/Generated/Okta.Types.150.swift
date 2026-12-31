@@ -3,135 +3,129 @@ public import JSON
 public import JSON_Macros
 
 extension Okta {
+    public enum DeviceIntegrationsMetadata: Hashable, Sendable, JSON.Coded {
+        indirect case chrome(Okta.DeviceIntegrationsMetadata.Chrome)
+        indirect case workspaceOne(Okta.DeviceIntegrationsMetadata.WorkspaceOne)
+        indirect case deviceIdp(Okta.DeviceIntegrationsMetadata.DeviceIdp)
+        case other(JSON)
+    }
+}
+
+extension Okta.DeviceIntegrationsMetadata.Chrome.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Okta.DeviceIntegrationsMetadata.Chrome {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case chrome = "CHROME"
+    }
+}
+
+extension Okta.DeviceIntegrationsMetadata.WorkspaceOne.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Okta.DeviceIntegrationsMetadata.WorkspaceOne {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case workspaceOne = "WORKSPACE_ONE"
+    }
+}
+
+extension Okta.DeviceIntegrationsMetadata.DeviceIdp.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Okta.DeviceIntegrationsMetadata.DeviceIdp {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case deviceIdp = "DEVICE_IDP"
+    }
+}
+
+extension Okta.DeviceIntegrationsMetadata {
+    public static var coder: Okta.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("WORKSPACE_ONE") { return .workspaceOne(try Okta.DeviceIntegrationsMetadata.WorkspaceOne.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("CHROME") { return .chrome(try Okta.DeviceIntegrationsMetadata.Chrome.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("DEVICE_IDP") { return .deviceIdp(try Okta.DeviceIntegrationsMetadata.DeviceIdp.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .chrome(let value): try Okta.DeviceIntegrationsMetadata.Chrome.coder.json(value)
+                case .workspaceOne(let value): try Okta.DeviceIntegrationsMetadata.WorkspaceOne.coder.json(value)
+                case .deviceIdp(let value): try Okta.DeviceIntegrationsMetadata.DeviceIdp.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension Okta.DeviceIntegrationsMetadata {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AndroidDeviceTrust: Hashable, Sendable, JSON.Coded {
-        @Named("deviceIntegrityLevel")
-        public var deviceIntegrityLevel: Okta.AndroidDeviceTrust.DeviceIntegrityLevel?
-        @Named("networkProxyDisabled")
-        public var networkProxyDisabled: Bool?
-        @Named("playProtectVerdict")
-        public var playProtectVerdict: Okta.AndroidDeviceTrust.PlayProtectVerdict?
-        @Named("requireMajorVersionUpdate")
-        public var requireMajorVersionUpdate: Bool?
-        @Named("screenLockComplexity")
-        public var screenLockComplexity: Okta.AndroidDeviceTrust.ScreenLockComplexity?
-        @Named("usbDebuggingDisabled")
-        public var usbDebuggingDisabled: Bool?
-        @Named("wifiSecured")
-        public var wifiSecured: Bool?
+    public struct Chrome: Hashable, Sendable, JSON.Coded {
+        public let type: Okta.DeviceIntegrationsMetadata.Chrome.TypeValue
+        @Named("serviceAccountName")
+        public var serviceAccountName: String
+        @Named("serviceAccountEmail")
+        public var serviceAccountEmail: String
 
-        public init(
-            deviceIntegrityLevel: Okta.AndroidDeviceTrust.DeviceIntegrityLevel? = nil,
-            networkProxyDisabled: Bool? = nil,
-            playProtectVerdict: Okta.AndroidDeviceTrust.PlayProtectVerdict? = nil,
-            requireMajorVersionUpdate: Bool? = nil,
-            screenLockComplexity: Okta.AndroidDeviceTrust.ScreenLockComplexity? = nil,
-            usbDebuggingDisabled: Bool? = nil,
-            wifiSecured: Bool? = nil
-        ) {
-            self.deviceIntegrityLevel = deviceIntegrityLevel
-            self.networkProxyDisabled = networkProxyDisabled
-            self.playProtectVerdict = playProtectVerdict
-            self.requireMajorVersionUpdate = requireMajorVersionUpdate
-            self.screenLockComplexity = screenLockComplexity
-            self.usbDebuggingDisabled = usbDebuggingDisabled
-            self.wifiSecured = wifiSecured
+        public init(serviceAccountName: String, serviceAccountEmail: String) {
+            self.serviceAccountName = serviceAccountName
+            self.serviceAccountEmail = serviceAccountEmail
+            self.type = .chrome
+        }
+
+        private init(type: Okta.DeviceIntegrationsMetadata.Chrome.TypeValue, serviceAccountName: String, serviceAccountEmail: String) {
+            self.type = type
+            self.serviceAccountName = serviceAccountName
+            self.serviceAccountEmail = serviceAccountEmail
         }
     }
 }
 
-extension Okta.AndroidDeviceTrust.DeviceIntegrityLevel {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "MEETS_BASIC_INTEGRITY": .meetsBasicIntegrity
-            case "MEETS_DEVICE_INTEGRITY": .meetsDeviceIntegrity
-            case "MEETS_STRONG_INTEGRITY": .meetsStrongIntegrity
-            default: .other(rawValue)
-            }
-    }
+extension Okta.DeviceIntegrationsMetadata {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct WorkspaceOne: Hashable, Sendable, JSON.Coded {
+        public let type: Okta.DeviceIntegrationsMetadata.WorkspaceOne.TypeValue
+        public var provider: String
+        @Named("enrollmentUrl")
+        public var enrollmentUrl: String
+        @Named("idpId")
+        public var idpId: String
 
-    public var rawValue: String { description }
+        public init(provider: String, enrollmentUrl: String, idpId: String) {
+            self.provider = provider
+            self.enrollmentUrl = enrollmentUrl
+            self.idpId = idpId
+            self.type = .workspaceOne
+        }
 
-    public var description: String {
-        switch self {
-        case .meetsBasicIntegrity: "MEETS_BASIC_INTEGRITY"
-        case .meetsDeviceIntegrity: "MEETS_DEVICE_INTEGRITY"
-        case .meetsStrongIntegrity: "MEETS_STRONG_INTEGRITY"
-        case .other(let value): value
+        private init(type: Okta.DeviceIntegrationsMetadata.WorkspaceOne.TypeValue, provider: String, enrollmentUrl: String, idpId: String) {
+            self.type = type
+            self.provider = provider
+            self.enrollmentUrl = enrollmentUrl
+            self.idpId = idpId
         }
     }
 }
 
-extension Okta.AndroidDeviceTrust.PlayProtectVerdict {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "HIGH": .high
-            case "LOW": .low
-            case "MEDIUM": .medium
-            default: .other(rawValue)
-            }
-    }
+extension Okta.DeviceIntegrationsMetadata {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct DeviceIdp: Hashable, Sendable, JSON.Coded {
+        public let type: Okta.DeviceIntegrationsMetadata.DeviceIdp.TypeValue
+        @Named("idpId")
+        public var idpId: String
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .high: "HIGH"
-        case .low: "LOW"
-        case .medium: "MEDIUM"
-        case .other(let value): value
+        public init(idpId: String) {
+            self.idpId = idpId
+            self.type = .deviceIdp
         }
-    }
-}
 
-extension Okta.AndroidDeviceTrust.ScreenLockComplexity {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "HIGH": .high
-            case "LOW": .low
-            case "MEDIUM": .medium
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .high: "HIGH"
-        case .low: "LOW"
-        case .medium: "MEDIUM"
-        case .other(let value): value
+        private init(type: Okta.DeviceIntegrationsMetadata.DeviceIdp.TypeValue, idpId: String) {
+            self.type = type
+            self.idpId = idpId
         }
-    }
-}
-
-extension Okta.AndroidDeviceTrust {
-    public enum DeviceIntegrityLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case meetsBasicIntegrity
-        case meetsDeviceIntegrity
-        case meetsStrongIntegrity
-        case other(String)
-    }
-}
-
-extension Okta.AndroidDeviceTrust {
-    public enum PlayProtectVerdict: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case high
-        case low
-        case medium
-        case other(String)
-    }
-}
-
-extension Okta.AndroidDeviceTrust {
-    public enum ScreenLockComplexity: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case high
-        case low
-        case medium
-        case other(String)
     }
 }

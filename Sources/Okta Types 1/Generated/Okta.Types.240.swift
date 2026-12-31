@@ -3,23 +3,27 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NetworkZoneAddress: Hashable, Sendable, JSON.Coded {
-        public var type: Okta.NetworkZoneAddress.TypeValue?
-        public var value: String?
+    public struct AuthenticationProviderWritable: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        public var type: Okta.AuthenticationProviderWritable.TypeValue?
 
-        public init(type: Okta.NetworkZoneAddress.TypeValue? = nil, value: String? = nil) {
+        public init(name: String? = nil, type: Okta.AuthenticationProviderWritable.TypeValue? = nil) {
+            self.name = name
             self.type = type
-            self.value = value
         }
     }
 }
 
-extension Okta.NetworkZoneAddress.TypeValue {
+extension Okta.AuthenticationProviderWritable.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "CIDR": .cidr
-            case "RANGE": .range
+            case "ACTIVE_DIRECTORY": .activeDirectory
+            case "FEDERATION": .federation
+            case "IMPORT": .`import`
+            case "LDAP": .ldap
+            case "OKTA": .okta
+            case "SOCIAL": .social
             default: .other(rawValue)
             }
     }
@@ -28,17 +32,25 @@ extension Okta.NetworkZoneAddress.TypeValue {
 
     public var description: String {
         switch self {
-        case .cidr: "CIDR"
-        case .range: "RANGE"
+        case .activeDirectory: "ACTIVE_DIRECTORY"
+        case .federation: "FEDERATION"
+        case .`import`: "IMPORT"
+        case .ldap: "LDAP"
+        case .okta: "OKTA"
+        case .social: "SOCIAL"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.NetworkZoneAddress {
+extension Okta.AuthenticationProviderWritable {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case cidr
-        case range
+        case activeDirectory
+        case federation
+        case `import`
+        case ldap
+        case okta
+        case social
         case other(String)
     }
 }

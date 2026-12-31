@@ -4,17 +4,16 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DNSRecordAuthenticators: Hashable, Sendable, JSON.Coded {
-        public var fqdn: String?
-        @Named("recordType")
-        public var recordType: String?
-        @Named("verificationValue")
-        public var verificationValue: String?
+    public struct SingleLogout: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
+        public var issuer: String?
+        @Named("logoutUrl")
+        public var logoutUrl: String?
 
-        public init(fqdn: String? = nil, recordType: String? = nil, verificationValue: String? = nil) {
-            self.fqdn = fqdn
-            self.recordType = recordType
-            self.verificationValue = verificationValue
+        public init(enabled: Bool? = nil, issuer: String? = nil, logoutUrl: String? = nil) {
+            self.enabled = enabled
+            self.issuer = issuer
+            self.logoutUrl = logoutUrl
         }
     }
 }

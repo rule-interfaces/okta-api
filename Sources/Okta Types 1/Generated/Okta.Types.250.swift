@@ -3,16 +3,16 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LifecycleDeactivateSettingObject: Hashable, Sendable, JSON.Coded {
-        public var status: Okta.LifecycleDeactivateSettingObject.Status?
+    public struct LifecycleCreateSettingObject: Hashable, Sendable, JSON.Coded {
+        public var status: Okta.LifecycleCreateSettingObject.Status?
 
-        public init(status: Okta.LifecycleDeactivateSettingObject.Status? = nil) {
+        public init(status: Okta.LifecycleCreateSettingObject.Status? = nil) {
             self.status = status
         }
     }
 }
 
-extension Okta.LifecycleDeactivateSettingObject.Status {
+extension Okta.LifecycleCreateSettingObject.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -33,7 +33,7 @@ extension Okta.LifecycleDeactivateSettingObject.Status {
     }
 }
 
-extension Okta.LifecycleDeactivateSettingObject {
+extension Okta.LifecycleCreateSettingObject {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case disabled
         case enabled

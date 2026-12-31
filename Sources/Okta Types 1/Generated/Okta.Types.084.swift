@@ -3,24 +3,42 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SecurityEventsProviderSettingsSSFCompliant: Hashable, Sendable, JSON.Coded {
-        public var wellKnownUrl: String
+    public struct StreamStatus: Hashable, Sendable, JSON.Coded {
+        public var status: Okta.StreamStatus.Status?
+        public var streamId: String?
 
-        public init(wellKnownUrl: String) {
-            self.wellKnownUrl = wellKnownUrl
+        public init(status: Okta.StreamStatus.Status? = nil, streamId: String? = nil) {
+            self.status = status
+            self.streamId = streamId
         }
     }
 }
 
-extension Okta {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SecurityEventsProviderSettingsNonSSFCompliant: Hashable, Sendable, JSON.Coded {
-        public var issuer: String
-        public var jwksUrl: String
+extension Okta.StreamStatus.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "enabled": .enabled
+            case "disabled": .disabled
+            default: .other(rawValue)
+            }
+    }
 
-        public init(issuer: String, jwksUrl: String) {
-            self.issuer = issuer
-            self.jwksUrl = jwksUrl
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .enabled: "enabled"
+        case .disabled: "disabled"
+        case .other(let value): value
         }
+    }
+}
+
+extension Okta.StreamStatus {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case enabled
+        case disabled
+        case other(String)
     }
 }

@@ -7,47 +7,31 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IdPKeyCredential: Hashable, Sendable, JSON.Coded {
-        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var e: String?
+    public struct SocialAuthToken: Hashable, Sendable, JSON.Coded {
         @Named("expiresAt")
         public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var kid: String?
-        public var kty: String?
-        @Named("lastUpdated")
-        public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var n: String?
-        public var use: String?
-        public var x5c: [String]?
-        @Named("x5t#S256")
-        public var x5tS256: String?
-        @Rest
-        public var additional: [String: JSON]
+        public var id: String?
+        public var scopes: [String]?
+        public var token: String?
+        @Named("tokenAuthScheme")
+        public var tokenAuthScheme: String?
+        @Named("tokenType")
+        public var tokenType: String?
 
         public init(
-            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            e: String? = nil,
             expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            kid: String? = nil,
-            kty: String? = nil,
-            lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            n: String? = nil,
-            use: String? = nil,
-            x5c: [String]? = nil,
-            x5tS256: String? = nil,
-            additional: [String: JSON] = [:]
+            id: String? = nil,
+            scopes: [String]? = nil,
+            token: String? = nil,
+            tokenAuthScheme: String? = nil,
+            tokenType: String? = nil
         ) {
-            self.created = created
-            self.e = e
             self.expiresAt = expiresAt
-            self.kid = kid
-            self.kty = kty
-            self.lastUpdated = lastUpdated
-            self.n = n
-            self.use = use
-            self.x5c = x5c
-            self.x5tS256 = x5tS256
-            self.additional = additional
+            self.id = id
+            self.scopes = scopes
+            self.token = token
+            self.tokenAuthScheme = tokenAuthScheme
+            self.tokenType = tokenType
         }
     }
 }

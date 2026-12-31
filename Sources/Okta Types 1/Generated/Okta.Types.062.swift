@@ -1,53 +1,23 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IdentityProviderProperties: Hashable, Sendable, JSON.Coded {
-        @Named("inquiryTemplateId")
-        public var inquiryTemplateId: String
-        @Named("aalValue")
-        public var aalValue: String?
-        @Named("additionalAmr")
-        public var additionalAmr: [Okta.IdentityProviderProperties.AdditionalAmr]?
-        @Named("allowDynamicUserMatching")
-        public var allowDynamicUserMatching: Bool?
-        @Named("allowUserUpdates")
-        public var allowUserUpdates: Bool?
-        @Named("ialValue")
-        public var ialValue: String?
-        @Named("idvMetadata")
-        public var idvMetadata: Okta.IdentityProviderProperties.IdvMetadata?
+    public struct PasswordImportResponse: Hashable, Sendable, JSON.Coded {
+        public var commands: [Okta.PasswordImportResponse.Commands]?
 
-        public init(
-            inquiryTemplateId: String,
-            aalValue: String? = nil,
-            additionalAmr: [Okta.IdentityProviderProperties.AdditionalAmr]? = nil,
-            allowDynamicUserMatching: Bool? = nil,
-            allowUserUpdates: Bool? = nil,
-            ialValue: String? = nil,
-            idvMetadata: Okta.IdentityProviderProperties.IdvMetadata? = nil
-        ) {
-            self.inquiryTemplateId = inquiryTemplateId
-            self.aalValue = aalValue
-            self.additionalAmr = additionalAmr
-            self.allowDynamicUserMatching = allowDynamicUserMatching
-            self.allowUserUpdates = allowUserUpdates
-            self.ialValue = ialValue
-            self.idvMetadata = idvMetadata
+        public init(commands: [Okta.PasswordImportResponse.Commands]? = nil) {
+            self.commands = commands
         }
     }
 }
 
-extension Okta.IdentityProviderProperties.AdditionalAmr {
+extension Okta.PasswordImportResponse.Commands.Value.Credential {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "sc": .sc
-            case "hwk": .hwk
-            case "pin": .pin
-            case "mfa": .mfa
+            case "UNVERIFIED": .unverified
+            case "VERIFIED": .verified
             default: .other(rawValue)
             }
     }
@@ -56,39 +26,41 @@ extension Okta.IdentityProviderProperties.AdditionalAmr {
 
     public var description: String {
         switch self {
-        case .sc: "sc"
-        case .hwk: "hwk"
-        case .pin: "pin"
-        case .mfa: "mfa"
+        case .unverified: "UNVERIFIED"
+        case .verified: "VERIFIED"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.IdentityProviderProperties {
-    public enum AdditionalAmr: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case sc
-        case hwk
-        case pin
-        case mfa
+extension Okta.PasswordImportResponse.Commands.Value {
+    public enum Credential: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case unverified
+        case verified
         case other(String)
     }
 }
 
-extension Okta.IdentityProviderProperties {
+extension Okta.PasswordImportResponse.Commands {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IdvMetadata: Hashable, Sendable, JSON.Coded {
-        @Named("vendorDisplayName")
-        public var vendorDisplayName: String?
-        @Named("termsOfUse")
-        public var termsOfUse: String?
-        @Named("privacyPolicy")
-        public var privacyPolicy: String?
+    public struct Value: Hashable, Sendable, JSON.Coded {
+        public var credential: Okta.PasswordImportResponse.Commands.Value.Credential?
 
-        public init(vendorDisplayName: String? = nil, termsOfUse: String? = nil, privacyPolicy: String? = nil) {
-            self.vendorDisplayName = vendorDisplayName
-            self.termsOfUse = termsOfUse
-            self.privacyPolicy = privacyPolicy
+        public init(credential: Okta.PasswordImportResponse.Commands.Value.Credential? = nil) {
+            self.credential = credential
+        }
+    }
+}
+
+extension Okta.PasswordImportResponse {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Commands: Hashable, Sendable, JSON.Coded {
+        public var type: JSON?
+        public var value: Okta.PasswordImportResponse.Commands.Value?
+
+        public init(type: JSON? = nil, value: Okta.PasswordImportResponse.Commands.Value? = nil) {
+            self.type = type
+            self.value = value
         }
     }
 }

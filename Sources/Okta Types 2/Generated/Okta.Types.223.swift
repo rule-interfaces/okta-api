@@ -5,49 +5,48 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PasswordPolicyPasswordSettingsComplexity: Hashable, Sendable, JSON.Coded {
-        public var dictionary: Okta.PasswordDictionary?
-        @Named("excludeAttributes")
-        public var excludeAttributes: [String]?
-        @Named("excludeUsername")
-        public var excludeUsername: Bool?
-        @Named("maxConsecutiveCharacters")
-        public var maxConsecutiveCharacters: Int64?
-        @Named("minLength")
-        public var minLength: Int64?
-        @Named("minLowerCase")
-        public var minLowerCase: Int64?
-        @Named("minNumber")
-        public var minNumber: Int64?
-        @Named("minSymbol")
-        public var minSymbol: Int64?
-        @Named("minUpperCase")
-        public var minUpperCase: Int64?
-        @Named("oelStatement")
-        public var oelStatement: String?
+    public struct AuthenticationMethodChainMethod: Hashable, Sendable, JSON.Coded {
+        public var type: Okta.AuthenticationMethodChainMethod.TypeValue?
+        public var chains: [Okta.AuthenticationMethodChain]?
+        @Named("reauthenticateIn")
+        public var reauthenticateIn: String?
 
-        public init(
-            dictionary: Okta.PasswordDictionary? = nil,
-            excludeAttributes: [String]? = nil,
-            excludeUsername: Bool? = nil,
-            maxConsecutiveCharacters: Int64? = nil,
-            minLength: Int64? = nil,
-            minLowerCase: Int64? = nil,
-            minNumber: Int64? = nil,
-            minSymbol: Int64? = nil,
-            minUpperCase: Int64? = nil,
-            oelStatement: String? = nil
-        ) {
-            self.dictionary = dictionary
-            self.excludeAttributes = excludeAttributes
-            self.excludeUsername = excludeUsername
-            self.maxConsecutiveCharacters = maxConsecutiveCharacters
-            self.minLength = minLength
-            self.minLowerCase = minLowerCase
-            self.minNumber = minNumber
-            self.minSymbol = minSymbol
-            self.minUpperCase = minUpperCase
-            self.oelStatement = oelStatement
+        public init(type: Okta.AuthenticationMethodChainMethod.TypeValue? = nil, chains: [Okta.AuthenticationMethodChain]? = nil, reauthenticateIn: String? = nil) {
+            self.type = type
+            self.chains = chains
+            self.reauthenticateIn = reauthenticateIn
         }
+    }
+}
+
+extension Okta.AuthenticationMethodChainMethod.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ASSURANCE": .assurance
+            case "AUTH_METHOD_CHAIN": .authMethodChain
+            case "ID_PROOFING": .idProofing
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .assurance: "ASSURANCE"
+        case .authMethodChain: "AUTH_METHOD_CHAIN"
+        case .idProofing: "ID_PROOFING"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.AuthenticationMethodChainMethod {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case assurance
+        case authMethodChain
+        case idProofing
+        case other(String)
     }
 }

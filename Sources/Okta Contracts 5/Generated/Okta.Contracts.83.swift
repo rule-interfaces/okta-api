@@ -241,7 +241,7 @@ extension OktaContracts5.Api.V1.Users.Request {
 }
 
 extension OktaContracts5.Api.V1.Users.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var ifMatch: String?
 
         public init(ifMatch: String? = nil) {
@@ -281,7 +281,7 @@ extension OktaContracts5.Api.V1.Users.Request {
 }
 
 extension OktaContracts5.Api.V1.Users.Request {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var ifMatch: String?
 
         public init(ifMatch: String? = nil) {
@@ -322,7 +322,7 @@ extension OktaContracts5.Api.V1.Users.Request {
 }
 
 extension OktaContracts5.Api.V1.Users.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var prefer: String?
 
         public init(prefer: String? = nil) {
@@ -336,7 +336,7 @@ extension OktaContracts5.Api.V1.Users {
 }
 
 extension OktaContracts5.Api.V1.Users.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var etag: String?
 
         public init(etag: String? = nil) {

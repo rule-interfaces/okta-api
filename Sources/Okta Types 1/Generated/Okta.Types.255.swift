@@ -4,25 +4,27 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ImportUsernameObject: Hashable, Sendable, JSON.Coded {
-        @Named("usernameFormat")
-        public var usernameFormat: Okta.ImportUsernameObject.UsernameFormat
-        @Named("userNameExpression")
-        public var userNameExpression: String?
+    public struct ImportScheduleObject: Hashable, Sendable, JSON.Coded {
+        @Named("fullImport")
+        public var fullImport: Okta.ImportScheduleSettings?
+        @Named("incrementalImport")
+        public var incrementalImport: Okta.ImportScheduleSettings?
+        public var status: Okta.ImportScheduleObject.Status?
 
-        public init(usernameFormat: Okta.ImportUsernameObject.UsernameFormat, userNameExpression: String? = nil) {
-            self.usernameFormat = usernameFormat
-            self.userNameExpression = userNameExpression
+        public init(fullImport: Okta.ImportScheduleSettings? = nil, incrementalImport: Okta.ImportScheduleSettings? = nil, status: Okta.ImportScheduleObject.Status? = nil) {
+            self.fullImport = fullImport
+            self.incrementalImport = incrementalImport
+            self.status = status
         }
     }
 }
 
-extension Okta.ImportUsernameObject.UsernameFormat {
+extension Okta.ImportScheduleObject.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "EMAIL": .email
-            case "CUSTOM": .custom
+            case "DISABLED": .disabled
+            case "ENABLED": .enabled
             default: .other(rawValue)
             }
     }
@@ -31,17 +33,17 @@ extension Okta.ImportUsernameObject.UsernameFormat {
 
     public var description: String {
         switch self {
-        case .email: "EMAIL"
-        case .custom: "CUSTOM"
+        case .disabled: "DISABLED"
+        case .enabled: "ENABLED"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.ImportUsernameObject {
-    public enum UsernameFormat: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case email
-        case custom
+extension Okta.ImportScheduleObject {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case disabled
+        case enabled
         case other(String)
     }
 }

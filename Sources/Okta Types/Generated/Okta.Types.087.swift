@@ -9,36 +9,38 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IdpDiscoveryPolicy: Hashable, Sendable, JSON.Coded {
+    public struct AuthenticatorEnrollmentPolicy: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public var type: Okta.IdpDiscoveryPolicy.TypeValue
+        public var type: Okta.AuthenticatorEnrollmentPolicy.TypeValue
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var description: String?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var priority: Int64?
-        public var status: Okta.IdpDiscoveryPolicy.Status?
+        public var status: Okta.AuthenticatorEnrollmentPolicy.Status?
         public var system: Bool?
         @Named("_embedded")
         public var embedded: [String: JSON]?
         @Named("_links")
         public var links: Okta.PolicyLinks?
-        public var conditions: String?
+        public var conditions: Okta.AuthenticatorEnrollmentPolicyConditions?
+        public var settings: Okta.AuthenticatorEnrollmentPolicySettings?
 
         public init(
             name: String,
-            type: Okta.IdpDiscoveryPolicy.TypeValue,
+            type: Okta.AuthenticatorEnrollmentPolicy.TypeValue,
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             description: String? = nil,
             id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             priority: Int64? = nil,
-            status: Okta.IdpDiscoveryPolicy.Status? = nil,
+            status: Okta.AuthenticatorEnrollmentPolicy.Status? = nil,
             system: Bool? = nil,
             embedded: [String: JSON]? = nil,
             links: Okta.PolicyLinks? = nil,
-            conditions: String? = nil
+            conditions: Okta.AuthenticatorEnrollmentPolicyConditions? = nil,
+            settings: Okta.AuthenticatorEnrollmentPolicySettings? = nil
         ) {
             self.name = name
             self.type = type
@@ -52,11 +54,12 @@ extension Okta {
             self.embedded = embedded
             self.links = links
             self.conditions = conditions
+            self.settings = settings
         }
     }
 }
 
-extension Okta.IdpDiscoveryPolicy.Status {
+extension Okta.AuthenticatorEnrollmentPolicy.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -77,7 +80,7 @@ extension Okta.IdpDiscoveryPolicy.Status {
     }
 }
 
-extension Okta.IdpDiscoveryPolicy.TypeValue {
+extension Okta.AuthenticatorEnrollmentPolicy.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -118,7 +121,7 @@ extension Okta.IdpDiscoveryPolicy.TypeValue {
     }
 }
 
-extension Okta.IdpDiscoveryPolicy {
+extension Okta.AuthenticatorEnrollmentPolicy {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case inactive
@@ -126,7 +129,7 @@ extension Okta.IdpDiscoveryPolicy {
     }
 }
 
-extension Okta.IdpDiscoveryPolicy {
+extension Okta.AuthenticatorEnrollmentPolicy {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case accessPolicy
         case entityRisk

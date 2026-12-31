@@ -5,27 +5,31 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResourceSetBindingRole: Hashable, Sendable, JSON.Coded {
+    public struct BundleEntitlement: Hashable, Sendable, JSON.Coded {
+        public var description: String?
         public var id: String?
+        public var name: String?
+        public var role: String?
         @Named("_links")
-        public var links: Okta.ResourceSetBindingRole.Links?
+        public var links: Okta.BundleEntitlement.Links?
 
-        public init(id: String? = nil, links: Okta.ResourceSetBindingRole.Links? = nil) {
+        public init(description: String? = nil, id: String? = nil, name: String? = nil, role: String? = nil, links: Okta.BundleEntitlement.Links? = nil) {
+            self.description = description
             self.id = id
+            self.name = name
+            self.role = role
             self.links = links
         }
     }
 }
 
-extension Okta.ResourceSetBindingRole {
+extension Okta.BundleEntitlement {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Links: Hashable, Sendable, JSON.Coded {
-        public var `self`: Okta.HrefObjectSelfLink?
-        public var members: Okta.HrefObjectMembersLink?
+        public var values: Okta.HrefObject?
 
-        public init(self _self: Okta.HrefObjectSelfLink? = nil, members: Okta.HrefObjectMembersLink? = nil) {
-            self.`self` = _self
-            self.members = members
+        public init(values: Okta.HrefObject? = nil) {
+            self.values = values
         }
     }
 }

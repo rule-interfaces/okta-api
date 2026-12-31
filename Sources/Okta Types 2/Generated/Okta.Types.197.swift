@@ -4,13 +4,15 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LinksGovernanceSources: Hashable, Sendable, JSON.Coded {
-        public var assignee: Okta.HrefObjectUserLink?
-        public var `self`: Okta.HrefObjectSelfLink?
+    public struct APIServiceIntegrationSecretLinks: Hashable, Sendable, JSON.Coded {
+        public var activate: Okta.HrefObjectActivateLink?
+        public var deactivate: Okta.HrefObjectDeactivateLink?
+        public var delete: Okta.HrefObjectDeleteLink?
 
-        public init(assignee: Okta.HrefObjectUserLink? = nil, self _self: Okta.HrefObjectSelfLink? = nil) {
-            self.assignee = assignee
-            self.`self` = _self
+        public init(activate: Okta.HrefObjectActivateLink? = nil, deactivate: Okta.HrefObjectDeactivateLink? = nil, delete: Okta.HrefObjectDeleteLink? = nil) {
+            self.activate = activate
+            self.deactivate = deactivate
+            self.delete = delete
         }
     }
 }

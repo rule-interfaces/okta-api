@@ -1,38 +1,49 @@
-public import Coder
 import Coder_Macros
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SmsTemplate: Hashable, Sendable, JSON.Coded {
-        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var id: String?
-        @Named("lastUpdated")
-        public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var name: String?
-        public var template: String?
-        public var translations: JSON?
-        public var type: String?
+    public struct TrustedOriginScope: Hashable, Sendable, JSON.Coded {
+        @Named("allowedOktaApps")
+        public var allowedOktaApps: [String]?
+        public var type: Okta.TrustedOriginScope.TypeValue?
 
-        public init(
-            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            id: String? = nil,
-            lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            name: String? = nil,
-            template: String? = nil,
-            translations: JSON? = nil,
-            type: String? = nil
-        ) {
-            self.created = created
-            self.id = id
-            self.lastUpdated = lastUpdated
-            self.name = name
-            self.template = template
-            self.translations = translations
+        public init(allowedOktaApps: [String]? = nil, type: Okta.TrustedOriginScope.TypeValue? = nil) {
+            self.allowedOktaApps = allowedOktaApps
             self.type = type
         }
+    }
+}
+
+extension Okta.TrustedOriginScope.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "CORS": .cors
+            case "IFRAME_EMBED": .iframeEmbed
+            case "REDIRECT": .redirect
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .cors: "CORS"
+        case .iframeEmbed: "IFRAME_EMBED"
+        case .redirect: "REDIRECT"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.TrustedOriginScope {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case cors
+        case iframeEmbed
+        case redirect
+        case other(String)
     }
 }

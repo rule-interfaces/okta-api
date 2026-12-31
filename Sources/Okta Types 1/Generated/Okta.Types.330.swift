@@ -3,21 +3,23 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PasswordPolicyRuleAction: Hashable, Sendable, JSON.Coded {
-        public var access: Okta.PasswordPolicyRuleAction.Access?
+    public struct RiskScorePolicyRuleCondition: Hashable, Sendable, JSON.Coded {
+        public var level: Okta.RiskScorePolicyRuleCondition.Level
 
-        public init(access: Okta.PasswordPolicyRuleAction.Access? = nil) {
-            self.access = access
+        public init(level: Okta.RiskScorePolicyRuleCondition.Level) {
+            self.level = level
         }
     }
 }
 
-extension Okta.PasswordPolicyRuleAction.Access {
+extension Okta.RiskScorePolicyRuleCondition.Level {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ALLOW": .allow
-            case "DENY": .deny
+            case "ANY": .any
+            case "LOW": .low
+            case "MEDIUM": .medium
+            case "HIGH": .high
             default: .other(rawValue)
             }
     }
@@ -26,17 +28,21 @@ extension Okta.PasswordPolicyRuleAction.Access {
 
     public var description: String {
         switch self {
-        case .allow: "ALLOW"
-        case .deny: "DENY"
+        case .any: "ANY"
+        case .low: "LOW"
+        case .medium: "MEDIUM"
+        case .high: "HIGH"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.PasswordPolicyRuleAction {
-    public enum Access: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case allow
-        case deny
+extension Okta.RiskScorePolicyRuleCondition {
+    public enum Level: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case any
+        case low
+        case medium
+        case high
         case other(String)
     }
 }

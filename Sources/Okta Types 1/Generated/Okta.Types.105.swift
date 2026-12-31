@@ -7,46 +7,54 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OktaManagedUserAccountResponse: Hashable, Sendable, JSON.Coded {
-        public var email: String
-        public var id: String
+    public struct AppServiceAccount: Hashable, Sendable, JSON.Coded {
+        @Named("containerOrn")
+        public var containerOrn: String
         public var name: String
-        @Named("oktaUserId")
-        public var oktaUserId: String
+        public var password: String
         public var username: String
+        @Named("containerGlobalName")
+        public var containerGlobalName: String?
+        @Named("containerInstanceName")
+        public var containerInstanceName: String?
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var description: String?
+        public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("ownerGroupIds")
         public var ownerGroupIds: [String]?
         @Named("ownerUserIds")
         public var ownerUserIds: [String]?
-        public var status: Okta.OktaManagedUserAccountResponse.Status?
+        public var status: Okta.AppServiceAccount.Status?
         @Named("statusDetail")
-        public var statusDetail: Okta.OktaManagedUserAccountResponse.StatusDetail?
+        public var statusDetail: Okta.AppServiceAccount.StatusDetail?
 
         public init(
-            email: String,
-            id: String,
+            containerOrn: String,
             name: String,
-            oktaUserId: String,
+            password: String,
             username: String,
+            containerGlobalName: String? = nil,
+            containerInstanceName: String? = nil,
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             description: String? = nil,
+            id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             ownerGroupIds: [String]? = nil,
             ownerUserIds: [String]? = nil,
-            status: Okta.OktaManagedUserAccountResponse.Status? = nil,
-            statusDetail: Okta.OktaManagedUserAccountResponse.StatusDetail? = nil
+            status: Okta.AppServiceAccount.Status? = nil,
+            statusDetail: Okta.AppServiceAccount.StatusDetail? = nil
         ) {
-            self.email = email
-            self.id = id
+            self.containerOrn = containerOrn
             self.name = name
-            self.oktaUserId = oktaUserId
+            self.password = password
             self.username = username
+            self.containerGlobalName = containerGlobalName
+            self.containerInstanceName = containerInstanceName
             self.created = created
             self.description = description
+            self.id = id
             self.lastUpdated = lastUpdated
             self.ownerGroupIds = ownerGroupIds
             self.ownerUserIds = ownerUserIds
@@ -56,7 +64,7 @@ extension Okta {
     }
 }
 
-extension Okta.OktaManagedUserAccountResponse.Status {
+extension Okta.AppServiceAccount.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -83,7 +91,7 @@ extension Okta.OktaManagedUserAccountResponse.Status {
     }
 }
 
-extension Okta.OktaManagedUserAccountResponse.StatusDetail {
+extension Okta.AppServiceAccount.StatusDetail {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -118,7 +126,7 @@ extension Okta.OktaManagedUserAccountResponse.StatusDetail {
     }
 }
 
-extension Okta.OktaManagedUserAccountResponse {
+extension Okta.AppServiceAccount {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case alert
         case error
@@ -129,7 +137,7 @@ extension Okta.OktaManagedUserAccountResponse {
     }
 }
 
-extension Okta.OktaManagedUserAccountResponse {
+extension Okta.AppServiceAccount {
     public enum StatusDetail: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case creationFailed
         case missingPassword

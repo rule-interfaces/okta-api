@@ -4,25 +4,24 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserIdentifierPolicyRuleCondition: Hashable, Sendable, JSON.Coded {
-        public var attribute: String?
-        public var patterns: [Okta.UserIdentifierConditionEvaluatorPattern]?
-        public var type: Okta.UserIdentifierPolicyRuleCondition.TypeValue?
+    public struct UserSchemaAttributeMaster: Hashable, Sendable, JSON.Coded {
+        public var priority: [Okta.UserSchemaAttributeMasterPriority]?
+        public var type: Okta.UserSchemaAttributeMaster.TypeValue?
 
-        public init(attribute: String? = nil, patterns: [Okta.UserIdentifierConditionEvaluatorPattern]? = nil, type: Okta.UserIdentifierPolicyRuleCondition.TypeValue? = nil) {
-            self.attribute = attribute
-            self.patterns = patterns
+        public init(priority: [Okta.UserSchemaAttributeMasterPriority]? = nil, type: Okta.UserSchemaAttributeMaster.TypeValue? = nil) {
+            self.priority = priority
             self.type = type
         }
     }
 }
 
-extension Okta.UserIdentifierPolicyRuleCondition.TypeValue {
+extension Okta.UserSchemaAttributeMaster.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ATTRIBUTE": .attribute
-            case "IDENTIFIER": .identifier
+            case "OKTA": .okta
+            case "OVERRIDE": .override
+            case "PROFILE_MASTER": .profileMaster
             default: .other(rawValue)
             }
     }
@@ -31,17 +30,19 @@ extension Okta.UserIdentifierPolicyRuleCondition.TypeValue {
 
     public var description: String {
         switch self {
-        case .attribute: "ATTRIBUTE"
-        case .identifier: "IDENTIFIER"
+        case .okta: "OKTA"
+        case .override: "OVERRIDE"
+        case .profileMaster: "PROFILE_MASTER"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.UserIdentifierPolicyRuleCondition {
+extension Okta.UserSchemaAttributeMaster {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case attribute
-        case identifier
+        case okta
+        case override
+        case profileMaster
         case other(String)
     }
 }

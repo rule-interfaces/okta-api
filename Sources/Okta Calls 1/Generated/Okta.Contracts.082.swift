@@ -1,5 +1,5 @@
 public import Form
-public import Okta_Contracts_3
+import Okta_Contracts_3
 public import Okta_Types
 public import Okta_Types_1
 public import Okta_Types_2
@@ -20,9 +20,16 @@ extension Okta.Path.Api.V1.EmailDomains {
     }
 
     public func create(
-        _ query: OktaContracts3.Api.V1.EmailDomains.Request.CreateQuery,
-        _ request: OktaContracts3.Api.V1.EmailDomains.Request.Create
+        brandId: String,
+        domain: String,
+        displayName: String,
+        userName: String,
+        expand: Okta.Joined<String>? = nil,
+        validationSubdomain: String? = nil
     ) async throws(Okta.Failure) -> Okta.EmailDomainResponse {
-        try await self.contract.api.v1.emailDomains.create(query, request)
+        try await self.contract.api.v1.emailDomains.create(
+            OktaContracts3.Api.V1.EmailDomains.Request.CreateQuery(expand: expand),
+            OktaContracts3.Api.V1.EmailDomains.Request.Create(brandId: brandId, domain: domain, displayName: displayName, userName: userName, validationSubdomain: validationSubdomain)
+        )
     }
 }

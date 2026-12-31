@@ -9,34 +9,34 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionViolationDetectionPolicy: Hashable, Sendable, JSON.Coded {
+    public struct DeviceSignalCollectionPolicy: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public var type: Okta.SessionViolationDetectionPolicy.TypeValue
+        public var type: Okta.DeviceSignalCollectionPolicy.TypeValue
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var description: String?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var priority: Int64?
-        public var status: Okta.SessionViolationDetectionPolicy.Status?
+        public var status: Okta.DeviceSignalCollectionPolicy.Status?
         public var system: Bool?
         @Named("_embedded")
-        public var embedded: [String: JSON]?
+        public var embedded: Okta.DeviceSignalCollectionPolicy.Embedded?
         @Named("_links")
         public var links: Okta.PolicyLinks?
         public var conditions: String?
 
         public init(
             name: String,
-            type: Okta.SessionViolationDetectionPolicy.TypeValue,
+            type: Okta.DeviceSignalCollectionPolicy.TypeValue,
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             description: String? = nil,
             id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             priority: Int64? = nil,
-            status: Okta.SessionViolationDetectionPolicy.Status? = nil,
+            status: Okta.DeviceSignalCollectionPolicy.Status? = nil,
             system: Bool? = nil,
-            embedded: [String: JSON]? = nil,
+            embedded: Okta.DeviceSignalCollectionPolicy.Embedded? = nil,
             links: Okta.PolicyLinks? = nil,
             conditions: String? = nil
         ) {
@@ -56,7 +56,7 @@ extension Okta {
     }
 }
 
-extension Okta.SessionViolationDetectionPolicy.Status {
+extension Okta.DeviceSignalCollectionPolicy.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -77,7 +77,7 @@ extension Okta.SessionViolationDetectionPolicy.Status {
     }
 }
 
-extension Okta.SessionViolationDetectionPolicy.TypeValue {
+extension Okta.DeviceSignalCollectionPolicy.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -118,7 +118,7 @@ extension Okta.SessionViolationDetectionPolicy.TypeValue {
     }
 }
 
-extension Okta.SessionViolationDetectionPolicy {
+extension Okta.DeviceSignalCollectionPolicy {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case inactive
@@ -126,7 +126,7 @@ extension Okta.SessionViolationDetectionPolicy {
     }
 }
 
-extension Okta.SessionViolationDetectionPolicy {
+extension Okta.DeviceSignalCollectionPolicy {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case accessPolicy
         case entityRisk
@@ -141,5 +141,20 @@ extension Okta.SessionViolationDetectionPolicy {
         case clientUpdate
         case identityClaimSourcing
         case other(String)
+    }
+}
+
+extension Okta.DeviceSignalCollectionPolicy {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Embedded: Hashable, Sendable, JSON.Coded {
+        @Named("resourceType")
+        public var resourceType: String?
+        @Rest
+        public var additional: [String: JSON]
+
+        public init(resourceType: String? = nil, additional: [String: JSON] = [:]) {
+            self.resourceType = resourceType
+            self.additional = additional
+        }
     }
 }

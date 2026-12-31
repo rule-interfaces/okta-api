@@ -1,5 +1,4 @@
 public import Okta_Contracts_2
-public import Okta_Types
 
 extension Okta.Path.Api.V1.AuthorizationServersStep.Resourceservercredentials {
     public struct Keys: Sendable {

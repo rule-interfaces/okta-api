@@ -114,7 +114,7 @@ extension OktaContracts1.Api.V1.Apps.Credentials.Csrs {
 }
 
 extension OktaContracts1.Api.V1.Apps.Credentials.Csrs.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var contentTransferEncoding: String?
 
         public init(contentTransferEncoding: String? = nil) {
@@ -124,7 +124,7 @@ extension OktaContracts1.Api.V1.Apps.Credentials.Csrs.Reply {
 }
 
 extension OktaContracts1.Api.V1.Apps.Credentials.Csrs.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var contentTransferEncoding: String?
 
         public init(contentTransferEncoding: String? = nil) {

@@ -3,100 +3,156 @@ public import JSON
 public import JSON_Macros
 
 extension Okta {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct UserFactorSecurityQuestionProfile: Hashable, Sendable, JSON.Coded {
-        public var answer: String?
-        public var question: Okta.UserFactorSecurityQuestionProfile.Question?
-        @Named("questionText")
-        public var questionText: String?
-
-        public init(answer: String? = nil, question: Okta.UserFactorSecurityQuestionProfile.Question? = nil, questionText: String? = nil) {
-            self.answer = answer
-            self.question = question
-            self.questionText = questionText
-        }
+    public enum UserFactorActivateRequest: Hashable, Sendable, JSON.Coded {
+        indirect case call(Okta.UserFactorActivateRequest.Call)
+        indirect case email(Okta.UserFactorActivateRequest.Email)
+        indirect case push(Okta.UserFactorActivateRequest.Push)
+        indirect case sms(Okta.UserFactorActivateRequest.Sms)
+        indirect case tokenSoftwareTotp(Okta.UserFactorActivateRequest.TokenSoftwareTotp)
+        indirect case u2f(Okta.UserFactorActivateRequest.U2f)
+        indirect case webauthn(Okta.UserFactorActivateRequest.Webauthn)
+        case other(JSON)
     }
 }
 
-extension Okta.UserFactorSecurityQuestionProfile.Question {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "disliked_food": .dislikedFood
-            case "name_of_first_plush_toy": .nameOfFirstPlushToy
-            case "first_award": .firstAward
-            case "favorite_security_question": .favoriteSecurityQuestion
-            case "favorite_toy": .favoriteToy
-            case "first_computer_game": .firstComputerGame
-            case "favorite_movie_quote": .favoriteMovieQuote
-            case "first_sports_team_mascot": .firstSportsTeamMascot
-            case "first_music_purchase": .firstMusicPurchase
-            case "favorite_art_piece": .favoriteArtPiece
-            case "grandmother_favorite_desert": .grandmotherFavoriteDesert
-            case "first_thing_cooked": .firstThingCooked
-            case "childhood_dream_job": .childhoodDreamJob
-            case "first_kiss_location": .firstKissLocation
-            case "place_where_significant_other_was_met": .placeWhereSignificantOtherWasMet
-            case "favorite_vacation_location": .favoriteVacationLocation
-            case "new_years_two_thousand": .newYearsTwoThousand
-            case "favorite_speaker_actor": .favoriteSpeakerActor
-            case "favorite_book_movie_character": .favoriteBookMovieCharacter
-            case "favorite_sports_player": .favoriteSportsPlayer
-            default: .other(rawValue)
+extension Okta.UserFactorActivateRequest {
+    public static var coder: Okta.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject {
+                    do throws(JSON.Error) {
+                        return .call(try Okta.UserFactorActivateRequest.Call.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isObject {
+                    do throws(JSON.Error) {
+                        return .email(try Okta.UserFactorActivateRequest.Email.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isObject {
+                    do throws(JSON.Error) {
+                        return .push(try Okta.UserFactorActivateRequest.Push.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isObject {
+                    do throws(JSON.Error) {
+                        return .sms(try Okta.UserFactorActivateRequest.Sms.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isObject {
+                    do throws(JSON.Error) {
+                        return .tokenSoftwareTotp(try Okta.UserFactorActivateRequest.TokenSoftwareTotp.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isObject {
+                    do throws(JSON.Error) {
+                        return .u2f(try Okta.UserFactorActivateRequest.U2f.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isObject { return .webauthn(try Okta.UserFactorActivateRequest.Webauthn.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .call(let value): try Okta.UserFactorActivateRequest.Call.coder.json(value)
+                case .email(let value): try Okta.UserFactorActivateRequest.Email.coder.json(value)
+                case .push(let value): try Okta.UserFactorActivateRequest.Push.coder.json(value)
+                case .sms(let value): try Okta.UserFactorActivateRequest.Sms.coder.json(value)
+                case .tokenSoftwareTotp(let value): try Okta.UserFactorActivateRequest.TokenSoftwareTotp.coder.json(value)
+                case .u2f(let value): try Okta.UserFactorActivateRequest.U2f.coder.json(value)
+                case .webauthn(let value): try Okta.UserFactorActivateRequest.Webauthn.coder.json(value)
+                case .other(let value): value
+                }
             }
+        )
     }
+}
 
-    public var rawValue: String { description }
+extension Okta.UserFactorActivateRequest {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Call: Hashable, Sendable, JSON.Coded {
+        @Named("passCode")
+        public var passCode: String?
 
-    public var description: String {
-        switch self {
-        case .dislikedFood: "disliked_food"
-        case .nameOfFirstPlushToy: "name_of_first_plush_toy"
-        case .firstAward: "first_award"
-        case .favoriteSecurityQuestion: "favorite_security_question"
-        case .favoriteToy: "favorite_toy"
-        case .firstComputerGame: "first_computer_game"
-        case .favoriteMovieQuote: "favorite_movie_quote"
-        case .firstSportsTeamMascot: "first_sports_team_mascot"
-        case .firstMusicPurchase: "first_music_purchase"
-        case .favoriteArtPiece: "favorite_art_piece"
-        case .grandmotherFavoriteDesert: "grandmother_favorite_desert"
-        case .firstThingCooked: "first_thing_cooked"
-        case .childhoodDreamJob: "childhood_dream_job"
-        case .firstKissLocation: "first_kiss_location"
-        case .placeWhereSignificantOtherWasMet: "place_where_significant_other_was_met"
-        case .favoriteVacationLocation: "favorite_vacation_location"
-        case .newYearsTwoThousand: "new_years_two_thousand"
-        case .favoriteSpeakerActor: "favorite_speaker_actor"
-        case .favoriteBookMovieCharacter: "favorite_book_movie_character"
-        case .favoriteSportsPlayer: "favorite_sports_player"
-        case .other(let value): value
+        public init(passCode: String? = nil) {
+            self.passCode = passCode
         }
     }
 }
 
-extension Okta.UserFactorSecurityQuestionProfile {
-    public enum Question: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case dislikedFood
-        case nameOfFirstPlushToy
-        case firstAward
-        case favoriteSecurityQuestion
-        case favoriteToy
-        case firstComputerGame
-        case favoriteMovieQuote
-        case firstSportsTeamMascot
-        case firstMusicPurchase
-        case favoriteArtPiece
-        case grandmotherFavoriteDesert
-        case firstThingCooked
-        case childhoodDreamJob
-        case firstKissLocation
-        case placeWhereSignificantOtherWasMet
-        case favoriteVacationLocation
-        case newYearsTwoThousand
-        case favoriteSpeakerActor
-        case favoriteBookMovieCharacter
-        case favoriteSportsPlayer
-        case other(String)
+extension Okta.UserFactorActivateRequest {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Email: Hashable, Sendable, JSON.Coded {
+        @Named("passCode")
+        public var passCode: String?
+
+        public init(passCode: String? = nil) {
+            self.passCode = passCode
+        }
+    }
+}
+
+extension Okta.UserFactorActivateRequest {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Push: Hashable, Sendable, JSON.Coded {
+        @Named("useNumberMatchingChallenge")
+        public var useNumberMatchingChallenge: Bool?
+
+        public init(useNumberMatchingChallenge: Bool? = nil) {
+            self.useNumberMatchingChallenge = useNumberMatchingChallenge
+        }
+    }
+}
+
+extension Okta.UserFactorActivateRequest {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Sms: Hashable, Sendable, JSON.Coded {
+        @Named("passCode")
+        public var passCode: String?
+
+        public init(passCode: String? = nil) {
+            self.passCode = passCode
+        }
+    }
+}
+
+extension Okta.UserFactorActivateRequest {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct TokenSoftwareTotp: Hashable, Sendable, JSON.Coded {
+        @Named("passCode")
+        public var passCode: String?
+
+        public init(passCode: String? = nil) {
+            self.passCode = passCode
+        }
+    }
+}
+
+extension Okta.UserFactorActivateRequest {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct U2f: Hashable, Sendable, JSON.Coded {
+        @Named("clientData")
+        public var clientData: String?
+        @Named("registrationData")
+        public var registrationData: String?
+
+        public init(clientData: String? = nil, registrationData: String? = nil) {
+            self.clientData = clientData
+            self.registrationData = registrationData
+        }
+    }
+}
+
+extension Okta.UserFactorActivateRequest {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Webauthn: Hashable, Sendable, JSON.Coded {
+        public var attestation: String?
+        @Named("clientData")
+        public var clientData: String?
+
+        public init(attestation: String? = nil, clientData: String? = nil) {
+            self.attestation = attestation
+            self.clientData = clientData
+        }
     }
 }

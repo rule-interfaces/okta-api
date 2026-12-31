@@ -9,20 +9,20 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AccessPolicyRule: Hashable, Sendable, JSON.Coded {
+    public struct PasswordPolicyRule: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var name: String?
         public var priority: Int64?
-        public var status: Okta.AccessPolicyRule.Status?
+        public var status: Okta.PasswordPolicyRule.Status?
         public var system: Bool?
-        public var type: Okta.AccessPolicyRule.TypeValue?
+        public var type: Okta.PasswordPolicyRule.TypeValue?
         @Named("_links")
         public var links: Okta.PolicyLinks?
-        public var actions: Okta.AccessPolicyRuleActions?
-        public var conditions: Okta.AccessPolicyRuleConditions?
+        public var actions: Okta.PasswordPolicyRuleActions?
+        public var conditions: Okta.PasswordPolicyRuleConditions?
 
         @inline(never)
         public init(
@@ -31,12 +31,12 @@ extension Okta {
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             name: String? = nil,
             priority: Int64? = nil,
-            status: Okta.AccessPolicyRule.Status? = nil,
+            status: Okta.PasswordPolicyRule.Status? = nil,
             system: Bool? = nil,
-            type: Okta.AccessPolicyRule.TypeValue? = nil,
+            type: Okta.PasswordPolicyRule.TypeValue? = nil,
             links: Okta.PolicyLinks? = nil,
-            actions: Okta.AccessPolicyRuleActions? = nil,
-            conditions: Okta.AccessPolicyRuleConditions? = nil
+            actions: Okta.PasswordPolicyRuleActions? = nil,
+            conditions: Okta.PasswordPolicyRuleConditions? = nil
         ) {
             self.created = created
             self.id = id
@@ -53,7 +53,7 @@ extension Okta {
     }
 }
 
-extension Okta.AccessPolicyRule.Status {
+extension Okta.PasswordPolicyRule.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -74,7 +74,7 @@ extension Okta.AccessPolicyRule.Status {
     }
 }
 
-extension Okta.AccessPolicyRule.TypeValue {
+extension Okta.PasswordPolicyRule.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -115,7 +115,7 @@ extension Okta.AccessPolicyRule.TypeValue {
     }
 }
 
-extension Okta.AccessPolicyRule {
+extension Okta.PasswordPolicyRule {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case inactive
@@ -123,7 +123,7 @@ extension Okta.AccessPolicyRule {
     }
 }
 
-extension Okta.AccessPolicyRule {
+extension Okta.PasswordPolicyRule {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case accessPolicy
         case deviceSignalCollection

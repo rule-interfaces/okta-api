@@ -6,77 +6,48 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DeviceAssuranceMacOSPlatform: Hashable, Sendable, JSON.Coded {
-        @Named("createdBy")
-        public var createdBy: String?
-        @Named("createdDate")
-        public var createdDate: String?
-        @Named("displayRemediationMode")
-        public var displayRemediationMode: Okta.DeviceAssuranceMacOSPlatform.DisplayRemediationMode?
-        @Named("gracePeriod")
-        public var gracePeriod: Okta.GracePeriod?
+    public struct DeviceIntegrations: Hashable, Sendable, JSON.Coded {
+        @Named("displayName")
+        public var displayName: String?
         public var id: String?
-        @Named("lastUpdate")
-        public var lastUpdate: String?
-        @Named("lastUpdatedBy")
-        public var lastUpdatedBy: String?
-        public var name: String?
-        public var platform: Okta.DeviceAssuranceMacOSPlatform.Platform?
+        public var metadata: Okta.DeviceIntegrationsMetadata?
+        public var name: Okta.DeviceIntegrations.Name?
+        public var platform: Okta.DeviceIntegrations.Platform?
+        public var status: Okta.DeviceIntegrations.Status?
         @Named("_links")
-        public var links: Okta.LinksSelf?
-        @Named("diskEncryptionType")
-        public var diskEncryptionType: Okta.DeviceAssuranceMacOSPlatform.DiskEncryptionType?
-        @Named("osVersion")
-        public var osVersion: Okta.OSVersion?
-        @Named("screenLockType")
-        public var screenLockType: Okta.DeviceAssuranceMacOSPlatform.ScreenLockType?
-        @Named("secureHardwarePresent")
-        public var secureHardwarePresent: Bool?
-        @Named("thirdPartySignalProviders")
-        public var thirdPartySignalProviders: Okta.DeviceAssuranceMacOSPlatform.ThirdPartySignalProviders?
+        public var links: Okta.LinksSelfAndLifecycle?
 
         public init(
-            createdBy: String? = nil,
-            createdDate: String? = nil,
-            displayRemediationMode: Okta.DeviceAssuranceMacOSPlatform.DisplayRemediationMode? = nil,
-            gracePeriod: Okta.GracePeriod? = nil,
+            displayName: String? = nil,
             id: String? = nil,
-            lastUpdate: String? = nil,
-            lastUpdatedBy: String? = nil,
-            name: String? = nil,
-            platform: Okta.DeviceAssuranceMacOSPlatform.Platform? = nil,
-            links: Okta.LinksSelf? = nil,
-            diskEncryptionType: Okta.DeviceAssuranceMacOSPlatform.DiskEncryptionType? = nil,
-            osVersion: Okta.OSVersion? = nil,
-            screenLockType: Okta.DeviceAssuranceMacOSPlatform.ScreenLockType? = nil,
-            secureHardwarePresent: Bool? = nil,
-            thirdPartySignalProviders: Okta.DeviceAssuranceMacOSPlatform.ThirdPartySignalProviders? = nil
+            metadata: Okta.DeviceIntegrationsMetadata? = nil,
+            name: Okta.DeviceIntegrations.Name? = nil,
+            platform: Okta.DeviceIntegrations.Platform? = nil,
+            status: Okta.DeviceIntegrations.Status? = nil,
+            links: Okta.LinksSelfAndLifecycle? = nil
         ) {
-            self.createdBy = createdBy
-            self.createdDate = createdDate
-            self.displayRemediationMode = displayRemediationMode
-            self.gracePeriod = gracePeriod
+            self.displayName = displayName
             self.id = id
-            self.lastUpdate = lastUpdate
-            self.lastUpdatedBy = lastUpdatedBy
+            self.metadata = metadata
             self.name = name
             self.platform = platform
+            self.status = status
             self.links = links
-            self.diskEncryptionType = diskEncryptionType
-            self.osVersion = osVersion
-            self.screenLockType = screenLockType
-            self.secureHardwarePresent = secureHardwarePresent
-            self.thirdPartySignalProviders = thirdPartySignalProviders
         }
     }
 }
 
-extension Okta.DeviceAssuranceMacOSPlatform.DisplayRemediationMode {
+extension Okta.DeviceIntegrations.Name {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "HIDE": .hide
-            case "SHOW": .show
+            case "com.android.zero.trust": .comAndroidZeroTrust
+            case "com.crowdstrike.zta": .comCrowdstrikeZta
+            case "com.google.dtc": .comGoogleDtc
+            case "com.okta.device.osquery": .comOktaDeviceOsquery
+            case "com.okta.deviceidp": .comOktaDeviceidp
+            case "com.okta.windowssecuritycenter": .comOktaWindowssecuritycenter
+            case "com.okta.workspaceone": .comOktaWorkspaceone
             default: .other(rawValue)
             }
     }
@@ -85,14 +56,19 @@ extension Okta.DeviceAssuranceMacOSPlatform.DisplayRemediationMode {
 
     public var description: String {
         switch self {
-        case .hide: "HIDE"
-        case .show: "SHOW"
+        case .comAndroidZeroTrust: "com.android.zero.trust"
+        case .comCrowdstrikeZta: "com.crowdstrike.zta"
+        case .comGoogleDtc: "com.google.dtc"
+        case .comOktaDeviceOsquery: "com.okta.device.osquery"
+        case .comOktaDeviceidp: "com.okta.deviceidp"
+        case .comOktaWindowssecuritycenter: "com.okta.windowssecuritycenter"
+        case .comOktaWorkspaceone: "com.okta.workspaceone"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.DeviceAssuranceMacOSPlatform.Platform {
+extension Okta.DeviceIntegrations.Platform {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -119,13 +95,12 @@ extension Okta.DeviceAssuranceMacOSPlatform.Platform {
     }
 }
 
-extension Okta.DeviceAssuranceMacOSPlatform.ScreenLockType.Include {
+extension Okta.DeviceIntegrations.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "BIOMETRIC": .biometric
-            case "NONE": .none
-            case "PASSCODE": .passcode
+            case "ACTIVE": .active
+            case "DEACTIVATED": .deactivated
             default: .other(rawValue)
             }
     }
@@ -134,32 +109,27 @@ extension Okta.DeviceAssuranceMacOSPlatform.ScreenLockType.Include {
 
     public var description: String {
         switch self {
-        case .biometric: "BIOMETRIC"
-        case .none: "NONE"
-        case .passcode: "PASSCODE"
+        case .active: "ACTIVE"
+        case .deactivated: "DEACTIVATED"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.DeviceAssuranceMacOSPlatform.ScreenLockType {
-    public enum Include: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case biometric
-        case none
-        case passcode
+extension Okta.DeviceIntegrations {
+    public enum Name: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case comAndroidZeroTrust
+        case comCrowdstrikeZta
+        case comGoogleDtc
+        case comOktaDeviceOsquery
+        case comOktaDeviceidp
+        case comOktaWindowssecuritycenter
+        case comOktaWorkspaceone
         case other(String)
     }
 }
 
-extension Okta.DeviceAssuranceMacOSPlatform {
-    public enum DisplayRemediationMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case hide
-        case show
-        case other(String)
-    }
-}
-
-extension Okta.DeviceAssuranceMacOSPlatform {
+extension Okta.DeviceIntegrations {
     public enum Platform: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case android
         case chromeos
@@ -170,38 +140,10 @@ extension Okta.DeviceAssuranceMacOSPlatform {
     }
 }
 
-extension Okta.DeviceAssuranceMacOSPlatform {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct DiskEncryptionType: Hashable, Sendable, JSON.Coded {
-        public var include: [String]?
-
-        public init(include: [String]? = nil) {
-            self.include = include
-        }
-    }
-}
-
-extension Okta.DeviceAssuranceMacOSPlatform {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ScreenLockType: Hashable, Sendable, JSON.Coded {
-        public var include: [Okta.DeviceAssuranceMacOSPlatform.ScreenLockType.Include]?
-
-        public init(include: [Okta.DeviceAssuranceMacOSPlatform.ScreenLockType.Include]? = nil) {
-            self.include = include
-        }
-    }
-}
-
-extension Okta.DeviceAssuranceMacOSPlatform {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ThirdPartySignalProviders: Hashable, Sendable, JSON.Coded {
-        public var dtc: Okta.DTCMacOS?
-        @Named("devicePostureIdP")
-        public var devicePostureIdP: Okta.DevicePostureIdP?
-
-        public init(dtc: Okta.DTCMacOS? = nil, devicePostureIdP: Okta.DevicePostureIdP? = nil) {
-            self.dtc = dtc
-            self.devicePostureIdP = devicePostureIdP
-        }
+extension Okta.DeviceIntegrations {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case deactivated
+        case other(String)
     }
 }

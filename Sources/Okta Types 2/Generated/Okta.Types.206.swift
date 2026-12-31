@@ -4,13 +4,11 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProvisioningConditions: Hashable, Sendable, JSON.Coded {
-        public var deprovisioned: Okta.ProvisioningDeprovisionedCondition?
-        public var suspended: Okta.ProvisioningSuspendedCondition?
+    public struct SamlResponseAlgorithm: Hashable, Sendable, JSON.Coded {
+        public var signature: Okta.SamlResponseSignatureAlgorithm?
 
-        public init(deprovisioned: Okta.ProvisioningDeprovisionedCondition? = nil, suspended: Okta.ProvisioningSuspendedCondition? = nil) {
-            self.deprovisioned = deprovisioned
-            self.suspended = suspended
+        public init(signature: Okta.SamlResponseSignatureAlgorithm? = nil) {
+            self.signature = signature
         }
     }
 }

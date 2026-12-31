@@ -9,38 +9,35 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserFactorTokenHOTP: Hashable, Sendable, JSON.Coded {
+    public struct UserFactorWeb: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("factorType")
-        public var factorType: JSON?
+        public var factorType: Okta.UserFactorWeb.FactorType?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var profile: Okta.UserFactorTokenHOTPProfile?
+        public var profile: Okta.UserFactorWebProfile?
         public var provider: String?
-        public var status: Okta.UserFactorTokenHOTP.Status?
+        public var status: Okta.UserFactorWeb.Status?
         @Named("vendorName")
         public var vendorName: String?
         @Named("_embedded")
         public var embedded: [String: JSON]?
         @Named("_links")
         public var links: Okta.UserFactorLinks?
-        @Named("factorProfileId")
-        public var factorProfileId: String?
 
         @inline(never)
         public init(
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            factorType: JSON? = nil,
+            factorType: Okta.UserFactorWeb.FactorType? = nil,
             id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            profile: Okta.UserFactorTokenHOTPProfile? = nil,
+            profile: Okta.UserFactorWebProfile? = nil,
             provider: String? = nil,
-            status: Okta.UserFactorTokenHOTP.Status? = nil,
+            status: Okta.UserFactorWeb.Status? = nil,
             vendorName: String? = nil,
             embedded: [String: JSON]? = nil,
-            links: Okta.UserFactorLinks? = nil,
-            factorProfileId: String? = nil
+            links: Okta.UserFactorLinks? = nil
         ) {
             self.created = created
             self.factorType = factorType
@@ -52,12 +49,54 @@ extension Okta {
             self.vendorName = vendorName
             self.embedded = embedded
             self.links = links
-            self.factorProfileId = factorProfileId
         }
     }
 }
 
-extension Okta.UserFactorTokenHOTP.Status {
+extension Okta.UserFactorWeb.FactorType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "call": .call
+            case "email": .email
+            case "push": .push
+            case "question": .question
+            case "signed_nonce": .signedNonce
+            case "sms": .sms
+            case "token": .token
+            case "token:hardware": .tokenHardware
+            case "token:hotp": .tokenHotp
+            case "token:software:totp": .tokenSoftwareTotp
+            case "u2f": .u2f
+            case "web": .web
+            case "webauthn": .webauthn
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .call: "call"
+        case .email: "email"
+        case .push: "push"
+        case .question: "question"
+        case .signedNonce: "signed_nonce"
+        case .sms: "sms"
+        case .token: "token"
+        case .tokenHardware: "token:hardware"
+        case .tokenHotp: "token:hotp"
+        case .tokenSoftwareTotp: "token:software:totp"
+        case .u2f: "u2f"
+        case .web: "web"
+        case .webauthn: "webauthn"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.UserFactorWeb.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -88,7 +127,26 @@ extension Okta.UserFactorTokenHOTP.Status {
     }
 }
 
-extension Okta.UserFactorTokenHOTP {
+extension Okta.UserFactorWeb {
+    public enum FactorType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case call
+        case email
+        case push
+        case question
+        case signedNonce
+        case sms
+        case token
+        case tokenHardware
+        case tokenHotp
+        case tokenSoftwareTotp
+        case u2f
+        case web
+        case webauthn
+        case other(String)
+    }
+}
+
+extension Okta.UserFactorWeb {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case disabled

@@ -3,18 +3,18 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogStreamSelfLink: Hashable, Sendable, JSON.Coded {
+    public struct LogStreamActivateLink: Hashable, Sendable, JSON.Coded {
         public var href: String
-        public var method: Okta.LogStreamSelfLink.Method?
+        public var method: Okta.LogStreamActivateLink.Method?
 
-        public init(href: String, method: Okta.LogStreamSelfLink.Method? = nil) {
+        public init(href: String, method: Okta.LogStreamActivateLink.Method? = nil) {
             self.href = href
             self.method = method
         }
     }
 }
 
-extension Okta.LogStreamSelfLink.Method {
+extension Okta.LogStreamActivateLink.Method {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -35,7 +35,7 @@ extension Okta.LogStreamSelfLink.Method {
     }
 }
 
-extension Okta.LogStreamSelfLink {
+extension Okta.LogStreamActivateLink {
     public enum Method: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case get
         case post

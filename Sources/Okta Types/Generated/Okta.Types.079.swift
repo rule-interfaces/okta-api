@@ -9,20 +9,20 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProfileEnrollmentPolicyRule: Hashable, Sendable, JSON.Coded {
+    public struct OktaSignOnPolicyRule: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var name: String?
         public var priority: Int64?
-        public var status: Okta.ProfileEnrollmentPolicyRule.Status?
+        public var status: Okta.OktaSignOnPolicyRule.Status?
         public var system: Bool?
-        public var type: Okta.ProfileEnrollmentPolicyRule.TypeValue?
+        public var type: Okta.OktaSignOnPolicyRule.TypeValue?
         @Named("_links")
         public var links: Okta.PolicyLinks?
-        public var actions: Okta.ProfileEnrollmentPolicyRuleActions?
-        public var conditions: String?
+        public var actions: Okta.OktaSignOnPolicyRuleActions?
+        public var conditions: Okta.OktaSignOnPolicyRuleConditions?
 
         @inline(never)
         public init(
@@ -31,12 +31,12 @@ extension Okta {
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             name: String? = nil,
             priority: Int64? = nil,
-            status: Okta.ProfileEnrollmentPolicyRule.Status? = nil,
+            status: Okta.OktaSignOnPolicyRule.Status? = nil,
             system: Bool? = nil,
-            type: Okta.ProfileEnrollmentPolicyRule.TypeValue? = nil,
+            type: Okta.OktaSignOnPolicyRule.TypeValue? = nil,
             links: Okta.PolicyLinks? = nil,
-            actions: Okta.ProfileEnrollmentPolicyRuleActions? = nil,
-            conditions: String? = nil
+            actions: Okta.OktaSignOnPolicyRuleActions? = nil,
+            conditions: Okta.OktaSignOnPolicyRuleConditions? = nil
         ) {
             self.created = created
             self.id = id
@@ -53,7 +53,7 @@ extension Okta {
     }
 }
 
-extension Okta.ProfileEnrollmentPolicyRule.Status {
+extension Okta.OktaSignOnPolicyRule.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -74,7 +74,7 @@ extension Okta.ProfileEnrollmentPolicyRule.Status {
     }
 }
 
-extension Okta.ProfileEnrollmentPolicyRule.TypeValue {
+extension Okta.OktaSignOnPolicyRule.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -115,7 +115,7 @@ extension Okta.ProfileEnrollmentPolicyRule.TypeValue {
     }
 }
 
-extension Okta.ProfileEnrollmentPolicyRule {
+extension Okta.OktaSignOnPolicyRule {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case inactive
@@ -123,7 +123,7 @@ extension Okta.ProfileEnrollmentPolicyRule {
     }
 }
 
-extension Okta.ProfileEnrollmentPolicyRule {
+extension Okta.OktaSignOnPolicyRule {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case accessPolicy
         case deviceSignalCollection

@@ -8,24 +8,27 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Permission: Hashable, Sendable, JSON.Coded {
-        public var conditions: Okta.PermissionConditions?
+    public struct ResourceSet: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var description: String?
+        public var id: String?
         public var label: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("_links")
-        public var links: Okta.Permission.Links?
+        public var links: Okta.ResourceSet.Links?
 
         public init(
-            conditions: Okta.PermissionConditions? = nil,
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            description: String? = nil,
+            id: String? = nil,
             label: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            links: Okta.Permission.Links? = nil
+            links: Okta.ResourceSet.Links? = nil
         ) {
-            self.conditions = conditions
             self.created = created
+            self.description = description
+            self.id = id
             self.label = label
             self.lastUpdated = lastUpdated
             self.links = links
@@ -33,15 +36,17 @@ extension Okta {
     }
 }
 
-extension Okta.Permission {
+extension Okta.ResourceSet {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Links: Hashable, Sendable, JSON.Coded {
         public var `self`: Okta.HrefObjectSelfLink?
-        public var role: Okta.HrefObjectRoleLink?
+        public var resources: Okta.HrefObjectResourceSetResourcesLink?
+        public var bindings: Okta.HrefObjectBindingsLink?
 
-        public init(self _self: Okta.HrefObjectSelfLink? = nil, role: Okta.HrefObjectRoleLink? = nil) {
+        public init(self _self: Okta.HrefObjectSelfLink? = nil, resources: Okta.HrefObjectResourceSetResourcesLink? = nil, bindings: Okta.HrefObjectBindingsLink? = nil) {
             self.`self` = _self
-            self.role = role
+            self.resources = resources
+            self.bindings = bindings
         }
     }
 }

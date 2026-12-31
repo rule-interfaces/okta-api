@@ -3,23 +3,24 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OpenIdConnectApplicationSettingsRefreshToken: Hashable, Sendable, JSON.Coded {
-        public var rotationType: Okta.OpenIdConnectApplicationSettingsRefreshToken.RotationType
-        public var leeway: Int64?
+    public struct OpenIdConnectApplicationIdpInitiatedLogin: Hashable, Sendable, JSON.Coded {
+        public var mode: Okta.OpenIdConnectApplicationIdpInitiatedLogin.Mode
+        public var defaultScope: [String]?
 
-        public init(rotationType: Okta.OpenIdConnectApplicationSettingsRefreshToken.RotationType, leeway: Int64? = nil) {
-            self.rotationType = rotationType
-            self.leeway = leeway
+        public init(mode: Okta.OpenIdConnectApplicationIdpInitiatedLogin.Mode, defaultScope: [String]? = nil) {
+            self.mode = mode
+            self.defaultScope = defaultScope
         }
     }
 }
 
-extension Okta.OpenIdConnectApplicationSettingsRefreshToken.RotationType {
+extension Okta.OpenIdConnectApplicationIdpInitiatedLogin.Mode {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ROTATE": .rotate
-            case "STATIC": .`static`
+            case "DISABLED": .disabled
+            case "SPEC": .spec
+            case "OKTA": .okta
             default: .other(rawValue)
             }
     }
@@ -28,17 +29,19 @@ extension Okta.OpenIdConnectApplicationSettingsRefreshToken.RotationType {
 
     public var description: String {
         switch self {
-        case .rotate: "ROTATE"
-        case .`static`: "STATIC"
+        case .disabled: "DISABLED"
+        case .spec: "SPEC"
+        case .okta: "OKTA"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.OpenIdConnectApplicationSettingsRefreshToken {
-    public enum RotationType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case rotate
-        case `static`
+extension Okta.OpenIdConnectApplicationIdpInitiatedLogin {
+    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case disabled
+        case spec
+        case okta
         case other(String)
     }
 }

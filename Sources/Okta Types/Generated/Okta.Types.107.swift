@@ -1,17 +1,24 @@
+public import Coder
 import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Okta_Types_1
 public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserFactorSupported: Hashable, Sendable, JSON.Coded {
-        public var enrollment: Okta.UserFactorSupported.Enrollment?
+    public struct UserFactorCall: Hashable, Sendable, JSON.Coded {
+        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("factorType")
-        public var factorType: Okta.UserFactorSupported.FactorType?
-        public var provider: Okta.UserFactorSupported.Provider?
-        public var status: Okta.UserFactorSupported.Status?
+        public var factorType: Okta.UserFactorCall.FactorType?
+        public var id: String?
+        @Named("lastUpdated")
+        public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var profile: Okta.UserFactorCallProfile?
+        public var provider: String?
+        public var status: Okta.UserFactorCall.Status?
         @Named("vendorName")
         public var vendorName: String?
         @Named("_embedded")
@@ -21,16 +28,22 @@ extension Okta {
 
         @inline(never)
         public init(
-            enrollment: Okta.UserFactorSupported.Enrollment? = nil,
-            factorType: Okta.UserFactorSupported.FactorType? = nil,
-            provider: Okta.UserFactorSupported.Provider? = nil,
-            status: Okta.UserFactorSupported.Status? = nil,
+            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            factorType: Okta.UserFactorCall.FactorType? = nil,
+            id: String? = nil,
+            lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            profile: Okta.UserFactorCallProfile? = nil,
+            provider: String? = nil,
+            status: Okta.UserFactorCall.Status? = nil,
             vendorName: String? = nil,
             embedded: [String: JSON]? = nil,
             links: Okta.UserFactorLinks? = nil
         ) {
-            self.enrollment = enrollment
+            self.created = created
             self.factorType = factorType
+            self.id = id
+            self.lastUpdated = lastUpdated
+            self.profile = profile
             self.provider = provider
             self.status = status
             self.vendorName = vendorName
@@ -40,28 +53,7 @@ extension Okta {
     }
 }
 
-extension Okta.UserFactorSupported.Enrollment {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "OPTIONAL": .optional
-            case "REQUIRED": .required
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .optional: "OPTIONAL"
-        case .required: "REQUIRED"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.UserFactorSupported.FactorType {
+extension Okta.UserFactorCall.FactorType {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -104,40 +96,7 @@ extension Okta.UserFactorSupported.FactorType {
     }
 }
 
-extension Okta.UserFactorSupported.Provider {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "CUSTOM": .custom
-            case "DUO": .duo
-            case "FIDO": .fido
-            case "GOOGLE": .google
-            case "OKTA": .okta
-            case "RSA": .rsa
-            case "SYMANTEC": .symantec
-            case "YUBICO": .yubico
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .custom: "CUSTOM"
-        case .duo: "DUO"
-        case .fido: "FIDO"
-        case .google: "GOOGLE"
-        case .okta: "OKTA"
-        case .rsa: "RSA"
-        case .symantec: "SYMANTEC"
-        case .yubico: "YUBICO"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.UserFactorSupported.Status {
+extension Okta.UserFactorCall.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -168,15 +127,7 @@ extension Okta.UserFactorSupported.Status {
     }
 }
 
-extension Okta.UserFactorSupported {
-    public enum Enrollment: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case optional
-        case required
-        case other(String)
-    }
-}
-
-extension Okta.UserFactorSupported {
+extension Okta.UserFactorCall {
     public enum FactorType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case call
         case email
@@ -195,21 +146,7 @@ extension Okta.UserFactorSupported {
     }
 }
 
-extension Okta.UserFactorSupported {
-    public enum Provider: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case custom
-        case duo
-        case fido
-        case google
-        case okta
-        case rsa
-        case symantec
-        case yubico
-        case other(String)
-    }
-}
-
-extension Okta.UserFactorSupported {
+extension Okta.UserFactorCall {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case disabled

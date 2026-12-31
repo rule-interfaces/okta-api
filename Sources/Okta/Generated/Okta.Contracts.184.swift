@@ -1,18 +1,20 @@
 public import Okta_Calls_1
 import Okta_Contracts_5
-public import Okta_Types
+public import Okta_Types_1
 
 extension Okta.Path.Api.V1.UsersStep.Lifecycle {
-    public struct ResetFactors: Sendable {
+    public struct Reactivate: Sendable {
         package let contract: OktaContracts.API
         package let userId: String
     }
 }
 
 extension Okta.Path.Api.V1.UsersStep.Lifecycle {
-    public var resetFactors: Okta.Path.Api.V1.UsersStep.Lifecycle.ResetFactors { .init(contract: contract, userId: userId) }
+    public var reactivate: Okta.Path.Api.V1.UsersStep.Lifecycle.Reactivate { .init(contract: contract, userId: userId) }
 }
 
-extension Okta.Path.Api.V1.UsersStep.Lifecycle.ResetFactors {
-    public func callAsFunction() async throws(Okta.Failure) { try await self.contract.api.v1.users.lifecycle.resetFactors(userId: self.userId) }
+extension Okta.Path.Api.V1.UsersStep.Lifecycle.Reactivate {
+    public func callAsFunction(sendEmail: Bool? = nil) async throws(Okta.Failure) -> Okta.UserActivationToken {
+        try await self.contract.api.v1.users.lifecycle.reactivate(userId: self.userId, OktaContracts5.Api.V1.Users.Lifecycle.Reactivate.RequestValues.CallAsFunctionQuery(sendEmail: sendEmail))
+    }
 }

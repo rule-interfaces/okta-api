@@ -1,18 +1,12 @@
 public import Okta_Calls_1
-import Okta_Contracts_5
-public import Okta_Types
 
-extension Okta.Path.Api.V1.RealmAssignmentsStep.Lifecycle {
-    public struct Activate: Sendable {
+extension Okta.Path.Api.V1.RealmAssignmentsStep {
+    public struct Lifecycle: Sendable {
         package let contract: OktaContracts.API
         package let assignmentId: String
     }
 }
 
-extension Okta.Path.Api.V1.RealmAssignmentsStep.Lifecycle {
-    public var activate: Okta.Path.Api.V1.RealmAssignmentsStep.Lifecycle.Activate { .init(contract: contract, assignmentId: assignmentId) }
-}
-
-extension Okta.Path.Api.V1.RealmAssignmentsStep.Lifecycle.Activate {
-    public func callAsFunction() async throws(Okta.Failure) { try await self.contract.api.v1.realmAssignments.lifecycle.activate(assignmentId: self.assignmentId) }
+extension Okta.Path.Api.V1.RealmAssignmentsStep {
+    public var lifecycle: Okta.Path.Api.V1.RealmAssignmentsStep.Lifecycle { .init(contract: contract, assignmentId: assignmentId) }
 }

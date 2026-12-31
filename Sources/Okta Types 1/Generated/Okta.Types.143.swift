@@ -4,33 +4,100 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OSVersionConstraint: Hashable, Sendable, JSON.Coded {
-        @Named("majorVersionConstraint")
-        public var majorVersionConstraint: Okta.OSVersionConstraint.MajorVersionConstraint
-        @Named("dynamicVersionRequirement")
-        public var dynamicVersionRequirement: Okta.OSVersionConstraint.DynamicVersionRequirement?
-        public var minimum: String?
+    public struct DTCWindows: Hashable, Sendable, JSON.Coded {
+        @Named("antivirusEnabled")
+        public var antivirusEnabled: Bool?
+        @Named("browserVersion")
+        public var browserVersion: Okta.ChromeBrowserVersion?
+        @Named("builtInDnsClientEnabled")
+        public var builtInDnsClientEnabled: Bool?
+        @Named("chromeRemoteDesktopAppBlocked")
+        public var chromeRemoteDesktopAppBlocked: Bool?
+        @Named("crowdStrikeAgentId")
+        public var crowdStrikeAgentId: String?
+        @Named("crowdStrikeCustomerId")
+        public var crowdStrikeCustomerId: String?
+        @Named("deviceEnrollmentDomain")
+        public var deviceEnrollmentDomain: String?
+        @Named("diskEncrypted")
+        public var diskEncrypted: Bool?
+        @Named("keyTrustLevel")
+        public var keyTrustLevel: Okta.DTCWindows.KeyTrustLevel?
+        @Named("osFirewall")
+        public var osFirewall: Bool?
+        @Named("osVersion")
+        public var osVersion: Okta.OSVersionFourComponents?
+        @Named("passwordProtectionWarningTrigger")
+        public var passwordProtectionWarningTrigger: Okta.DTCWindows.PasswordProtectionWarningTrigger?
+        @Named("realtimeUrlCheckMode")
+        public var realtimeUrlCheckMode: Bool?
+        @Named("safeBrowsingProtectionLevel")
+        public var safeBrowsingProtectionLevel: Okta.DTCWindows.SafeBrowsingProtectionLevel?
+        @Named("screenLockSecured")
+        public var screenLockSecured: Bool?
+        @Named("secureBootEnabled")
+        public var secureBootEnabled: Bool?
+        @Named("siteIsolationEnabled")
+        public var siteIsolationEnabled: Bool?
+        @Named("thirdPartyBlockingEnabled")
+        public var thirdPartyBlockingEnabled: Bool?
+        @Named("windowsMachineDomain")
+        public var windowsMachineDomain: String?
+        @Named("windowsUserDomain")
+        public var windowsUserDomain: String?
 
         public init(
-            majorVersionConstraint: Okta.OSVersionConstraint.MajorVersionConstraint,
-            dynamicVersionRequirement: Okta.OSVersionConstraint.DynamicVersionRequirement? = nil,
-            minimum: String? = nil
+            antivirusEnabled: Bool? = nil,
+            browserVersion: Okta.ChromeBrowserVersion? = nil,
+            builtInDnsClientEnabled: Bool? = nil,
+            chromeRemoteDesktopAppBlocked: Bool? = nil,
+            crowdStrikeAgentId: String? = nil,
+            crowdStrikeCustomerId: String? = nil,
+            deviceEnrollmentDomain: String? = nil,
+            diskEncrypted: Bool? = nil,
+            keyTrustLevel: Okta.DTCWindows.KeyTrustLevel? = nil,
+            osFirewall: Bool? = nil,
+            osVersion: Okta.OSVersionFourComponents? = nil,
+            passwordProtectionWarningTrigger: Okta.DTCWindows.PasswordProtectionWarningTrigger? = nil,
+            realtimeUrlCheckMode: Bool? = nil,
+            safeBrowsingProtectionLevel: Okta.DTCWindows.SafeBrowsingProtectionLevel? = nil,
+            screenLockSecured: Bool? = nil,
+            secureBootEnabled: Bool? = nil,
+            siteIsolationEnabled: Bool? = nil,
+            thirdPartyBlockingEnabled: Bool? = nil,
+            windowsMachineDomain: String? = nil,
+            windowsUserDomain: String? = nil
         ) {
-            self.majorVersionConstraint = majorVersionConstraint
-            self.dynamicVersionRequirement = dynamicVersionRequirement
-            self.minimum = minimum
+            self.antivirusEnabled = antivirusEnabled
+            self.browserVersion = browserVersion
+            self.builtInDnsClientEnabled = builtInDnsClientEnabled
+            self.chromeRemoteDesktopAppBlocked = chromeRemoteDesktopAppBlocked
+            self.crowdStrikeAgentId = crowdStrikeAgentId
+            self.crowdStrikeCustomerId = crowdStrikeCustomerId
+            self.deviceEnrollmentDomain = deviceEnrollmentDomain
+            self.diskEncrypted = diskEncrypted
+            self.keyTrustLevel = keyTrustLevel
+            self.osFirewall = osFirewall
+            self.osVersion = osVersion
+            self.passwordProtectionWarningTrigger = passwordProtectionWarningTrigger
+            self.realtimeUrlCheckMode = realtimeUrlCheckMode
+            self.safeBrowsingProtectionLevel = safeBrowsingProtectionLevel
+            self.screenLockSecured = screenLockSecured
+            self.secureBootEnabled = secureBootEnabled
+            self.siteIsolationEnabled = siteIsolationEnabled
+            self.thirdPartyBlockingEnabled = thirdPartyBlockingEnabled
+            self.windowsMachineDomain = windowsMachineDomain
+            self.windowsUserDomain = windowsUserDomain
         }
     }
 }
 
-extension Okta.OSVersionConstraint.DynamicVersionRequirement.TypeValue {
+extension Okta.DTCWindows.KeyTrustLevel {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "MINIMUM": .minimum
-            case "EXACT": .exact
-            case "EXACT_ANY_SUPPORTED": .exactAnySupported
-            case "NOT_ALLOWED": .notAllowed
+            case "CHROME_BROWSER_HW_KEY": .chromeBrowserHwKey
+            case "CHROME_BROWSER_OS_KEY": .chromeBrowserOsKey
             default: .other(rawValue)
             }
     }
@@ -39,67 +106,81 @@ extension Okta.OSVersionConstraint.DynamicVersionRequirement.TypeValue {
 
     public var description: String {
         switch self {
-        case .minimum: "MINIMUM"
-        case .exact: "EXACT"
-        case .exactAnySupported: "EXACT_ANY_SUPPORTED"
-        case .notAllowed: "NOT_ALLOWED"
+        case .chromeBrowserHwKey: "CHROME_BROWSER_HW_KEY"
+        case .chromeBrowserOsKey: "CHROME_BROWSER_OS_KEY"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.OSVersionConstraint.DynamicVersionRequirement {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case minimum
-        case exact
-        case exactAnySupported
-        case notAllowed
+extension Okta.DTCWindows.PasswordProtectionWarningTrigger {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "PASSWORD_PROTECTION_OFF": .passwordProtectionOff
+            case "PASSWORD_REUSE": .passwordReuse
+            case "PHISHING_REUSE": .phishingReuse
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .passwordProtectionOff: "PASSWORD_PROTECTION_OFF"
+        case .passwordReuse: "PASSWORD_REUSE"
+        case .phishingReuse: "PHISHING_REUSE"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.DTCWindows.SafeBrowsingProtectionLevel {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ENHANCED_PROTECTION": .enhancedProtection
+            case "NO_SAFE_BROWSING": .noSafeBrowsing
+            case "STANDARD_PROTECTION": .standardProtection
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .enhancedProtection: "ENHANCED_PROTECTION"
+        case .noSafeBrowsing: "NO_SAFE_BROWSING"
+        case .standardProtection: "STANDARD_PROTECTION"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.DTCWindows {
+    public enum KeyTrustLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case chromeBrowserHwKey
+        case chromeBrowserOsKey
         case other(String)
     }
 }
 
-extension Okta.OSVersionConstraint.MajorVersionConstraint {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "WINDOWS_11": .windows11
-            case "WINDOWS_10": .windows10
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .windows11: "WINDOWS_11"
-        case .windows10: "WINDOWS_10"
-        case .other(let value): value
-        }
+extension Okta.DTCWindows {
+    public enum PasswordProtectionWarningTrigger: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case passwordProtectionOff
+        case passwordReuse
+        case phishingReuse
+        case other(String)
     }
 }
 
-extension Okta.OSVersionConstraint {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct DynamicVersionRequirement: Hashable, Sendable, JSON.Coded {
-        public var type: Okta.OSVersionConstraint.DynamicVersionRequirement.TypeValue?
-        @Named("distanceFromLatestMajor")
-        public var distanceFromLatestMajor: Int64?
-        @Named("latestSecurityPatch")
-        public var latestSecurityPatch: Bool?
-
-        public init(type: Okta.OSVersionConstraint.DynamicVersionRequirement.TypeValue? = nil, distanceFromLatestMajor: Int64? = nil, latestSecurityPatch: Bool? = nil) {
-            self.type = type
-            self.distanceFromLatestMajor = distanceFromLatestMajor
-            self.latestSecurityPatch = latestSecurityPatch
-        }
-    }
-}
-
-extension Okta.OSVersionConstraint {
-    public enum MajorVersionConstraint: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case windows11
-        case windows10
+extension Okta.DTCWindows {
+    public enum SafeBrowsingProtectionLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case enhancedProtection
+        case noSafeBrowsing
+        case standardProtection
         case other(String)
     }
 }

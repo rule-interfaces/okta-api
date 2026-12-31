@@ -1,20 +1,26 @@
 public import Okta_Calls_1
-import Okta_Contracts_5
-public import Okta_Types
+public import Okta_Contracts_5
 
 extension Okta.Path.Api.V1.UsersStep {
-    public struct Sessions: Sendable {
+    public struct Roles: Sendable {
         package let contract: OktaContracts.API
         package let userId: String
     }
 }
 
 extension Okta.Path.Api.V1.UsersStep {
-    public var sessions: Okta.Path.Api.V1.UsersStep.Sessions { .init(contract: contract, userId: userId) }
+    public var roles: Okta.Path.Api.V1.UsersStep.Roles { .init(contract: contract, userId: userId) }
 }
 
-extension Okta.Path.Api.V1.UsersStep.Sessions {
-    public func delete(oauthTokens: Bool? = nil, forgetDevices: Bool? = nil) async throws(Okta.Failure) {
-        try await self.contract.api.v1.users.sessions.delete(userId: self.userId, OktaContracts5.Api.V1.Users.Sessions.Request.DeleteQuery(oauthTokens: oauthTokens, forgetDevices: forgetDevices))
+extension Okta.Path.Api.V1.UsersStep.Roles {
+    public func list(expand: String? = nil) async throws(Okta.Failure) -> [OktaContracts5.Api.V1.Users.Roles.Reply.List] {
+        try await self.contract.api.v1.users.roles.list(userId: self.userId, OktaContracts5.Api.V1.Users.Roles.Request.ListQuery(expand: expand))
+    }
+
+    public func create(
+        _ query: OktaContracts5.Api.V1.Users.Roles.Request.CreateQuery,
+        _ request: OktaContracts5.Api.V1.Users.Roles.Request.CreateBody
+    ) async throws(Okta.Failure) -> OktaContracts5.Api.V1.Users.Roles.Reply.Create {
+        try await self.contract.api.v1.users.roles.create(userId: self.userId, query, request)
     }
 }

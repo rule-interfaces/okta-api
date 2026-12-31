@@ -9,20 +9,20 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DeviceSignalCollectionPolicyRule: Hashable, Sendable, JSON.Coded {
+    public struct IdentityClaimSourcingPolicyRule: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var name: String?
         public var priority: Int64?
-        public var status: Okta.DeviceSignalCollectionPolicyRule.Status?
+        public var status: Okta.IdentityClaimSourcingPolicyRule.Status?
         public var system: Bool?
-        public var type: Okta.DeviceSignalCollectionPolicyRule.TypeValue?
+        public var type: Okta.IdentityClaimSourcingPolicyRule.TypeValue?
         @Named("_links")
         public var links: Okta.PolicyLinks?
-        public var actions: Okta.DeviceSignalCollectionPolicyRuleActions?
-        public var conditions: Okta.DeviceSignalCollectionPolicyRuleConditions?
+        public var actions: Okta.IdentityClaimSourcingPolicyRuleAction?
+        public var conditions: String?
 
         public init(
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
@@ -30,12 +30,12 @@ extension Okta {
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             name: String? = nil,
             priority: Int64? = nil,
-            status: Okta.DeviceSignalCollectionPolicyRule.Status? = nil,
+            status: Okta.IdentityClaimSourcingPolicyRule.Status? = nil,
             system: Bool? = nil,
-            type: Okta.DeviceSignalCollectionPolicyRule.TypeValue? = nil,
+            type: Okta.IdentityClaimSourcingPolicyRule.TypeValue? = nil,
             links: Okta.PolicyLinks? = nil,
-            actions: Okta.DeviceSignalCollectionPolicyRuleActions? = nil,
-            conditions: Okta.DeviceSignalCollectionPolicyRuleConditions? = nil
+            actions: Okta.IdentityClaimSourcingPolicyRuleAction? = nil,
+            conditions: String? = nil
         ) {
             self.created = created
             self.id = id
@@ -52,7 +52,7 @@ extension Okta {
     }
 }
 
-extension Okta.DeviceSignalCollectionPolicyRule.Status {
+extension Okta.IdentityClaimSourcingPolicyRule.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -73,7 +73,7 @@ extension Okta.DeviceSignalCollectionPolicyRule.Status {
     }
 }
 
-extension Okta.DeviceSignalCollectionPolicyRule.TypeValue {
+extension Okta.IdentityClaimSourcingPolicyRule.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -114,7 +114,7 @@ extension Okta.DeviceSignalCollectionPolicyRule.TypeValue {
     }
 }
 
-extension Okta.DeviceSignalCollectionPolicyRule {
+extension Okta.IdentityClaimSourcingPolicyRule {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case inactive
@@ -122,7 +122,7 @@ extension Okta.DeviceSignalCollectionPolicyRule {
     }
 }
 
-extension Okta.DeviceSignalCollectionPolicyRule {
+extension Okta.IdentityClaimSourcingPolicyRule {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case accessPolicy
         case deviceSignalCollection

@@ -9,7 +9,7 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DeviceList: Hashable, Sendable, JSON.Coded {
+    public struct DeviceWithProviders: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var id: String?
         @Named("lastUpdated")
@@ -23,11 +23,10 @@ extension Okta {
         public var resourceId: String?
         @Named("resourceType")
         public var resourceType: String?
-        public var status: Okta.DeviceList.Status?
+        public var status: Okta.DeviceWithProviders.Status?
         @Named("_links")
         public var links: Okta.LinksSelfAndFullUsersLifecycle?
-        @Named("_embedded")
-        public var embedded: Okta.DeviceList.Embedded?
+        public var providers: [Okta.DeviceProvider]?
 
         @inline(never)
         public init(
@@ -39,9 +38,9 @@ extension Okta {
             resourceDisplayName: Okta.DeviceDisplayName? = nil,
             resourceId: String? = nil,
             resourceType: String? = nil,
-            status: Okta.DeviceList.Status? = nil,
+            status: Okta.DeviceWithProviders.Status? = nil,
             links: Okta.LinksSelfAndFullUsersLifecycle? = nil,
-            embedded: Okta.DeviceList.Embedded? = nil
+            providers: [Okta.DeviceProvider]? = nil
         ) {
             self.created = created
             self.id = id
@@ -53,12 +52,12 @@ extension Okta {
             self.resourceType = resourceType
             self.status = status
             self.links = links
-            self.embedded = embedded
+            self.providers = providers
         }
     }
 }
 
-extension Okta.DeviceList.Status {
+extension Okta.DeviceWithProviders.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -83,23 +82,12 @@ extension Okta.DeviceList.Status {
     }
 }
 
-extension Okta.DeviceList {
+extension Okta.DeviceWithProviders {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case deactivated
         case suspended
         case unsuspended
         case other(String)
-    }
-}
-
-extension Okta.DeviceList {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Embedded: Hashable, Sendable, JSON.Coded {
-        public var users: [Okta.DeviceUser]?
-
-        public init(users: [Okta.DeviceUser]? = nil) {
-            self.users = users
-        }
     }
 }

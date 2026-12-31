@@ -3,27 +3,23 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OidcRequestSignatureAlgorithm: Hashable, Sendable, JSON.Coded {
-        public var algorithm: Okta.OidcRequestSignatureAlgorithm.Algorithm?
-        public var scope: Okta.OidcRequestSignatureAlgorithm.Scope?
+    public struct SamlRequestSignatureAlgorithm: Hashable, Sendable, JSON.Coded {
+        public var algorithm: Okta.SamlRequestSignatureAlgorithm.Algorithm?
+        public var scope: Okta.SamlRequestSignatureAlgorithm.Scope?
 
-        public init(algorithm: Okta.OidcRequestSignatureAlgorithm.Algorithm? = nil, scope: Okta.OidcRequestSignatureAlgorithm.Scope? = nil) {
+        public init(algorithm: Okta.SamlRequestSignatureAlgorithm.Algorithm? = nil, scope: Okta.SamlRequestSignatureAlgorithm.Scope? = nil) {
             self.algorithm = algorithm
             self.scope = scope
         }
     }
 }
 
-extension Okta.OidcRequestSignatureAlgorithm.Algorithm {
+extension Okta.SamlRequestSignatureAlgorithm.Algorithm {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "HS256": .hs256
-            case "HS384": .hs384
-            case "HS512": .hs512
-            case "RS256": .rs256
-            case "RS384": .rs384
-            case "RS512": .rs512
+            case "SHA-1": .sha1
+            case "SHA-256": .sha256
             default: .other(rawValue)
             }
     }
@@ -32,18 +28,14 @@ extension Okta.OidcRequestSignatureAlgorithm.Algorithm {
 
     public var description: String {
         switch self {
-        case .hs256: "HS256"
-        case .hs384: "HS384"
-        case .hs512: "HS512"
-        case .rs256: "RS256"
-        case .rs384: "RS384"
-        case .rs512: "RS512"
+        case .sha1: "SHA-1"
+        case .sha256: "SHA-256"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.OidcRequestSignatureAlgorithm.Scope {
+extension Okta.SamlRequestSignatureAlgorithm.Scope {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -64,19 +56,15 @@ extension Okta.OidcRequestSignatureAlgorithm.Scope {
     }
 }
 
-extension Okta.OidcRequestSignatureAlgorithm {
+extension Okta.SamlRequestSignatureAlgorithm {
     public enum Algorithm: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case hs256
-        case hs384
-        case hs512
-        case rs256
-        case rs384
-        case rs512
+        case sha1
+        case sha256
         case other(String)
     }
 }
 
-extension Okta.OidcRequestSignatureAlgorithm {
+extension Okta.SamlRequestSignatureAlgorithm {
     public enum Scope: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case none
         case request

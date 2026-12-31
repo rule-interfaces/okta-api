@@ -3,13 +3,13 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserSchemaAttributePermission: Hashable, Sendable, JSON.Coded {
-        public var action: String?
-        public var principal: String?
+    public struct LogGeolocation: Hashable, Sendable, JSON.Coded {
+        public var lat: Double?
+        public var lon: Double?
 
-        public init(action: String? = nil, principal: String? = nil) {
-            self.action = action
-            self.principal = principal
+        public init(lat: Double? = nil, lon: Double? = nil) {
+            self.lat = lat
+            self.lon = lon
         }
     }
 }

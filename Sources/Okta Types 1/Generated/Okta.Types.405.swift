@@ -1,42 +1,17 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PasswordPolicyRecoveryFactorSettings: Hashable, Sendable, JSON.Coded {
-        public var status: Okta.PasswordPolicyRecoveryFactorSettings.Status?
+    public struct BySkipCountAuthenticatorGracePeriod: Hashable, Sendable, JSON.Coded {
+        public var type: String?
+        @Named("skipCount")
+        public var skipCount: Int64?
 
-        public init(status: Okta.PasswordPolicyRecoveryFactorSettings.Status? = nil) {
-            self.status = status
+        public init(type: String? = nil, skipCount: Int64? = nil) {
+            self.type = type
+            self.skipCount = skipCount
         }
-    }
-}
-
-extension Okta.PasswordPolicyRecoveryFactorSettings.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "ACTIVE": .active
-            case "INACTIVE": .inactive
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .active: "ACTIVE"
-        case .inactive: "INACTIVE"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.PasswordPolicyRecoveryFactorSettings {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case active
-        case inactive
-        case other(String)
     }
 }

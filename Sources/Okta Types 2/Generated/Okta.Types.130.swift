@@ -5,20 +5,22 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserRiskLevelNone: Hashable, Sendable, JSON.Coded {
+    public struct UserRiskLevelExists: Hashable, Sendable, JSON.Coded {
         @Named("riskLevel")
-        public var riskLevel: Okta.UserRiskLevelNone.RiskLevel?
+        public var riskLevel: Okta.UserRiskLevelExists.RiskLevel?
         @Named("_links")
-        public var links: Okta.UserRiskLevelNone.Links?
+        public var links: Okta.UserRiskLevelExists.Links?
+        public var reason: String?
 
-        public init(riskLevel: Okta.UserRiskLevelNone.RiskLevel? = nil, links: Okta.UserRiskLevelNone.Links? = nil) {
+        public init(riskLevel: Okta.UserRiskLevelExists.RiskLevel? = nil, links: Okta.UserRiskLevelExists.Links? = nil, reason: String? = nil) {
             self.riskLevel = riskLevel
             self.links = links
+            self.reason = reason
         }
     }
 }
 
-extension Okta.UserRiskLevelNone.RiskLevel {
+extension Okta.UserRiskLevelExists.RiskLevel {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -43,7 +45,7 @@ extension Okta.UserRiskLevelNone.RiskLevel {
     }
 }
 
-extension Okta.UserRiskLevelNone {
+extension Okta.UserRiskLevelExists {
     public enum RiskLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case high
         case low
@@ -53,7 +55,7 @@ extension Okta.UserRiskLevelNone {
     }
 }
 
-extension Okta.UserRiskLevelNone {
+extension Okta.UserRiskLevelExists {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Links: Hashable, Sendable, JSON.Coded {
         public var `self`: Okta.HrefObjectSelfLink?

@@ -9,16 +9,16 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserFactorPush: Hashable, Sendable, JSON.Coded {
+    public struct UserFactorTokenSoftwareTOTP: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("factorType")
-        public var factorType: Okta.UserFactorPush.FactorType?
+        public var factorType: Okta.UserFactorTokenSoftwareTOTP.FactorType?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var profile: Okta.UserFactorPushProfile?
-        public var provider: String?
-        public var status: Okta.UserFactorPush.Status?
+        public var profile: Okta.UserFactorTokenProfile?
+        public var provider: Okta.UserFactorTokenSoftwareTOTP.Provider?
+        public var status: Okta.UserFactorTokenSoftwareTOTP.Status?
         @Named("vendorName")
         public var vendorName: String?
         @Named("_embedded")
@@ -29,12 +29,12 @@ extension Okta {
         @inline(never)
         public init(
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            factorType: Okta.UserFactorPush.FactorType? = nil,
+            factorType: Okta.UserFactorTokenSoftwareTOTP.FactorType? = nil,
             id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            profile: Okta.UserFactorPushProfile? = nil,
-            provider: String? = nil,
-            status: Okta.UserFactorPush.Status? = nil,
+            profile: Okta.UserFactorTokenProfile? = nil,
+            provider: Okta.UserFactorTokenSoftwareTOTP.Provider? = nil,
+            status: Okta.UserFactorTokenSoftwareTOTP.Status? = nil,
             vendorName: String? = nil,
             embedded: [String: JSON]? = nil,
             links: Okta.UserFactorLinks? = nil
@@ -53,7 +53,7 @@ extension Okta {
     }
 }
 
-extension Okta.UserFactorPush.FactorType {
+extension Okta.UserFactorTokenSoftwareTOTP.FactorType {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -96,7 +96,28 @@ extension Okta.UserFactorPush.FactorType {
     }
 }
 
-extension Okta.UserFactorPush.Status {
+extension Okta.UserFactorTokenSoftwareTOTP.Provider {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "OKTA": .okta
+            case "GOOGLE": .google
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .okta: "OKTA"
+        case .google: "GOOGLE"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.UserFactorTokenSoftwareTOTP.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -127,7 +148,7 @@ extension Okta.UserFactorPush.Status {
     }
 }
 
-extension Okta.UserFactorPush {
+extension Okta.UserFactorTokenSoftwareTOTP {
     public enum FactorType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case call
         case email
@@ -146,7 +167,15 @@ extension Okta.UserFactorPush {
     }
 }
 
-extension Okta.UserFactorPush {
+extension Okta.UserFactorTokenSoftwareTOTP {
+    public enum Provider: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case okta
+        case google
+        case other(String)
+    }
+}
+
+extension Okta.UserFactorTokenSoftwareTOTP {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case disabled

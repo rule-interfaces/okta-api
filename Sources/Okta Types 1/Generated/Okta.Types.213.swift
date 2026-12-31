@@ -3,16 +3,16 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OktaSignOnPolicyConditions: Hashable, Sendable, JSON.Coded {
-        public var people: Okta.OktaSignOnPolicyConditions.People?
+    public struct AuthenticatorEnrollmentPolicyConditions: Hashable, Sendable, JSON.Coded {
+        public var people: Okta.AuthenticatorEnrollmentPolicyConditions.People?
 
-        public init(people: Okta.OktaSignOnPolicyConditions.People? = nil) {
+        public init(people: Okta.AuthenticatorEnrollmentPolicyConditions.People? = nil) {
             self.people = people
         }
     }
 }
 
-extension Okta.OktaSignOnPolicyConditions.People {
+extension Okta.AuthenticatorEnrollmentPolicyConditions.People {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Groups: Hashable, Sendable, JSON.Coded {
         public var include: [String]?
@@ -23,12 +23,12 @@ extension Okta.OktaSignOnPolicyConditions.People {
     }
 }
 
-extension Okta.OktaSignOnPolicyConditions {
+extension Okta.AuthenticatorEnrollmentPolicyConditions {
     @Coded(keys: .snake, nulls: .omitted)
     public struct People: Hashable, Sendable, JSON.Coded {
-        public var groups: Okta.OktaSignOnPolicyConditions.People.Groups?
+        public var groups: Okta.AuthenticatorEnrollmentPolicyConditions.People.Groups?
 
-        public init(groups: Okta.OktaSignOnPolicyConditions.People.Groups? = nil) {
+        public init(groups: Okta.AuthenticatorEnrollmentPolicyConditions.People.Groups? = nil) {
             self.groups = groups
         }
     }

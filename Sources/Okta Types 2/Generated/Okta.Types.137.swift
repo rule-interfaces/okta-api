@@ -5,46 +5,55 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProvisioningConnectionResponseProfile: Hashable, Sendable, JSON.Coded {
-        @Named("authScheme")
-        public var authScheme: Okta.ProvisioningConnectionResponseProfile.AuthScheme
-        public var signing: Okta.Org2OrgProvisioningOAuthSigningSettings?
+    public struct APIServiceIntegrationInstance: Hashable, Sendable, JSON.Coded {
+        @Named("configGuideUrl")
+        public var configGuideUrl: String?
+        @Named("createdAt")
+        public var createdAt: String?
+        @Named("createdBy")
+        public var createdBy: String?
+        @Named("grantedScopes")
+        public var grantedScopes: [String]?
+        public var id: String?
+        public var name: String?
+        public var properties: [String: Okta.APIServiceIntegrationInstance.Properties]?
+        public var type: String?
+        @Named("_links")
+        public var links: Okta.APIServiceIntegrationLinks?
 
-        public init(authScheme: Okta.ProvisioningConnectionResponseProfile.AuthScheme, signing: Okta.Org2OrgProvisioningOAuthSigningSettings? = nil) {
-            self.authScheme = authScheme
-            self.signing = signing
+        public init(
+            configGuideUrl: String? = nil,
+            createdAt: String? = nil,
+            createdBy: String? = nil,
+            grantedScopes: [String]? = nil,
+            id: String? = nil,
+            name: String? = nil,
+            properties: [String: Okta.APIServiceIntegrationInstance.Properties]? = nil,
+            type: String? = nil,
+            links: Okta.APIServiceIntegrationLinks? = nil
+        ) {
+            self.configGuideUrl = configGuideUrl
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.grantedScopes = grantedScopes
+            self.id = id
+            self.name = name
+            self.properties = properties
+            self.type = type
+            self.links = links
         }
     }
 }
 
-extension Okta.ProvisioningConnectionResponseProfile.AuthScheme {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "OAUTH2": .oauth2
-            case "TOKEN": .token
-            case "UNKNOWN": .unknown
-            default: .other(rawValue)
-            }
-    }
+extension Okta.APIServiceIntegrationInstance {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Properties: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        public var value: String?
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .oauth2: "OAUTH2"
-        case .token: "TOKEN"
-        case .unknown: "UNKNOWN"
-        case .other(let value): value
+        public init(name: String? = nil, value: String? = nil) {
+            self.name = name
+            self.value = value
         }
-    }
-}
-
-extension Okta.ProvisioningConnectionResponseProfile {
-    public enum AuthScheme: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case oauth2
-        case token
-        case unknown
-        case other(String)
     }
 }

@@ -1,22 +1,18 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PasswordPolicyConditions: Hashable, Sendable, JSON.Coded {
-        @Named("authProvider")
-        public var authProvider: Okta.PasswordPolicyAuthenticationProviderCondition?
-        public var people: Okta.PasswordPolicyConditions.People?
+    public struct OktaSignOnPolicyConditions: Hashable, Sendable, JSON.Coded {
+        public var people: Okta.OktaSignOnPolicyConditions.People?
 
-        public init(authProvider: Okta.PasswordPolicyAuthenticationProviderCondition? = nil, people: Okta.PasswordPolicyConditions.People? = nil) {
-            self.authProvider = authProvider
+        public init(people: Okta.OktaSignOnPolicyConditions.People? = nil) {
             self.people = people
         }
     }
 }
 
-extension Okta.PasswordPolicyConditions.People {
+extension Okta.OktaSignOnPolicyConditions.People {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Groups: Hashable, Sendable, JSON.Coded {
         public var include: [String]?
@@ -27,12 +23,12 @@ extension Okta.PasswordPolicyConditions.People {
     }
 }
 
-extension Okta.PasswordPolicyConditions {
+extension Okta.OktaSignOnPolicyConditions {
     @Coded(keys: .snake, nulls: .omitted)
     public struct People: Hashable, Sendable, JSON.Coded {
-        public var groups: Okta.PasswordPolicyConditions.People.Groups?
+        public var groups: Okta.OktaSignOnPolicyConditions.People.Groups?
 
-        public init(groups: Okta.PasswordPolicyConditions.People.Groups? = nil) {
+        public init(groups: Okta.OktaSignOnPolicyConditions.People.Groups? = nil) {
             self.groups = groups
         }
     }

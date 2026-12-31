@@ -4,24 +4,14 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RateLimitWarningThresholdResponse: Hashable, Sendable, JSON.Coded {
-        @Named("warningThreshold")
-        public var warningThreshold: Int64?
+    public struct Conditions: Hashable, Sendable, JSON.Coded {
+        public var expression: Okta.Expression?
+        @Named("profileSourceId")
+        public var profileSourceId: String?
 
-        public init(warningThreshold: Int64? = nil) {
-            self.warningThreshold = warningThreshold
-        }
-    }
-}
-
-extension Okta {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Actions: Hashable, Sendable, JSON.Coded {
-        @Named("assignUserToRealm")
-        public var assignUserToRealm: Okta.AssignUserToRealm?
-
-        public init(assignUserToRealm: Okta.AssignUserToRealm? = nil) {
-            self.assignUserToRealm = assignUserToRealm
+        public init(expression: Okta.Expression? = nil, profileSourceId: String? = nil) {
+            self.expression = expression
+            self.profileSourceId = profileSourceId
         }
     }
 }

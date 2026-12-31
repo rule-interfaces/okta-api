@@ -1,62 +1,50 @@
-public import Coder
 import Coder_Macros
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AuthenticatorEnrollment: Hashable, Sendable, JSON.Coded {
-        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct CustomTelephonyProviderCredentialResponse: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
         public var id: String?
-        public var key: String?
-        @Named("lastUpdated")
-        public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var name: String?
-        public var profile: Okta.AuthenticatorProfile?
-        public var status: String?
-        public var type: Okta.AuthenticatorEnrollment.TypeValue?
-        @Named("_links")
-        public var links: Okta.AuthenticatorEnrollmentLinks?
+        @Named("isPrimaryProvider")
+        public var isPrimaryProvider: Bool?
+        @Named("providerCapability")
+        public var providerCapability: String?
+        @Named("providerName")
+        public var providerName: Okta.CustomTelephonyProviderCredentialResponse.ProviderName?
+        @Named("providerSettings")
+        public var providerSettings: Okta.CustomTelephonyProviderSettings?
+        @Named("providerSid")
+        public var providerSid: String?
 
         public init(
-            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            enabled: Bool? = nil,
             id: String? = nil,
-            key: String? = nil,
-            lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            name: String? = nil,
-            profile: Okta.AuthenticatorProfile? = nil,
-            status: String? = nil,
-            type: Okta.AuthenticatorEnrollment.TypeValue? = nil,
-            links: Okta.AuthenticatorEnrollmentLinks? = nil
+            isPrimaryProvider: Bool? = nil,
+            providerCapability: String? = nil,
+            providerName: Okta.CustomTelephonyProviderCredentialResponse.ProviderName? = nil,
+            providerSettings: Okta.CustomTelephonyProviderSettings? = nil,
+            providerSid: String? = nil
         ) {
-            self.created = created
+            self.enabled = enabled
             self.id = id
-            self.key = key
-            self.lastUpdated = lastUpdated
-            self.name = name
-            self.profile = profile
-            self.status = status
-            self.type = type
-            self.links = links
+            self.isPrimaryProvider = isPrimaryProvider
+            self.providerCapability = providerCapability
+            self.providerName = providerName
+            self.providerSettings = providerSettings
+            self.providerSid = providerSid
         }
     }
 }
 
-extension Okta.AuthenticatorEnrollment.TypeValue {
+extension Okta.CustomTelephonyProviderCredentialResponse.ProviderName {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "app": .app
-            case "email": .email
-            case "federated": .federated
-            case "password": .password
-            case "phone": .phone
-            case "security_key": .securityKey
-            case "security_question": .securityQuestion
-            case "tac": .tac
+            case "TWILIO": .twilio
+            case "TELESIGN": .telesign
             default: .other(rawValue)
             }
     }
@@ -65,29 +53,17 @@ extension Okta.AuthenticatorEnrollment.TypeValue {
 
     public var description: String {
         switch self {
-        case .app: "app"
-        case .email: "email"
-        case .federated: "federated"
-        case .password: "password"
-        case .phone: "phone"
-        case .securityKey: "security_key"
-        case .securityQuestion: "security_question"
-        case .tac: "tac"
+        case .twilio: "TWILIO"
+        case .telesign: "TELESIGN"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.AuthenticatorEnrollment {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case app
-        case email
-        case federated
-        case password
-        case phone
-        case securityKey
-        case securityQuestion
-        case tac
+extension Okta.CustomTelephonyProviderCredentialResponse {
+    public enum ProviderName: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case twilio
+        case telesign
         case other(String)
     }
 }

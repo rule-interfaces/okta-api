@@ -9,20 +9,20 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OktaSignOnPolicyRule: Hashable, Sendable, JSON.Coded {
+    public struct IdpDiscoveryPolicyRule: Hashable, Sendable, JSON.Coded {
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var name: String?
         public var priority: Int64?
-        public var status: Okta.OktaSignOnPolicyRule.Status?
+        public var status: Okta.IdpDiscoveryPolicyRule.Status?
         public var system: Bool?
-        public var type: Okta.OktaSignOnPolicyRule.TypeValue?
+        public var type: Okta.IdpDiscoveryPolicyRule.TypeValue?
         @Named("_links")
         public var links: Okta.PolicyLinks?
-        public var actions: Okta.OktaSignOnPolicyRuleActions?
-        public var conditions: Okta.OktaSignOnPolicyRuleConditions?
+        public var actions: Okta.IdpPolicyRuleAction?
+        public var conditions: Okta.IdpDiscoveryPolicyRuleCondition?
 
         @inline(never)
         public init(
@@ -31,12 +31,12 @@ extension Okta {
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             name: String? = nil,
             priority: Int64? = nil,
-            status: Okta.OktaSignOnPolicyRule.Status? = nil,
+            status: Okta.IdpDiscoveryPolicyRule.Status? = nil,
             system: Bool? = nil,
-            type: Okta.OktaSignOnPolicyRule.TypeValue? = nil,
+            type: Okta.IdpDiscoveryPolicyRule.TypeValue? = nil,
             links: Okta.PolicyLinks? = nil,
-            actions: Okta.OktaSignOnPolicyRuleActions? = nil,
-            conditions: Okta.OktaSignOnPolicyRuleConditions? = nil
+            actions: Okta.IdpPolicyRuleAction? = nil,
+            conditions: Okta.IdpDiscoveryPolicyRuleCondition? = nil
         ) {
             self.created = created
             self.id = id
@@ -53,7 +53,7 @@ extension Okta {
     }
 }
 
-extension Okta.OktaSignOnPolicyRule.Status {
+extension Okta.IdpDiscoveryPolicyRule.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -74,7 +74,7 @@ extension Okta.OktaSignOnPolicyRule.Status {
     }
 }
 
-extension Okta.OktaSignOnPolicyRule.TypeValue {
+extension Okta.IdpDiscoveryPolicyRule.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -115,7 +115,7 @@ extension Okta.OktaSignOnPolicyRule.TypeValue {
     }
 }
 
-extension Okta.OktaSignOnPolicyRule {
+extension Okta.IdpDiscoveryPolicyRule {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case inactive
@@ -123,7 +123,7 @@ extension Okta.OktaSignOnPolicyRule {
     }
 }
 
-extension Okta.OktaSignOnPolicyRule {
+extension Okta.IdpDiscoveryPolicyRule {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case accessPolicy
         case deviceSignalCollection

@@ -4,14 +4,15 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BasicApplicationSettingsApplication: Hashable, Sendable, JSON.Coded {
-        @Named("authURL")
-        public var authUrl: String
-        public var url: String
+    public struct AutoLoginApplicationSettingsSignOn: Hashable, Sendable, JSON.Coded {
+        @Named("loginUrl")
+        public var loginUrl: String
+        @Named("redirectUrl")
+        public var redirectUrl: String?
 
-        public init(authUrl: String, url: String) {
-            self.authUrl = authUrl
-            self.url = url
+        public init(loginUrl: String, redirectUrl: String? = nil) {
+            self.loginUrl = loginUrl
+            self.redirectUrl = redirectUrl
         }
     }
 }

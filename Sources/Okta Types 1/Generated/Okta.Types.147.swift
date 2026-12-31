@@ -4,7 +4,9 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DTCMacOS: Hashable, Sendable, JSON.Coded {
+    public struct DTCChromeOS: Hashable, Sendable, JSON.Coded {
+        @Named("allowScreenLock")
+        public var allowScreenLock: Bool?
         @Named("browserVersion")
         public var browserVersion: Okta.ChromeBrowserVersion?
         @Named("builtInDnsClientEnabled")
@@ -16,43 +18,49 @@ extension Okta {
         @Named("diskEncrypted")
         public var diskEncrypted: Bool?
         @Named("keyTrustLevel")
-        public var keyTrustLevel: Okta.DTCMacOS.KeyTrustLevel?
+        public var keyTrustLevel: Okta.DTCChromeOS.KeyTrustLevel?
+        @Named("managedDevice")
+        public var managedDevice: Bool?
         @Named("osFirewall")
         public var osFirewall: Bool?
         @Named("osVersion")
-        public var osVersion: Okta.OSVersionThreeComponents?
+        public var osVersion: Okta.OSVersionFourComponents?
         @Named("passwordProtectionWarningTrigger")
-        public var passwordProtectionWarningTrigger: Okta.DTCMacOS.PasswordProtectionWarningTrigger?
+        public var passwordProtectionWarningTrigger: Okta.DTCChromeOS.PasswordProtectionWarningTrigger?
         @Named("realtimeUrlCheckMode")
         public var realtimeUrlCheckMode: Bool?
         @Named("safeBrowsingProtectionLevel")
-        public var safeBrowsingProtectionLevel: Okta.DTCMacOS.SafeBrowsingProtectionLevel?
+        public var safeBrowsingProtectionLevel: Okta.DTCChromeOS.SafeBrowsingProtectionLevel?
         @Named("screenLockSecured")
         public var screenLockSecured: Bool?
         @Named("siteIsolationEnabled")
         public var siteIsolationEnabled: Bool?
 
         public init(
+            allowScreenLock: Bool? = nil,
             browserVersion: Okta.ChromeBrowserVersion? = nil,
             builtInDnsClientEnabled: Bool? = nil,
             chromeRemoteDesktopAppBlocked: Bool? = nil,
             deviceEnrollmentDomain: String? = nil,
             diskEncrypted: Bool? = nil,
-            keyTrustLevel: Okta.DTCMacOS.KeyTrustLevel? = nil,
+            keyTrustLevel: Okta.DTCChromeOS.KeyTrustLevel? = nil,
+            managedDevice: Bool? = nil,
             osFirewall: Bool? = nil,
-            osVersion: Okta.OSVersionThreeComponents? = nil,
-            passwordProtectionWarningTrigger: Okta.DTCMacOS.PasswordProtectionWarningTrigger? = nil,
+            osVersion: Okta.OSVersionFourComponents? = nil,
+            passwordProtectionWarningTrigger: Okta.DTCChromeOS.PasswordProtectionWarningTrigger? = nil,
             realtimeUrlCheckMode: Bool? = nil,
-            safeBrowsingProtectionLevel: Okta.DTCMacOS.SafeBrowsingProtectionLevel? = nil,
+            safeBrowsingProtectionLevel: Okta.DTCChromeOS.SafeBrowsingProtectionLevel? = nil,
             screenLockSecured: Bool? = nil,
             siteIsolationEnabled: Bool? = nil
         ) {
+            self.allowScreenLock = allowScreenLock
             self.browserVersion = browserVersion
             self.builtInDnsClientEnabled = builtInDnsClientEnabled
             self.chromeRemoteDesktopAppBlocked = chromeRemoteDesktopAppBlocked
             self.deviceEnrollmentDomain = deviceEnrollmentDomain
             self.diskEncrypted = diskEncrypted
             self.keyTrustLevel = keyTrustLevel
+            self.managedDevice = managedDevice
             self.osFirewall = osFirewall
             self.osVersion = osVersion
             self.passwordProtectionWarningTrigger = passwordProtectionWarningTrigger
@@ -64,12 +72,12 @@ extension Okta {
     }
 }
 
-extension Okta.DTCMacOS.KeyTrustLevel {
+extension Okta.DTCChromeOS.KeyTrustLevel {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "CHROME_BROWSER_HW_KEY": .chromeBrowserHwKey
-            case "CHROME_BROWSER_OS_KEY": .chromeBrowserOsKey
+            case "CHROME_OS_DEVELOPER_MODE": .chromeOsDeveloperMode
+            case "CHROME_OS_VERIFIED_MODE": .chromeOsVerifiedMode
             default: .other(rawValue)
             }
     }
@@ -78,14 +86,14 @@ extension Okta.DTCMacOS.KeyTrustLevel {
 
     public var description: String {
         switch self {
-        case .chromeBrowserHwKey: "CHROME_BROWSER_HW_KEY"
-        case .chromeBrowserOsKey: "CHROME_BROWSER_OS_KEY"
+        case .chromeOsDeveloperMode: "CHROME_OS_DEVELOPER_MODE"
+        case .chromeOsVerifiedMode: "CHROME_OS_VERIFIED_MODE"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.DTCMacOS.PasswordProtectionWarningTrigger {
+extension Okta.DTCChromeOS.PasswordProtectionWarningTrigger {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -108,7 +116,7 @@ extension Okta.DTCMacOS.PasswordProtectionWarningTrigger {
     }
 }
 
-extension Okta.DTCMacOS.SafeBrowsingProtectionLevel {
+extension Okta.DTCChromeOS.SafeBrowsingProtectionLevel {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -131,15 +139,15 @@ extension Okta.DTCMacOS.SafeBrowsingProtectionLevel {
     }
 }
 
-extension Okta.DTCMacOS {
+extension Okta.DTCChromeOS {
     public enum KeyTrustLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case chromeBrowserHwKey
-        case chromeBrowserOsKey
+        case chromeOsDeveloperMode
+        case chromeOsVerifiedMode
         case other(String)
     }
 }
 
-extension Okta.DTCMacOS {
+extension Okta.DTCChromeOS {
     public enum PasswordProtectionWarningTrigger: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case passwordProtectionOff
         case passwordReuse
@@ -148,7 +156,7 @@ extension Okta.DTCMacOS {
     }
 }
 
-extension Okta.DTCMacOS {
+extension Okta.DTCChromeOS {
     public enum SafeBrowsingProtectionLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case enhancedProtection
         case noSafeBrowsing

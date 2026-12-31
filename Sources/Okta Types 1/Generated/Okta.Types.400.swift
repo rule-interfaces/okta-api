@@ -3,14 +3,14 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IdpDiscoveryPlatformConditionEvaluatorPlatformOperatingSystem: Hashable, Sendable, JSON.Coded {
+    public struct PlatformConditionEvaluatorPlatformOperatingSystem: Hashable, Sendable, JSON.Coded {
         public var expression: String?
-        public var type: Okta.IdpDiscoveryPlatformConditionEvaluatorPlatformOperatingSystem.TypeValue?
+        public var type: Okta.PlatformConditionEvaluatorPlatformOperatingSystem.TypeValue?
         public var version: Okta.PlatformConditionEvaluatorPlatformOperatingSystemVersion?
 
         public init(
             expression: String? = nil,
-            type: Okta.IdpDiscoveryPlatformConditionEvaluatorPlatformOperatingSystem.TypeValue? = nil,
+            type: Okta.PlatformConditionEvaluatorPlatformOperatingSystem.TypeValue? = nil,
             version: Okta.PlatformConditionEvaluatorPlatformOperatingSystemVersion? = nil
         ) {
             self.expression = expression
@@ -20,7 +20,7 @@ extension Okta {
     }
 }
 
-extension Okta.IdpDiscoveryPlatformConditionEvaluatorPlatformOperatingSystem.TypeValue {
+extension Okta.PlatformConditionEvaluatorPlatformOperatingSystem.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -28,7 +28,7 @@ extension Okta.IdpDiscoveryPlatformConditionEvaluatorPlatformOperatingSystem.Typ
             case "ANY": .any
             case "CHROMEOS": .chromeos
             case "IOS": .ios
-            case "OSX": .osx
+            case "MACOS": .macos
             case "OTHER": .other
             case "WINDOWS": .windows
             case "LINUX": .linux
@@ -44,7 +44,7 @@ extension Okta.IdpDiscoveryPlatformConditionEvaluatorPlatformOperatingSystem.Typ
         case .any: "ANY"
         case .chromeos: "CHROMEOS"
         case .ios: "IOS"
-        case .osx: "OSX"
+        case .macos: "MACOS"
         case .other: "OTHER"
         case .windows: "WINDOWS"
         case .linux: "LINUX"
@@ -53,13 +53,13 @@ extension Okta.IdpDiscoveryPlatformConditionEvaluatorPlatformOperatingSystem.Typ
     }
 }
 
-extension Okta.IdpDiscoveryPlatformConditionEvaluatorPlatformOperatingSystem {
+extension Okta.PlatformConditionEvaluatorPlatformOperatingSystem {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case android
         case any
         case chromeos
         case ios
-        case osx
+        case macos
         case other
         case windows
         case linux

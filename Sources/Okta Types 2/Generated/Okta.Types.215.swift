@@ -5,59 +5,33 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProfileEnrollmentPolicyRuleAction: Hashable, Sendable, JSON.Coded {
-        public var access: Okta.ProfileEnrollmentPolicyRuleAction.Access?
-        @Named("activationRequirements")
-        public var activationRequirements: Okta.ProfileEnrollmentPolicyRuleActivationRequirement?
-        @Named("allowedIdentifiers")
-        public var allowedIdentifiers: [String]?
-        @Named("enrollAuthenticatorTypes")
-        public var enrollAuthenticatorTypes: [String]?
-        @Named("preRegistrationInlineHooks")
-        public var preRegistrationInlineHooks: [Okta.PreRegistrationInlineHook]?
-        @Named("profileAttributes")
-        public var profileAttributes: [Okta.ProfileEnrollmentPolicyRuleProfileAttribute]?
-        @Named("progressiveProfilingAction")
-        public var progressiveProfilingAction: Okta.ProfileEnrollmentPolicyRuleAction.ProgressiveProfilingAction?
-        @Named("targetGroupIds")
-        public var targetGroupIds: [String]?
-        @Named("uiSchemaId")
-        public var uiSchemaId: String?
-        @Named("unknownUserAction")
-        public var unknownUserAction: Okta.ProfileEnrollmentPolicyRuleAction.UnknownUserAction?
+    public struct AuthenticatorEnrollmentPolicyAuthenticatorSettings: Hashable, Sendable, JSON.Coded {
+        public var constraints: Okta.AuthenticatorEnrollmentPolicyAuthenticatorSettings.Constraints?
+        public var enroll: Okta.AuthenticatorEnrollmentPolicyAuthenticatorSettings.Enroll?
+        public var id: String?
+        public var key: Okta.AuthenticatorEnrollmentPolicyAuthenticatorSettings.Key?
 
         public init(
-            access: Okta.ProfileEnrollmentPolicyRuleAction.Access? = nil,
-            activationRequirements: Okta.ProfileEnrollmentPolicyRuleActivationRequirement? = nil,
-            allowedIdentifiers: [String]? = nil,
-            enrollAuthenticatorTypes: [String]? = nil,
-            preRegistrationInlineHooks: [Okta.PreRegistrationInlineHook]? = nil,
-            profileAttributes: [Okta.ProfileEnrollmentPolicyRuleProfileAttribute]? = nil,
-            progressiveProfilingAction: Okta.ProfileEnrollmentPolicyRuleAction.ProgressiveProfilingAction? = nil,
-            targetGroupIds: [String]? = nil,
-            uiSchemaId: String? = nil,
-            unknownUserAction: Okta.ProfileEnrollmentPolicyRuleAction.UnknownUserAction? = nil
+            constraints: Okta.AuthenticatorEnrollmentPolicyAuthenticatorSettings.Constraints? = nil,
+            enroll: Okta.AuthenticatorEnrollmentPolicyAuthenticatorSettings.Enroll? = nil,
+            id: String? = nil,
+            key: Okta.AuthenticatorEnrollmentPolicyAuthenticatorSettings.Key? = nil
         ) {
-            self.access = access
-            self.activationRequirements = activationRequirements
-            self.allowedIdentifiers = allowedIdentifiers
-            self.enrollAuthenticatorTypes = enrollAuthenticatorTypes
-            self.preRegistrationInlineHooks = preRegistrationInlineHooks
-            self.profileAttributes = profileAttributes
-            self.progressiveProfilingAction = progressiveProfilingAction
-            self.targetGroupIds = targetGroupIds
-            self.uiSchemaId = uiSchemaId
-            self.unknownUserAction = unknownUserAction
+            self.constraints = constraints
+            self.enroll = enroll
+            self.id = id
+            self.key = key
         }
     }
 }
 
-extension Okta.ProfileEnrollmentPolicyRuleAction.Access {
+extension Okta.AuthenticatorEnrollmentPolicyAuthenticatorSettings.Enroll.SelfValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ALLOW": .allow
-            case "DENY": .deny
+            case "NOT_ALLOWED": .notAllowed
+            case "OPTIONAL": .optional
+            case "REQUIRED": .required
             default: .other(rawValue)
             }
     }
@@ -66,75 +40,120 @@ extension Okta.ProfileEnrollmentPolicyRuleAction.Access {
 
     public var description: String {
         switch self {
-        case .allow: "ALLOW"
-        case .deny: "DENY"
+        case .notAllowed: "NOT_ALLOWED"
+        case .optional: "OPTIONAL"
+        case .required: "REQUIRED"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.ProfileEnrollmentPolicyRuleAction.ProgressiveProfilingAction {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "ENABLED": .enabled
-            case "DISABLED": .disabled
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .enabled: "ENABLED"
-        case .disabled: "DISABLED"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.ProfileEnrollmentPolicyRuleAction.UnknownUserAction {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "DENY": .deny
-            case "REGISTER": .register
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .deny: "DENY"
-        case .register: "REGISTER"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.ProfileEnrollmentPolicyRuleAction {
-    public enum Access: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case allow
-        case deny
+extension Okta.AuthenticatorEnrollmentPolicyAuthenticatorSettings.Enroll {
+    public enum SelfValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case notAllowed
+        case optional
+        case required
         case other(String)
     }
 }
 
-extension Okta.ProfileEnrollmentPolicyRuleAction {
-    public enum ProgressiveProfilingAction: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case enabled
-        case disabled
-        case other(String)
+extension Okta.AuthenticatorEnrollmentPolicyAuthenticatorSettings.Key {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "custom_app": .customApp
+            case "custom_otp": .customOtp
+            case "duo": .duo
+            case "external_idp": .externalIdp
+            case "google_otp": .googleOtp
+            case "okta_email": .oktaEmail
+            case "okta_password": .oktaPassword
+            case "okta_verify": .oktaVerify
+            case "onprem_mfa": .onpremMfa
+            case "phone_number": .phoneNumber
+            case "rsa_token": .rsaToken
+            case "security_question": .securityQuestion
+            case "symantec_vip": .symantecVip
+            case "webauthn": .webauthn
+            case "yubikey_token": .yubikeyToken
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .customApp: "custom_app"
+        case .customOtp: "custom_otp"
+        case .duo: "duo"
+        case .externalIdp: "external_idp"
+        case .googleOtp: "google_otp"
+        case .oktaEmail: "okta_email"
+        case .oktaPassword: "okta_password"
+        case .oktaVerify: "okta_verify"
+        case .onpremMfa: "onprem_mfa"
+        case .phoneNumber: "phone_number"
+        case .rsaToken: "rsa_token"
+        case .securityQuestion: "security_question"
+        case .symantecVip: "symantec_vip"
+        case .webauthn: "webauthn"
+        case .yubikeyToken: "yubikey_token"
+        case .other(let value): value
+        }
     }
 }
 
-extension Okta.ProfileEnrollmentPolicyRuleAction {
-    public enum UnknownUserAction: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case deny
-        case register
+extension Okta.AuthenticatorEnrollmentPolicyAuthenticatorSettings {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Constraints: Hashable, Sendable, JSON.Coded {
+        @Named("aaguidGroups")
+        public var aaguidGroups: [String]?
+
+        public init(aaguidGroups: [String]? = nil) {
+            self.aaguidGroups = aaguidGroups
+        }
+    }
+}
+
+extension Okta.AuthenticatorEnrollmentPolicyAuthenticatorSettings {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Enroll: Hashable, Sendable, JSON.Coded {
+        public var `self`: Okta.AuthenticatorEnrollmentPolicyAuthenticatorSettings.Enroll.SelfValue?
+        @Named("autoEnroll")
+        public var autoEnroll: Bool?
+        @Named("gracePeriod")
+        public var gracePeriod: Okta.EnrollmentPolicyAuthenticatorGracePeriod?
+
+        public init(
+            self _self: Okta.AuthenticatorEnrollmentPolicyAuthenticatorSettings.Enroll.SelfValue? = nil,
+            autoEnroll: Bool? = nil,
+            gracePeriod: Okta.EnrollmentPolicyAuthenticatorGracePeriod? = nil
+        ) {
+            self.`self` = _self
+            self.autoEnroll = autoEnroll
+            self.gracePeriod = gracePeriod
+        }
+    }
+}
+
+extension Okta.AuthenticatorEnrollmentPolicyAuthenticatorSettings {
+    public enum Key: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case customApp
+        case customOtp
+        case duo
+        case externalIdp
+        case googleOtp
+        case oktaEmail
+        case oktaPassword
+        case oktaVerify
+        case onpremMfa
+        case phoneNumber
+        case rsaToken
+        case securityQuestion
+        case symantecVip
+        case webauthn
+        case yubikeyToken
         case other(String)
     }
 }

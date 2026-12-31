@@ -28,12 +28,11 @@ extension Okta {
 
 extension Okta.Alternatives: JSON.Coding {
     public typealias Input = JSON.Span.Stream
-    public typealias Buffer = [UInt8]
     public typealias Failure = JSON.Error
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> Output { try read(try JSON.coder.parse(&input)) }
 
-    public func serialize(_ output: borrowing Output, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing Output, into buffer: inout Buffer) throws(JSON.Error) {
         JSON.Encode.encode(try write(copy output).value, into: &buffer)
     }
 }
@@ -65,12 +64,11 @@ extension Okta.Indirect {
 extension Okta.Indirect.Codec {
     public typealias Input = JSON.Span.Stream
     public typealias Output = Okta.Indirect<Value>
-    public typealias Buffer = [UInt8]
     public typealias Failure = JSON.Error
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> Okta.Indirect<Value> { .init(try Value.coder.parse(&input)) }
 
-    public func serialize(_ output: borrowing Okta.Indirect<Value>, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing Okta.Indirect<Value>, into buffer: inout Buffer) throws(JSON.Error) {
         try Value.coder.serialize(output.value, into: &buffer)
     }
 }

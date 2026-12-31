@@ -7,40 +7,19 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WindowsOSAccountProfile: Hashable, Sendable, JSON.Coded {
-        @Named("directoryJoinStatus")
-        public var directoryJoinStatus: String?
-        @Named("downLevelUsername")
-        public var downLevelUsername: String?
+    public struct MacOSAccountProfile: Hashable, Sendable, JSON.Coded {
+        @Named("accountUuid")
+        public var accountUuid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("fullName")
         public var fullName: String?
-        @Named("GUID")
-        public var guid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        @Named("qualifiedUsername")
-        public var qualifiedUsername: String?
-        @Named("securityId")
-        public var securityId: String?
         public var type: String?
-        public var upn: String?
+        public var username: String?
 
-        public init(
-            directoryJoinStatus: String? = nil,
-            downLevelUsername: String? = nil,
-            fullName: String? = nil,
-            guid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            qualifiedUsername: String? = nil,
-            securityId: String? = nil,
-            type: String? = nil,
-            upn: String? = nil
-        ) {
-            self.directoryJoinStatus = directoryJoinStatus
-            self.downLevelUsername = downLevelUsername
+        public init(accountUuid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, fullName: String? = nil, type: String? = nil, username: String? = nil) {
+            self.accountUuid = accountUuid
             self.fullName = fullName
-            self.guid = guid
-            self.qualifiedUsername = qualifiedUsername
-            self.securityId = securityId
             self.type = type
-            self.upn = upn
+            self.username = username
         }
     }
 }

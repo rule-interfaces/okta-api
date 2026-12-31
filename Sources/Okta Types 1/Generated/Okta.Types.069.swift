@@ -3,12 +3,12 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogStreamAwsPutSchema: Hashable, Sendable, JSON.Coded {
+    public struct LogStreamSplunkPutSchema: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public var type: Okta.LogStreamAwsPutSchema.TypeValue
-        public var settings: Okta.LogStreamSettingsAws
+        public var type: Okta.LogStreamSplunkPutSchema.TypeValue
+        public var settings: Okta.LogStreamSettingsSplunkPut
 
-        public init(name: String, type: Okta.LogStreamAwsPutSchema.TypeValue, settings: Okta.LogStreamSettingsAws) {
+        public init(name: String, type: Okta.LogStreamSplunkPutSchema.TypeValue, settings: Okta.LogStreamSettingsSplunkPut) {
             self.name = name
             self.type = type
             self.settings = settings
@@ -16,7 +16,7 @@ extension Okta {
     }
 }
 
-extension Okta.LogStreamAwsPutSchema.TypeValue {
+extension Okta.LogStreamSplunkPutSchema.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -37,7 +37,7 @@ extension Okta.LogStreamAwsPutSchema.TypeValue {
     }
 }
 
-extension Okta.LogStreamAwsPutSchema {
+extension Okta.LogStreamSplunkPutSchema {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case awsEventbridge
         case splunkCloudLogstreaming

@@ -3,22 +3,13 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GroupRuleGroupCondition: Hashable, Sendable, JSON.Coded {
-        public var exclude: [String]?
+    public struct EventHookFilterMapObject: Hashable, Sendable, JSON.Coded {
+        public var condition: Okta.EventHookFilterMapObjectCondition?
+        public var event: String?
 
-        public init(exclude: [String]? = nil) {
-            self.exclude = exclude
-        }
-    }
-}
-
-extension Okta {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct GroupRuleUserCondition: Hashable, Sendable, JSON.Coded {
-        public var exclude: [String]?
-
-        public init(exclude: [String]? = nil) {
-            self.exclude = exclude
+        public init(condition: Okta.EventHookFilterMapObjectCondition? = nil, event: String? = nil) {
+            self.condition = condition
+            self.event = event
         }
     }
 }

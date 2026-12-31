@@ -53,7 +53,7 @@ extension OktaContracts5.Api.V1.Users.Lifecycle.Deactivate.RequestValues {
 }
 
 extension OktaContracts5.Api.V1.Users.Lifecycle.Deactivate.RequestValues {
-    public struct CallAsFunctionHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CallAsFunctionHeaders: Hashable, HTTP.Header.Record {
         public var prefer: String?
 
         public init(prefer: String? = nil) {

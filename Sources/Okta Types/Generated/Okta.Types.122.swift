@@ -1,59 +1,92 @@
+public import Coder
+import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
+public import JSON_Macros
 public import Okta_Types_1
+public import Okta_Types_2
 
 extension Okta {
-    public enum UserFactor: Hashable, Sendable, JSON.Coded {
-        indirect case userFactorCall(Okta.UserFactorCall)
-        indirect case userFactorEmail(Okta.UserFactorEmail)
-        indirect case userFactorPush(Okta.UserFactorPush)
-        indirect case userFactorSecurityQuestion(Okta.UserFactorSecurityQuestion)
-        indirect case userFactorSms(Okta.UserFactorSMS)
-        indirect case userFactorToken(Okta.UserFactorToken)
-        indirect case userFactorTokenHardware(Okta.UserFactorTokenHardware)
-        indirect case userFactorTokenHotp(Okta.UserFactorTokenHOTP)
-        indirect case userFactorTokenSoftwareTotp(Okta.UserFactorTokenSoftwareTOTP)
-        indirect case userFactorU2F(Okta.UserFactorU2F)
-        indirect case userFactorWeb(Okta.UserFactorWeb)
-        indirect case userFactorWebAuthn(Okta.UserFactorWebAuthn)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct UserFactorVerifyResponse: Hashable, Sendable, JSON.Coded {
+        @Named("expiresAt")
+        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("factorMessage")
+        public var factorMessage: String?
+        @Named("factorResult")
+        public var factorResult: Okta.UserFactorVerifyResponse.FactorResult?
+        public var profile: [String: JSON]?
+        @Named("_embedded")
+        public var embedded: [String: JSON]?
+        @Named("_links")
+        public var links: Okta.UserFactorLinks?
+
+        @inline(never)
+        public init(
+            expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            factorMessage: String? = nil,
+            factorResult: Okta.UserFactorVerifyResponse.FactorResult? = nil,
+            profile: [String: JSON]? = nil,
+            embedded: [String: JSON]? = nil,
+            links: Okta.UserFactorLinks? = nil
+        ) {
+            self.expiresAt = expiresAt
+            self.factorMessage = factorMessage
+            self.factorResult = factorResult
+            self.profile = profile
+            self.embedded = embedded
+            self.links = links
+        }
     }
 }
 
-extension Okta.UserFactor {
-    public static var coder: Okta.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["factorType"] == .string("call") { return .userFactorCall(try Okta.UserFactorCall.coder.parse(json: json)) }
-                if json.isObject && json["factorType"] == .string("email") { return .userFactorEmail(try Okta.UserFactorEmail.coder.parse(json: json)) }
-                if json.isObject && json["factorType"] == .string("push") { return .userFactorPush(try Okta.UserFactorPush.coder.parse(json: json)) }
-                if json.isObject && json["factorType"] == .string("question") { return .userFactorSecurityQuestion(try Okta.UserFactorSecurityQuestion.coder.parse(json: json)) }
-                if json.isObject && json["factorType"] == .string("sms") { return .userFactorSms(try Okta.UserFactorSMS.coder.parse(json: json)) }
-                if json.isObject && json["factorType"] == .string("token") { return .userFactorToken(try Okta.UserFactorToken.coder.parse(json: json)) }
-                if json.isObject && json["factorType"] == .string("token:hardware") { return .userFactorTokenHardware(try Okta.UserFactorTokenHardware.coder.parse(json: json)) }
-                if json.isObject && json["factorType"] == .string("token:hotp") { return .userFactorTokenHotp(try Okta.UserFactorTokenHOTP.coder.parse(json: json)) }
-                if json.isObject && json["factorType"] == .string("token:software:totp") { return .userFactorTokenSoftwareTotp(try Okta.UserFactorTokenSoftwareTOTP.coder.parse(json: json)) }
-                if json.isObject && json["factorType"] == .string("u2f") { return .userFactorU2F(try Okta.UserFactorU2F.coder.parse(json: json)) }
-                if json.isObject && json["factorType"] == .string("web") { return .userFactorWeb(try Okta.UserFactorWeb.coder.parse(json: json)) }
-                if json.isObject && json["factorType"] == .string("webauthn") { return .userFactorWebAuthn(try Okta.UserFactorWebAuthn.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .userFactorCall(let value): try Okta.UserFactorCall.coder.json(value)
-                case .userFactorEmail(let value): try Okta.UserFactorEmail.coder.json(value)
-                case .userFactorPush(let value): try Okta.UserFactorPush.coder.json(value)
-                case .userFactorSecurityQuestion(let value): try Okta.UserFactorSecurityQuestion.coder.json(value)
-                case .userFactorSms(let value): try Okta.UserFactorSMS.coder.json(value)
-                case .userFactorToken(let value): try Okta.UserFactorToken.coder.json(value)
-                case .userFactorTokenHardware(let value): try Okta.UserFactorTokenHardware.coder.json(value)
-                case .userFactorTokenHotp(let value): try Okta.UserFactorTokenHOTP.coder.json(value)
-                case .userFactorTokenSoftwareTotp(let value): try Okta.UserFactorTokenSoftwareTOTP.coder.json(value)
-                case .userFactorU2F(let value): try Okta.UserFactorU2F.coder.json(value)
-                case .userFactorWeb(let value): try Okta.UserFactorWeb.coder.json(value)
-                case .userFactorWebAuthn(let value): try Okta.UserFactorWebAuthn.coder.json(value)
-                case .other(let value): value
-                }
+extension Okta.UserFactorVerifyResponse.FactorResult {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "CHALLENGE": .challenge
+            case "ERROR": .error
+            case "EXPIRED": .expired
+            case "FAILED": .failed
+            case "PASSCODE_REPLAYED": .passcodeReplayed
+            case "REJECTED": .rejected
+            case "SUCCESS": .success
+            case "TIMEOUT": .timeout
+            case "TIME_WINDOW_EXCEEDED": .timeWindowExceeded
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .challenge: "CHALLENGE"
+        case .error: "ERROR"
+        case .expired: "EXPIRED"
+        case .failed: "FAILED"
+        case .passcodeReplayed: "PASSCODE_REPLAYED"
+        case .rejected: "REJECTED"
+        case .success: "SUCCESS"
+        case .timeout: "TIMEOUT"
+        case .timeWindowExceeded: "TIME_WINDOW_EXCEEDED"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.UserFactorVerifyResponse {
+    public enum FactorResult: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case challenge
+        case error
+        case expired
+        case failed
+        case passcodeReplayed
+        case rejected
+        case success
+        case timeout
+        case timeWindowExceeded
+        case other(String)
     }
 }

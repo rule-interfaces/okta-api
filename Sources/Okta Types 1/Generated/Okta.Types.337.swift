@@ -1,15 +1,18 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GroupCondition: Hashable, Sendable, JSON.Coded {
-        public var exclude: [String]?
-        public var include: [String]?
+    public struct IdpPolicyRuleActionMatchCriteria: Hashable, Sendable, JSON.Coded {
+        @Named("propertyName")
+        public var propertyName: String?
+        @Named("providerExpression")
+        public var providerExpression: String?
 
-        public init(exclude: [String]? = nil, include: [String]? = nil) {
-            self.exclude = exclude
-            self.include = include
+        public init(propertyName: String? = nil, providerExpression: String? = nil) {
+            self.propertyName = propertyName
+            self.providerExpression = providerExpression
         }
     }
 }

@@ -7,8 +7,10 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IdentitySourceUserProfileForUpsert: Hashable, Sendable, JSON.Coded {
-        public var email: Coder::Coder.Text<Email::Email.Address>?
+    public struct IdentitySourceUserProfileForUpsertRequired: Hashable, Sendable, JSON.Coded {
+        public var email: Coder::Coder.Text<Email::Email.Address>
+        @Named("userName")
+        public var userName: String
         @Named("firstName")
         public var firstName: String?
         @Named("homeAddress")
@@ -19,25 +21,23 @@ extension Okta {
         public var mobilePhone: String?
         @Named("secondEmail")
         public var secondEmail: Coder::Coder.Text<Email::Email.Address>?
-        @Named("userName")
-        public var userName: String?
 
         public init(
-            email: Coder::Coder.Text<Email::Email.Address>? = nil,
+            email: Coder::Coder.Text<Email::Email.Address>,
+            userName: String,
             firstName: String? = nil,
             homeAddress: String? = nil,
             lastName: String? = nil,
             mobilePhone: String? = nil,
-            secondEmail: Coder::Coder.Text<Email::Email.Address>? = nil,
-            userName: String? = nil
+            secondEmail: Coder::Coder.Text<Email::Email.Address>? = nil
         ) {
             self.email = email
+            self.userName = userName
             self.firstName = firstName
             self.homeAddress = homeAddress
             self.lastName = lastName
             self.mobilePhone = mobilePhone
             self.secondEmail = secondEmail
-            self.userName = userName
         }
     }
 }

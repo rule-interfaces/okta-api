@@ -5,17 +5,17 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserFactorPushTransactionRejected: Hashable, Sendable, JSON.Coded {
+    public struct UserFactorPushTransactionTimeout: Hashable, Sendable, JSON.Coded {
         @Named("factorResult")
-        public var factorResult: Okta.UserFactorPushTransactionRejected.FactorResult?
-        public var profile: Okta.UserFactorPushTransactionRejected.Profile?
+        public var factorResult: Okta.UserFactorPushTransactionTimeout.FactorResult?
+        public var profile: Okta.UserFactorPushTransactionTimeout.Profile?
         @Named("_links")
-        public var links: Okta.UserFactorPushTransactionRejected.Links?
+        public var links: Okta.UserFactorPushTransactionTimeout.Links?
 
         public init(
-            factorResult: Okta.UserFactorPushTransactionRejected.FactorResult? = nil,
-            profile: Okta.UserFactorPushTransactionRejected.Profile? = nil,
-            links: Okta.UserFactorPushTransactionRejected.Links? = nil
+            factorResult: Okta.UserFactorPushTransactionTimeout.FactorResult? = nil,
+            profile: Okta.UserFactorPushTransactionTimeout.Profile? = nil,
+            links: Okta.UserFactorPushTransactionTimeout.Links? = nil
         ) {
             self.factorResult = factorResult
             self.profile = profile
@@ -24,7 +24,7 @@ extension Okta {
     }
 }
 
-extension Okta.UserFactorPushTransactionRejected.FactorResult {
+extension Okta.UserFactorPushTransactionTimeout.FactorResult {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -51,7 +51,7 @@ extension Okta.UserFactorPushTransactionRejected.FactorResult {
     }
 }
 
-extension Okta.UserFactorPushTransactionRejected {
+extension Okta.UserFactorPushTransactionTimeout {
     public enum FactorResult: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case waitingWithNumberMatchingChallenge
         case waiting
@@ -62,7 +62,7 @@ extension Okta.UserFactorPushTransactionRejected {
     }
 }
 
-extension Okta.UserFactorPushTransactionRejected {
+extension Okta.UserFactorPushTransactionTimeout {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Profile: Hashable, Sendable, JSON.Coded {
         @Named("credentialId")
@@ -74,7 +74,7 @@ extension Okta.UserFactorPushTransactionRejected {
     }
 }
 
-extension Okta.UserFactorPushTransactionRejected {
+extension Okta.UserFactorPushTransactionTimeout {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Links: Hashable, Sendable, JSON.Coded {
         public var verify: Okta.HrefObject?

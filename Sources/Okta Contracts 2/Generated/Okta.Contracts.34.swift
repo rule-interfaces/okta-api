@@ -107,7 +107,7 @@ extension OktaContracts2.Api.V1.Brands.Pages.Error.Customized {
 }
 
 extension OktaContracts2.Api.V1.Brands.Pages.Error.Customized.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var location: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
 
         public init(location: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil) {
@@ -117,7 +117,7 @@ extension OktaContracts2.Api.V1.Brands.Pages.Error.Customized.Reply {
 }
 
 extension OktaContracts2.Api.V1.Brands.Pages.Error.Customized.Reply {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var location: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
 
         public init(location: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil) {

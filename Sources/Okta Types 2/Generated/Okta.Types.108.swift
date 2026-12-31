@@ -5,20 +5,20 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrgTechnicalContactType: Hashable, Sendable, JSON.Coded {
+    public struct OrgBillingContactType: Hashable, Sendable, JSON.Coded {
         @Named("contactType")
-        public var contactType: Okta.OrgTechnicalContactType.ContactType?
+        public var contactType: Okta.OrgBillingContactType.ContactType?
         @Named("_links")
-        public var links: Okta.OrgTechnicalContactType.Links?
+        public var links: Okta.OrgBillingContactType.Links?
 
-        public init(contactType: Okta.OrgTechnicalContactType.ContactType? = nil, links: Okta.OrgTechnicalContactType.Links? = nil) {
+        public init(contactType: Okta.OrgBillingContactType.ContactType? = nil, links: Okta.OrgBillingContactType.Links? = nil) {
             self.contactType = contactType
             self.links = links
         }
     }
 }
 
-extension Okta.OrgTechnicalContactType.ContactType {
+extension Okta.OrgBillingContactType.ContactType {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -39,7 +39,7 @@ extension Okta.OrgTechnicalContactType.ContactType {
     }
 }
 
-extension Okta.OrgTechnicalContactType {
+extension Okta.OrgBillingContactType {
     public enum ContactType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case billing
         case technical
@@ -47,13 +47,13 @@ extension Okta.OrgTechnicalContactType {
     }
 }
 
-extension Okta.OrgTechnicalContactType {
+extension Okta.OrgBillingContactType {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Links: Hashable, Sendable, JSON.Coded {
-        public var technical: Okta.HrefObject?
+        public var billing: Okta.HrefObject?
 
-        public init(technical: Okta.HrefObject? = nil) {
-            self.technical = technical
+        public init(billing: Okta.HrefObject? = nil) {
+            self.billing = billing
         }
     }
 }

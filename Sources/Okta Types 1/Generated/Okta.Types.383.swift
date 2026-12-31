@@ -4,12 +4,12 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PreRegistrationInlineHook: Hashable, Sendable, JSON.Coded {
-        @Named("inlineHookId")
-        public var inlineHookId: String?
+    public struct SsprSettings: Hashable, Sendable, JSON.Coded {
+        @Named("allowRecoveryEmailWithoutEnrollment")
+        public var allowRecoveryEmailWithoutEnrollment: Bool?
 
-        public init(inlineHookId: String? = nil) {
-            self.inlineHookId = inlineHookId
+        public init(allowRecoveryEmailWithoutEnrollment: Bool? = nil) {
+            self.allowRecoveryEmailWithoutEnrollment = allowRecoveryEmailWithoutEnrollment
         }
     }
 }

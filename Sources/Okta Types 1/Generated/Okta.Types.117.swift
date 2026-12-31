@@ -1,48 +1,35 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct HrefHints: Hashable, Sendable, JSON.Coded {
-        public var allow: [Okta.HrefHints.Allow]?
+    public struct OAuth2RefreshTokenScope: Hashable, Sendable, JSON.Coded {
+        public var description: String?
+        @Named("displayName")
+        public var displayName: String?
+        public var id: String?
+        public var name: String?
+        @Named("_links")
+        public var links: Okta.OAuth2RefreshTokenScope.Links?
 
-        public init(allow: [Okta.HrefHints.Allow]? = nil) {
-            self.allow = allow
+        public init(description: String? = nil, displayName: String? = nil, id: String? = nil, name: String? = nil, links: Okta.OAuth2RefreshTokenScope.Links? = nil) {
+            self.description = description
+            self.displayName = displayName
+            self.id = id
+            self.name = name
+            self.links = links
         }
     }
 }
 
-extension Okta.HrefHints.Allow {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "DELETE": .delete
-            case "GET": .get
-            case "POST": .post
-            case "PUT": .put
-            default: .other(rawValue)
-            }
-    }
+extension Okta.OAuth2RefreshTokenScope {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Links: Hashable, Sendable, JSON.Coded {
+        public var scope: Okta.OfflineAccessScopeResourceHrefObject?
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .delete: "DELETE"
-        case .get: "GET"
-        case .post: "POST"
-        case .put: "PUT"
-        case .other(let value): value
+        public init(scope: Okta.OfflineAccessScopeResourceHrefObject? = nil) {
+            self.scope = scope
         }
-    }
-}
-
-extension Okta.HrefHints {
-    public enum Allow: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case delete
-        case get
-        case post
-        case put
-        case other(String)
     }
 }

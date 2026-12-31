@@ -4,29 +4,28 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProvisioningConnectionTokenRequestProfile: Hashable, Sendable, JSON.Coded {
-        @Named("authScheme")
-        public let authScheme: Okta.ProvisioningConnectionTokenRequestProfile.AuthScheme
-        public var token: String?
+    public struct CapabilitiesCreateObject: Hashable, Sendable, JSON.Coded {
+        @Named("lifecycleCreate")
+        public var lifecycleCreate: Okta.LifecycleCreateSettingObject?
 
-        public init(token: String? = nil) {
-            self.token = token
-            self.authScheme = .token
-        }
-
-        private init(authScheme: Okta.ProvisioningConnectionTokenRequestProfile.AuthScheme, token: String?) {
-            self.authScheme = authScheme
-            self.token = token
+        public init(lifecycleCreate: Okta.LifecycleCreateSettingObject? = nil) {
+            self.lifecycleCreate = lifecycleCreate
         }
     }
 }
 
-extension Okta.ProvisioningConnectionTokenRequestProfile.AuthScheme {
-    public var description: String { rawValue }
-}
+extension Okta {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct CapabilitiesUpdateObject: Hashable, Sendable, JSON.Coded {
+        @Named("lifecycleDeactivate")
+        public var lifecycleDeactivate: Okta.LifecycleDeactivateSettingObject?
+        public var password: Okta.PasswordSettingObject?
+        public var profile: Okta.ProfileSettingObject?
 
-extension Okta.ProvisioningConnectionTokenRequestProfile {
-    public enum AuthScheme: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case token = "TOKEN"
+        public init(lifecycleDeactivate: Okta.LifecycleDeactivateSettingObject? = nil, password: Okta.PasswordSettingObject? = nil, profile: Okta.ProfileSettingObject? = nil) {
+            self.lifecycleDeactivate = lifecycleDeactivate
+            self.password = password
+            self.profile = profile
+        }
     }
 }

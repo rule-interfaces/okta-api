@@ -1,5 +1,6 @@
 public import Okta_Contracts_5
-public import Okta_Types
+public import Okta_Types_1
+public import Okta_Types_2
 
 extension Okta.Path.Api.V1 {
     public struct Users: Sendable {
@@ -28,7 +29,19 @@ extension Okta.Path.Api.V1.Users {
         )
     }
 
-    public func create(_ query: OktaContracts5.Api.V1.Users.Request.CreateQuery, _ request: OktaContracts5.Api.V1.Users.Request.Create) async throws(Okta.Failure) -> Okta.User {
-        try await self.contract.api.v1.users.create(query, request)
+    public func create(
+        profile: Okta.UserProfile,
+        activate: Bool? = nil,
+        provider: Bool? = nil,
+        nextLogin: String? = nil,
+        credentials: Okta.UserCredentialsWritable? = nil,
+        groupIds: [String]? = nil,
+        realmId: String? = nil,
+        type: OktaContracts5.Api.V1.Users.Request.Create.TypeValue? = nil
+    ) async throws(Okta.Failure) -> Okta.User {
+        try await self.contract.api.v1.users.create(
+            OktaContracts5.Api.V1.Users.Request.CreateQuery(activate: activate, provider: provider, nextLogin: nextLogin),
+            OktaContracts5.Api.V1.Users.Request.Create(profile: profile, credentials: credentials, groupIds: groupIds, realmId: realmId, type: type)
+        )
     }
 }

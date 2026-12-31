@@ -1,43 +1,95 @@
+public import Coder
 import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Okta_Types_1
 public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SimulatePolicyEvaluations: Hashable, Sendable, JSON.Coded {
-        public var evaluated: Okta.SimulatePolicyEvaluations.Evaluated?
-        @Named("policyType")
-        public var policyType: [Okta.SimulatePolicyEvaluations.PolicyType]?
-        public var result: Okta.SimulatePolicyResult?
-        public var status: Okta.SimulatePolicyEvaluations.Status?
-        public var undefined: Okta.SimulatePolicyEvaluations.Undefined?
+    public struct AccessPolicyRule: Hashable, Sendable, JSON.Coded {
+        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var id: String?
+        @Named("lastUpdated")
+        public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var name: String?
+        public var priority: Int64?
+        public var status: Okta.AccessPolicyRule.Status?
+        public var system: Bool?
+        public var type: Okta.AccessPolicyRule.TypeValue?
+        @Named("_links")
+        public var links: Okta.PolicyLinks?
+        public var actions: Okta.AccessPolicyRuleActions?
+        public var conditions: Okta.AccessPolicyRuleConditions?
 
+        @inline(never)
         public init(
-            evaluated: Okta.SimulatePolicyEvaluations.Evaluated? = nil,
-            policyType: [Okta.SimulatePolicyEvaluations.PolicyType]? = nil,
-            result: Okta.SimulatePolicyResult? = nil,
-            status: Okta.SimulatePolicyEvaluations.Status? = nil,
-            undefined: Okta.SimulatePolicyEvaluations.Undefined? = nil
+            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            id: String? = nil,
+            lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            name: String? = nil,
+            priority: Int64? = nil,
+            status: Okta.AccessPolicyRule.Status? = nil,
+            system: Bool? = nil,
+            type: Okta.AccessPolicyRule.TypeValue? = nil,
+            links: Okta.PolicyLinks? = nil,
+            actions: Okta.AccessPolicyRuleActions? = nil,
+            conditions: Okta.AccessPolicyRuleConditions? = nil
         ) {
-            self.evaluated = evaluated
-            self.policyType = policyType
-            self.result = result
+            self.created = created
+            self.id = id
+            self.lastUpdated = lastUpdated
+            self.name = name
+            self.priority = priority
             self.status = status
-            self.undefined = undefined
+            self.system = system
+            self.type = type
+            self.links = links
+            self.actions = actions
+            self.conditions = conditions
         }
     }
 }
 
-extension Okta.SimulatePolicyEvaluations.PolicyType {
+extension Okta.AccessPolicyRule.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ACTIVE": .active
+            case "INACTIVE": .inactive
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .active: "ACTIVE"
+        case .inactive: "INACTIVE"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.AccessPolicyRule.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "ACCESS_POLICY": .accessPolicy
+            case "DEVICE_SIGNAL_COLLECTION": .deviceSignalCollection
+            case "ENTITY_RISK": .entityRisk
+            case "IDP_DISCOVERY": .idpDiscovery
             case "MFA_ENROLL": .mfaEnroll
-            case "OKTA_SIGN_ON": .oktaSignOn
+            case "PASSWORD": .password
+            case "POST_AUTH_SESSION": .postAuthSession
             case "PROFILE_ENROLLMENT": .profileEnrollment
+            case "SIGN_ON": .signOn
+            case "SESSION_VIOLATION_DETECTION": .sessionViolationDetection
+            case "CLIENT_UPDATE": .clientUpdate
+            case "IDENTITY_CLAIM_SOURCING": .identityClaimSourcing
             default: .other(rawValue)
             }
     }
@@ -47,74 +99,44 @@ extension Okta.SimulatePolicyEvaluations.PolicyType {
     public var description: String {
         switch self {
         case .accessPolicy: "ACCESS_POLICY"
+        case .deviceSignalCollection: "DEVICE_SIGNAL_COLLECTION"
+        case .entityRisk: "ENTITY_RISK"
+        case .idpDiscovery: "IDP_DISCOVERY"
         case .mfaEnroll: "MFA_ENROLL"
-        case .oktaSignOn: "OKTA_SIGN_ON"
+        case .password: "PASSWORD"
+        case .postAuthSession: "POST_AUTH_SESSION"
         case .profileEnrollment: "PROFILE_ENROLLMENT"
+        case .signOn: "SIGN_ON"
+        case .sessionViolationDetection: "SESSION_VIOLATION_DETECTION"
+        case .clientUpdate: "CLIENT_UPDATE"
+        case .identityClaimSourcing: "IDENTITY_CLAIM_SOURCING"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.SimulatePolicyEvaluations.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "MATCH": .match
-            case "NOT_MATCH": .notMatch
-            case "UNDEFINED": .undefined
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .match: "MATCH"
-        case .notMatch: "NOT_MATCH"
-        case .undefined: "UNDEFINED"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.SimulatePolicyEvaluations {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Evaluated: Hashable, Sendable, JSON.Coded {
-        public var policies: [Okta.SimulateResultPoliciesItems]?
-
-        public init(policies: [Okta.SimulateResultPoliciesItems]? = nil) {
-            self.policies = policies
-        }
-    }
-}
-
-extension Okta.SimulatePolicyEvaluations {
-    public enum PolicyType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case accessPolicy
-        case mfaEnroll
-        case oktaSignOn
-        case profileEnrollment
-        case other(String)
-    }
-}
-
-extension Okta.SimulatePolicyEvaluations {
+extension Okta.AccessPolicyRule {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case match
-        case notMatch
-        case undefined
+        case active
+        case inactive
         case other(String)
     }
 }
 
-extension Okta.SimulatePolicyEvaluations {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Undefined: Hashable, Sendable, JSON.Coded {
-        public var policies: [Okta.SimulateResultPoliciesItems]?
-
-        public init(policies: [Okta.SimulateResultPoliciesItems]? = nil) {
-            self.policies = policies
-        }
+extension Okta.AccessPolicyRule {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case accessPolicy
+        case deviceSignalCollection
+        case entityRisk
+        case idpDiscovery
+        case mfaEnroll
+        case password
+        case postAuthSession
+        case profileEnrollment
+        case signOn
+        case sessionViolationDetection
+        case clientUpdate
+        case identityClaimSourcing
+        case other(String)
     }
 }

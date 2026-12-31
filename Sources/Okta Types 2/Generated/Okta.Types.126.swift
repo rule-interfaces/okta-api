@@ -1,18 +1,93 @@
+public import Coder
+import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserCredentials: Hashable, Sendable, JSON.Coded {
-        public var password: Okta.PasswordCredential?
-        public var provider: Okta.AuthenticationProvider?
-        public var recoveryQuestion: Okta.RecoveryQuestionCredential?
+    public struct AuthenticatorEnrollment: Hashable, Sendable, JSON.Coded {
+        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var id: String?
+        public var key: String?
+        @Named("lastUpdated")
+        public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var name: String?
+        public var profile: Okta.AuthenticatorProfile?
+        public var status: String?
+        public var type: Okta.AuthenticatorEnrollment.TypeValue?
+        @Named("_links")
+        public var links: Okta.AuthenticatorEnrollmentLinks?
 
-        public init(password: Okta.PasswordCredential? = nil, provider: Okta.AuthenticationProvider? = nil, recoveryQuestion: Okta.RecoveryQuestionCredential? = nil) {
-            self.password = password
-            self.provider = provider
-            self.recoveryQuestion = recoveryQuestion
+        public init(
+            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            id: String? = nil,
+            key: String? = nil,
+            lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            name: String? = nil,
+            profile: Okta.AuthenticatorProfile? = nil,
+            status: String? = nil,
+            type: Okta.AuthenticatorEnrollment.TypeValue? = nil,
+            links: Okta.AuthenticatorEnrollmentLinks? = nil
+        ) {
+            self.created = created
+            self.id = id
+            self.key = key
+            self.lastUpdated = lastUpdated
+            self.name = name
+            self.profile = profile
+            self.status = status
+            self.type = type
+            self.links = links
         }
+    }
+}
+
+extension Okta.AuthenticatorEnrollment.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "app": .app
+            case "email": .email
+            case "federated": .federated
+            case "password": .password
+            case "phone": .phone
+            case "security_key": .securityKey
+            case "security_question": .securityQuestion
+            case "tac": .tac
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .app: "app"
+        case .email: "email"
+        case .federated: "federated"
+        case .password: "password"
+        case .phone: "phone"
+        case .securityKey: "security_key"
+        case .securityQuestion: "security_question"
+        case .tac: "tac"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Okta.AuthenticatorEnrollment {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case app
+        case email
+        case federated
+        case password
+        case phone
+        case securityKey
+        case securityQuestion
+        case tac
+        case other(String)
     }
 }

@@ -3,42 +3,17 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OAuthAuthorizationEndpoint: Hashable, Sendable, JSON.Coded {
-        public var binding: Okta.OAuthAuthorizationEndpoint.Binding?
-        public var url: String?
+    public struct OAuthCredentialsClient: Hashable, Sendable, JSON.Coded {
+        public var clientId: String?
+        public var clientSecret: String?
+        public var pkceRequired: Bool?
+        public var tokenEndpointAuthMethod: String?
 
-        public init(binding: Okta.OAuthAuthorizationEndpoint.Binding? = nil, url: String? = nil) {
-            self.binding = binding
-            self.url = url
+        public init(clientId: String? = nil, clientSecret: String? = nil, pkceRequired: Bool? = nil, tokenEndpointAuthMethod: String? = nil) {
+            self.clientId = clientId
+            self.clientSecret = clientSecret
+            self.pkceRequired = pkceRequired
+            self.tokenEndpointAuthMethod = tokenEndpointAuthMethod
         }
-    }
-}
-
-extension Okta.OAuthAuthorizationEndpoint.Binding {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "HTTP-POST": .httpPost
-            case "HTTP-REDIRECT": .httpRedirect
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .httpPost: "HTTP-POST"
-        case .httpRedirect: "HTTP-REDIRECT"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Okta.OAuthAuthorizationEndpoint {
-    public enum Binding: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case httpPost
-        case httpRedirect
-        case other(String)
     }
 }

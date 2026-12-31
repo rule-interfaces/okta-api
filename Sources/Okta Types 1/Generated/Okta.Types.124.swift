@@ -4,20 +4,14 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ApplicationVisibility: Hashable, Sendable, JSON.Coded {
-        @Named("appLinks")
-        public var appLinks: [String: Bool]?
-        @Named("autoLaunch")
-        public var autoLaunch: Bool?
-        @Named("autoSubmitToolbar")
-        public var autoSubmitToolbar: Bool?
-        public var hide: Okta.ApplicationVisibilityHide?
+    public struct ApplicationCredentials: Hashable, Sendable, JSON.Coded {
+        public var signing: Okta.ApplicationCredentialsSigning?
+        @Named("userNameTemplate")
+        public var userNameTemplate: Okta.ApplicationCredentialsUsernameTemplate?
 
-        public init(appLinks: [String: Bool]? = nil, autoLaunch: Bool? = nil, autoSubmitToolbar: Bool? = nil, hide: Okta.ApplicationVisibilityHide? = nil) {
-            self.appLinks = appLinks
-            self.autoLaunch = autoLaunch
-            self.autoSubmitToolbar = autoSubmitToolbar
-            self.hide = hide
+        public init(signing: Okta.ApplicationCredentialsSigning? = nil, userNameTemplate: Okta.ApplicationCredentialsUsernameTemplate? = nil) {
+            self.signing = signing
+            self.userNameTemplate = userNameTemplate
         }
     }
 }

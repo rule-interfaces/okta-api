@@ -3,11 +3,11 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MtlsSsoEndpoint: Hashable, Sendable, JSON.Coded {
-        public var url: String?
+    public struct OidcRequestAlgorithm: Hashable, Sendable, JSON.Coded {
+        public var signature: Okta.OidcRequestSignatureAlgorithm?
 
-        public init(url: String? = nil) {
-            self.url = url
+        public init(signature: Okta.OidcRequestSignatureAlgorithm? = nil) {
+            self.signature = signature
         }
     }
 }

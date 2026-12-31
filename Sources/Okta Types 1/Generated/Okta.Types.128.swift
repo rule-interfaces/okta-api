@@ -3,24 +3,21 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChannelBinding: Hashable, Sendable, JSON.Coded {
-        public var required: Okta.ChannelBinding.Required?
-        public var style: String?
+    public struct Compliance: Hashable, Sendable, JSON.Coded {
+        public var fips: Okta.Compliance.Fips?
 
-        public init(required: Okta.ChannelBinding.Required? = nil, style: String? = nil) {
-            self.required = required
-            self.style = style
+        public init(fips: Okta.Compliance.Fips? = nil) {
+            self.fips = fips
         }
     }
 }
 
-extension Okta.ChannelBinding.Required {
+extension Okta.Compliance.Fips {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ALWAYS": .always
-            case "HIGH_RISK_ONLY": .highRiskOnly
-            case "NEVER": .never
+            case "OPTIONAL": .optional
+            case "REQUIRED": .required
             default: .other(rawValue)
             }
     }
@@ -29,19 +26,17 @@ extension Okta.ChannelBinding.Required {
 
     public var description: String {
         switch self {
-        case .always: "ALWAYS"
-        case .highRiskOnly: "HIGH_RISK_ONLY"
-        case .never: "NEVER"
+        case .optional: "OPTIONAL"
+        case .required: "REQUIRED"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.ChannelBinding {
-    public enum Required: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case always
-        case highRiskOnly
-        case never
+extension Okta.Compliance {
+    public enum Fips: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case optional
+        case required
         case other(String)
     }
 }

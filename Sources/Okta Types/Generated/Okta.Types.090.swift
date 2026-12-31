@@ -9,39 +9,36 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PasswordPolicy: Hashable, Sendable, JSON.Coded {
+    public struct ProfileEnrollmentPolicy: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public var type: Okta.PasswordPolicy.TypeValue
+        public var type: Okta.ProfileEnrollmentPolicy.TypeValue
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var description: String?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var priority: Int64?
-        public var status: Okta.PasswordPolicy.Status?
+        public var status: Okta.ProfileEnrollmentPolicy.Status?
         public var system: Bool?
         @Named("_embedded")
         public var embedded: [String: JSON]?
         @Named("_links")
         public var links: Okta.PolicyLinks?
-        public var conditions: Okta.PasswordPolicyConditions?
-        public var settings: Okta.PasswordPolicySettings?
+        public var conditions: String?
 
-        @inline(never)
         public init(
             name: String,
-            type: Okta.PasswordPolicy.TypeValue,
+            type: Okta.ProfileEnrollmentPolicy.TypeValue,
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             description: String? = nil,
             id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             priority: Int64? = nil,
-            status: Okta.PasswordPolicy.Status? = nil,
+            status: Okta.ProfileEnrollmentPolicy.Status? = nil,
             system: Bool? = nil,
             embedded: [String: JSON]? = nil,
             links: Okta.PolicyLinks? = nil,
-            conditions: Okta.PasswordPolicyConditions? = nil,
-            settings: Okta.PasswordPolicySettings? = nil
+            conditions: String? = nil
         ) {
             self.name = name
             self.type = type
@@ -55,12 +52,11 @@ extension Okta {
             self.embedded = embedded
             self.links = links
             self.conditions = conditions
-            self.settings = settings
         }
     }
 }
 
-extension Okta.PasswordPolicy.Status {
+extension Okta.ProfileEnrollmentPolicy.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -81,7 +77,7 @@ extension Okta.PasswordPolicy.Status {
     }
 }
 
-extension Okta.PasswordPolicy.TypeValue {
+extension Okta.ProfileEnrollmentPolicy.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -122,7 +118,7 @@ extension Okta.PasswordPolicy.TypeValue {
     }
 }
 
-extension Okta.PasswordPolicy {
+extension Okta.ProfileEnrollmentPolicy {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case inactive
@@ -130,7 +126,7 @@ extension Okta.PasswordPolicy {
     }
 }
 
-extension Okta.PasswordPolicy {
+extension Okta.ProfileEnrollmentPolicy {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case accessPolicy
         case entityRisk

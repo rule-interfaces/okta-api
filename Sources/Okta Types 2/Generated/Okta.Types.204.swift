@@ -4,13 +4,13 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LinksSelfAndRoles: Hashable, Sendable, JSON.Coded {
-        public var `self`: Okta.HrefObjectSelfLink?
-        public var roles: Okta.HrefObjectRoleLink?
+    public struct ProvisioningConditions: Hashable, Sendable, JSON.Coded {
+        public var deprovisioned: Okta.ProvisioningDeprovisionedCondition?
+        public var suspended: Okta.ProvisioningSuspendedCondition?
 
-        public init(self _self: Okta.HrefObjectSelfLink? = nil, roles: Okta.HrefObjectRoleLink? = nil) {
-            self.`self` = _self
-            self.roles = roles
+        public init(deprovisioned: Okta.ProvisioningDeprovisionedCondition? = nil, suspended: Okta.ProvisioningSuspendedCondition? = nil) {
+            self.deprovisioned = deprovisioned
+            self.suspended = suspended
         }
     }
 }

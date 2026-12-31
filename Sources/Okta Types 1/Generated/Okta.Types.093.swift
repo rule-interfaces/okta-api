@@ -1,56 +1,28 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AuthenticationProvider: Hashable, Sendable, JSON.Coded {
-        public var name: String?
-        public var type: Okta.AuthenticationProvider.TypeValue?
+    public struct RecoveryQuestionCredential: Hashable, Sendable, JSON.Coded {
+        public var answer: String?
+        public var question: String?
 
-        public init(name: String? = nil, type: Okta.AuthenticationProvider.TypeValue? = nil) {
-            self.name = name
-            self.type = type
+        public init(answer: String? = nil, question: String? = nil) {
+            self.answer = answer
+            self.question = question
         }
     }
 }
 
-extension Okta.AuthenticationProvider.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "ACTIVE_DIRECTORY": .activeDirectory
-            case "FEDERATION": .federation
-            case "IMPORT": .`import`
-            case "LDAP": .ldap
-            case "OKTA": .okta
-            case "SOCIAL": .social
-            default: .other(rawValue)
-            }
-    }
+extension Okta {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ForgotPasswordResponse: Hashable, Sendable, JSON.Coded {
+        @Named("resetPasswordUrl")
+        public var resetPasswordUrl: String?
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .activeDirectory: "ACTIVE_DIRECTORY"
-        case .federation: "FEDERATION"
-        case .`import`: "IMPORT"
-        case .ldap: "LDAP"
-        case .okta: "OKTA"
-        case .social: "SOCIAL"
-        case .other(let value): value
+        public init(resetPasswordUrl: String? = nil) {
+            self.resetPasswordUrl = resetPasswordUrl
         }
-    }
-}
-
-extension Okta.AuthenticationProvider {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case activeDirectory
-        case federation
-        case `import`
-        case ldap
-        case okta
-        case social
-        case other(String)
     }
 }

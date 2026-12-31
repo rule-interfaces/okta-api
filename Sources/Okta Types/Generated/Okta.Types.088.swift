@@ -9,38 +9,36 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AuthenticatorEnrollmentPolicy: Hashable, Sendable, JSON.Coded {
+    public struct OktaSignOnPolicy: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public var type: Okta.AuthenticatorEnrollmentPolicy.TypeValue
+        public var type: Okta.OktaSignOnPolicy.TypeValue
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var description: String?
         public var id: String?
         @Named("lastUpdated")
         public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var priority: Int64?
-        public var status: Okta.AuthenticatorEnrollmentPolicy.Status?
+        public var status: Okta.OktaSignOnPolicy.Status?
         public var system: Bool?
         @Named("_embedded")
         public var embedded: [String: JSON]?
         @Named("_links")
         public var links: Okta.PolicyLinks?
-        public var conditions: Okta.AuthenticatorEnrollmentPolicyConditions?
-        public var settings: Okta.AuthenticatorEnrollmentPolicySettings?
+        public var conditions: Okta.OktaSignOnPolicyConditions?
 
         public init(
             name: String,
-            type: Okta.AuthenticatorEnrollmentPolicy.TypeValue,
+            type: Okta.OktaSignOnPolicy.TypeValue,
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             description: String? = nil,
             id: String? = nil,
             lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             priority: Int64? = nil,
-            status: Okta.AuthenticatorEnrollmentPolicy.Status? = nil,
+            status: Okta.OktaSignOnPolicy.Status? = nil,
             system: Bool? = nil,
             embedded: [String: JSON]? = nil,
             links: Okta.PolicyLinks? = nil,
-            conditions: Okta.AuthenticatorEnrollmentPolicyConditions? = nil,
-            settings: Okta.AuthenticatorEnrollmentPolicySettings? = nil
+            conditions: Okta.OktaSignOnPolicyConditions? = nil
         ) {
             self.name = name
             self.type = type
@@ -54,12 +52,11 @@ extension Okta {
             self.embedded = embedded
             self.links = links
             self.conditions = conditions
-            self.settings = settings
         }
     }
 }
 
-extension Okta.AuthenticatorEnrollmentPolicy.Status {
+extension Okta.OktaSignOnPolicy.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -80,7 +77,7 @@ extension Okta.AuthenticatorEnrollmentPolicy.Status {
     }
 }
 
-extension Okta.AuthenticatorEnrollmentPolicy.TypeValue {
+extension Okta.OktaSignOnPolicy.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -121,7 +118,7 @@ extension Okta.AuthenticatorEnrollmentPolicy.TypeValue {
     }
 }
 
-extension Okta.AuthenticatorEnrollmentPolicy {
+extension Okta.OktaSignOnPolicy {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case inactive
@@ -129,7 +126,7 @@ extension Okta.AuthenticatorEnrollmentPolicy {
     }
 }
 
-extension Okta.AuthenticatorEnrollmentPolicy {
+extension Okta.OktaSignOnPolicy {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case accessPolicy
         case entityRisk

@@ -1,18 +1,20 @@
-public import Coder
 import Coder_Macros
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AccountLinkedEnrollmentEmbedded: Hashable, Sendable, JSON.Coded {
-        @Named("lastAuthenticatedOn")
-        public var lastAuthenticatedOn: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct DNSRecordAuthenticators: Hashable, Sendable, JSON.Coded {
+        public var fqdn: String?
+        @Named("recordType")
+        public var recordType: String?
+        @Named("verificationValue")
+        public var verificationValue: String?
 
-        public init(lastAuthenticatedOn: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
-            self.lastAuthenticatedOn = lastAuthenticatedOn
+        public init(fqdn: String? = nil, recordType: String? = nil, verificationValue: String? = nil) {
+            self.fqdn = fqdn
+            self.recordType = recordType
+            self.verificationValue = verificationValue
         }
     }
 }

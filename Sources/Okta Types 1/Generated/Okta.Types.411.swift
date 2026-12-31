@@ -3,11 +3,11 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PasswordPolicyRecoveryQuestionProperties: Hashable, Sendable, JSON.Coded {
-        public var complexity: Okta.PasswordPolicyRecoveryQuestionComplexity?
+    public struct PasswordDictionaryCommon: Hashable, Sendable, JSON.Coded {
+        public var exclude: Bool?
 
-        public init(complexity: Okta.PasswordPolicyRecoveryQuestionComplexity? = nil) {
-            self.complexity = complexity
+        public init(exclude: Bool? = nil) {
+            self.exclude = exclude
         }
     }
 }

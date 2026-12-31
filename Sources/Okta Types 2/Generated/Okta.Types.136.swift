@@ -5,55 +5,62 @@ public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct APIServiceIntegrationInstance: Hashable, Sendable, JSON.Coded {
-        @Named("configGuideUrl")
-        public var configGuideUrl: String?
-        @Named("createdAt")
-        public var createdAt: String?
-        @Named("createdBy")
-        public var createdBy: String?
-        @Named("grantedScopes")
-        public var grantedScopes: [String]?
-        public var id: String?
-        public var name: String?
-        public var properties: [String: Okta.APIServiceIntegrationInstance.Properties]?
-        public var type: String?
+    public struct APIServiceIntegrationInstanceSecret: Hashable, Sendable, JSON.Coded {
+        public var clientSecret: String
+        public var created: String
+        public var id: String
+        @Named("lastUpdated")
+        public var lastUpdated: String
+        public var secretHash: String
+        public var status: Okta.APIServiceIntegrationInstanceSecret.Status
         @Named("_links")
-        public var links: Okta.APIServiceIntegrationLinks?
+        public var links: Okta.APIServiceIntegrationSecretLinks
 
         public init(
-            configGuideUrl: String? = nil,
-            createdAt: String? = nil,
-            createdBy: String? = nil,
-            grantedScopes: [String]? = nil,
-            id: String? = nil,
-            name: String? = nil,
-            properties: [String: Okta.APIServiceIntegrationInstance.Properties]? = nil,
-            type: String? = nil,
-            links: Okta.APIServiceIntegrationLinks? = nil
+            clientSecret: String,
+            created: String,
+            id: String,
+            lastUpdated: String,
+            secretHash: String,
+            status: Okta.APIServiceIntegrationInstanceSecret.Status,
+            links: Okta.APIServiceIntegrationSecretLinks
         ) {
-            self.configGuideUrl = configGuideUrl
-            self.createdAt = createdAt
-            self.createdBy = createdBy
-            self.grantedScopes = grantedScopes
+            self.clientSecret = clientSecret
+            self.created = created
             self.id = id
-            self.name = name
-            self.properties = properties
-            self.type = type
+            self.lastUpdated = lastUpdated
+            self.secretHash = secretHash
+            self.status = status
             self.links = links
         }
     }
 }
 
-extension Okta.APIServiceIntegrationInstance {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Properties: Hashable, Sendable, JSON.Coded {
-        public var name: String?
-        public var value: String?
+extension Okta.APIServiceIntegrationInstanceSecret.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ACTIVE": .active
+            case "INACTIVE": .inactive
+            default: .other(rawValue)
+            }
+    }
 
-        public init(name: String? = nil, value: String? = nil) {
-            self.name = name
-            self.value = value
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .active: "ACTIVE"
+        case .inactive: "INACTIVE"
+        case .other(let value): value
         }
+    }
+}
+
+extension Okta.APIServiceIntegrationInstanceSecret {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case inactive
+        case other(String)
     }
 }

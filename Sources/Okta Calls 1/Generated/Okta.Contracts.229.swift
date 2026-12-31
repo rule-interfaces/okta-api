@@ -1,5 +1,4 @@
 public import Okta_Contracts_1
-public import Okta_Types
 
 extension Okta.Path.Api.V1.AppsStep.Credentials.JwksStep.Lifecycle {
     public struct Deactivate: Sendable {

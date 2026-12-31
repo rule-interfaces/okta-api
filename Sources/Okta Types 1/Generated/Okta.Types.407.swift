@@ -1,27 +1,23 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PlatformConditionEvaluatorPlatformOperatingSystemVersion: Hashable, Sendable, JSON.Coded {
-        @Named("matchType")
-        public var matchType: Okta.PlatformConditionEvaluatorPlatformOperatingSystemVersion.MatchType?
-        public var value: String?
+    public struct PasswordPolicyRecoveryFactorSettings: Hashable, Sendable, JSON.Coded {
+        public var status: Okta.PasswordPolicyRecoveryFactorSettings.Status?
 
-        public init(matchType: Okta.PlatformConditionEvaluatorPlatformOperatingSystemVersion.MatchType? = nil, value: String? = nil) {
-            self.matchType = matchType
-            self.value = value
+        public init(status: Okta.PasswordPolicyRecoveryFactorSettings.Status? = nil) {
+            self.status = status
         }
     }
 }
 
-extension Okta.PlatformConditionEvaluatorPlatformOperatingSystemVersion.MatchType {
+extension Okta.PasswordPolicyRecoveryFactorSettings.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "EXPRESSION": .expression
-            case "SEMVER": .semver
+            case "ACTIVE": .active
+            case "INACTIVE": .inactive
             default: .other(rawValue)
             }
     }
@@ -30,17 +26,17 @@ extension Okta.PlatformConditionEvaluatorPlatformOperatingSystemVersion.MatchTyp
 
     public var description: String {
         switch self {
-        case .expression: "EXPRESSION"
-        case .semver: "SEMVER"
+        case .active: "ACTIVE"
+        case .inactive: "INACTIVE"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.PlatformConditionEvaluatorPlatformOperatingSystemVersion {
-    public enum MatchType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case expression
-        case semver
+extension Okta.PasswordPolicyRecoveryFactorSettings {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case inactive
         case other(String)
     }
 }

@@ -1,69 +1,70 @@
-import Coder_Macros
+public import Coder
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 public import Okta_Types_1
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomTelephonyProviderCredentialResponse: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool?
-        public var id: String?
-        @Named("isPrimaryProvider")
-        public var isPrimaryProvider: Bool?
-        @Named("providerCapability")
-        public var providerCapability: String?
-        @Named("providerName")
-        public var providerName: Okta.CustomTelephonyProviderCredentialResponse.ProviderName?
-        @Named("providerSettings")
-        public var providerSettings: Okta.CustomTelephonyProviderSettings?
-        @Named("providerSid")
-        public var providerSid: String?
+    public struct StreamConfiguration: Hashable, Sendable, JSON.Coded {
+        public var delivery: Okta.StreamConfigurationDelivery
+        public var eventsRequested: [Coder::Coder.Text<IETF.RFC.`3986`.URI>]
+        public var aud: Okta.StreamConfiguration.Aud?
+        public var eventsDelivered: [Coder::Coder.Text<IETF.RFC.`3986`.URI>]?
+        public var eventsSupported: [Coder::Coder.Text<IETF.RFC.`3986`.URI>]?
+        public var format: String?
+        public var iss: String?
+        public var minVerificationInterval: Int64?
+        public var streamId: String?
 
         public init(
-            enabled: Bool? = nil,
-            id: String? = nil,
-            isPrimaryProvider: Bool? = nil,
-            providerCapability: String? = nil,
-            providerName: Okta.CustomTelephonyProviderCredentialResponse.ProviderName? = nil,
-            providerSettings: Okta.CustomTelephonyProviderSettings? = nil,
-            providerSid: String? = nil
+            delivery: Okta.StreamConfigurationDelivery,
+            eventsRequested: [Coder::Coder.Text<IETF.RFC.`3986`.URI>],
+            aud: Okta.StreamConfiguration.Aud? = nil,
+            eventsDelivered: [Coder::Coder.Text<IETF.RFC.`3986`.URI>]? = nil,
+            eventsSupported: [Coder::Coder.Text<IETF.RFC.`3986`.URI>]? = nil,
+            format: String? = nil,
+            iss: String? = nil,
+            minVerificationInterval: Int64? = nil,
+            streamId: String? = nil
         ) {
-            self.enabled = enabled
-            self.id = id
-            self.isPrimaryProvider = isPrimaryProvider
-            self.providerCapability = providerCapability
-            self.providerName = providerName
-            self.providerSettings = providerSettings
-            self.providerSid = providerSid
+            self.delivery = delivery
+            self.eventsRequested = eventsRequested
+            self.aud = aud
+            self.eventsDelivered = eventsDelivered
+            self.eventsSupported = eventsSupported
+            self.format = format
+            self.iss = iss
+            self.minVerificationInterval = minVerificationInterval
+            self.streamId = streamId
         }
     }
 }
 
-extension Okta.CustomTelephonyProviderCredentialResponse.ProviderName {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "TWILIO": .twilio
-            case "TELESIGN": .telesign
-            default: .other(rawValue)
+extension Okta.StreamConfiguration.Aud {
+    public static var coder: Okta.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try Coder::Coder.Text<IETF.RFC.`3986`.URI>.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(Coder::Coder.Text<IETF.RFC.`3986`.URI>.coder).parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try Coder::Coder.Text<IETF.RFC.`3986`.URI>.coder.json(value)
+                case .list(let value): try JSON.Array(Coder::Coder.Text<IETF.RFC.`3986`.URI>.coder).json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .twilio: "TWILIO"
-        case .telesign: "TELESIGN"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension Okta.CustomTelephonyProviderCredentialResponse {
-    public enum ProviderName: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case twilio
-        case telesign
-        case other(String)
+extension Okta.StreamConfiguration {
+    public enum Aud: Hashable, Sendable, JSON.Coded {
+        indirect case text(Coder::Coder.Text<IETF.RFC.`3986`.URI>)
+        indirect case list([Coder::Coder.Text<IETF.RFC.`3986`.URI>])
+        case other(JSON)
     }
 }

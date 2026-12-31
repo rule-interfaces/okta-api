@@ -1,20 +1,25 @@
 public import Okta_Calls_1
-public import Okta_Contracts_3
-public import Okta_Types
+import Okta_Contracts_3
+public import Okta_Types_1
+public import Okta_Types_2
 
-extension Okta.Path.Api.V1.GroupsStep {
-    public struct Apps: Sendable {
+extension Okta.Path.Api.V1 {
+    public struct GroupsStep: Sendable {
         package let contract: OktaContracts.API
         package let groupId: String
     }
 }
 
-extension Okta.Path.Api.V1.GroupsStep {
-    public var apps: Okta.Path.Api.V1.GroupsStep.Apps { .init(contract: contract, groupId: groupId) }
+extension Okta.Path.Api.V1 {
+    public func groups(_ groupId: String) -> Okta.Path.Api.V1.GroupsStep { .init(contract: contract, groupId: groupId) }
 }
 
-extension Okta.Path.Api.V1.GroupsStep.Apps {
-    public func list(after: String? = nil, limit: Int32? = nil) async throws(Okta.Failure) -> [OktaContracts3.Api.V1.Groups.Apps.Reply.List] {
-        try await self.contract.api.v1.groups.apps.list(groupId: self.groupId, OktaContracts3.Api.V1.Groups.Apps.Request.ListQuery(after: after, limit: limit))
+extension Okta.Path.Api.V1.GroupsStep {
+    public func get() async throws(Okta.Failure) -> Okta.Group { try await self.contract.api.v1.groups.get(groupId: self.groupId) }
+
+    public func replace(profile: Okta.OktaUserGroupProfile? = nil) async throws(Okta.Failure) -> Okta.Group {
+        try await self.contract.api.v1.groups.replace(groupId: self.groupId, OktaContracts3.Api.V1.Groups.Request.Replace(profile: profile))
     }
+
+    public func delete() async throws(Okta.Failure) { try await self.contract.api.v1.groups.delete(groupId: self.groupId) }
 }

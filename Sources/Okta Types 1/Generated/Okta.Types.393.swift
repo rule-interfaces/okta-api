@@ -4,18 +4,21 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PasswordPolicyPasswordSettingsBreachedProtection: Hashable, Sendable, JSON.Coded {
-        @Named("delegatedWorkflowId")
-        public var delegatedWorkflowId: String?
-        @Named("expireAfterDays")
-        public var expireAfterDays: Int64?
-        @Named("logoutEnabled")
-        public var logoutEnabled: Bool?
+    public struct PasswordPolicyPasswordSettingsAge: Hashable, Sendable, JSON.Coded {
+        @Named("expireWarnDays")
+        public var expireWarnDays: Int64?
+        @Named("historyCount")
+        public var historyCount: Int64?
+        @Named("maxAgeDays")
+        public var maxAgeDays: Int64?
+        @Named("minAgeMinutes")
+        public var minAgeMinutes: Int64?
 
-        public init(delegatedWorkflowId: String? = nil, expireAfterDays: Int64? = nil, logoutEnabled: Bool? = nil) {
-            self.delegatedWorkflowId = delegatedWorkflowId
-            self.expireAfterDays = expireAfterDays
-            self.logoutEnabled = logoutEnabled
+        public init(expireWarnDays: Int64? = nil, historyCount: Int64? = nil, maxAgeDays: Int64? = nil, minAgeMinutes: Int64? = nil) {
+            self.expireWarnDays = expireWarnDays
+            self.historyCount = historyCount
+            self.maxAgeDays = maxAgeDays
+            self.minAgeMinutes = minAgeMinutes
         }
     }
 }

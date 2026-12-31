@@ -3,7 +3,7 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct HrefObjectPermissionsLink: Hashable, Sendable, JSON.Coded {
+    public struct HrefObjectMemberLink: Hashable, Sendable, JSON.Coded {
         public var href: String
         public var hints: Okta.HrefHints?
         public var name: String?

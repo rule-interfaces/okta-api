@@ -6,20 +6,11 @@ public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrgAerialConsentDetails: Hashable, Sendable, JSON.Coded {
-        @Named("accountId")
-        public var accountId: String
-        @Named("grantedBy")
-        public var grantedBy: String?
-        @Named("grantedDate")
-        public var grantedDate: String?
+    public struct OrgAerialConsentRevoked: Hashable, Sendable, JSON.Coded {
         @Named("_links")
-        public var links: Okta.LinksAerialConsentGranted?
+        public var links: Okta.LinksAerialConsentRevoked?
 
-        public init(accountId: String, grantedBy: String? = nil, grantedDate: String? = nil, links: Okta.LinksAerialConsentGranted? = nil) {
-            self.accountId = accountId
-            self.grantedBy = grantedBy
-            self.grantedDate = grantedDate
+        public init(links: Okta.LinksAerialConsentRevoked? = nil) {
             self.links = links
         }
     }

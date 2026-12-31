@@ -4,46 +4,26 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TrustedOriginScope: Hashable, Sendable, JSON.Coded {
-        @Named("allowedOktaApps")
-        public var allowedOktaApps: [String]?
-        public var type: Okta.TrustedOriginScope.TypeValue?
+    public struct AuthenticatorProfile: Hashable, Sendable, JSON.Coded {
+        @Named("phoneNumber")
+        public var phoneNumber: String
 
-        public init(allowedOktaApps: [String]? = nil, type: Okta.TrustedOriginScope.TypeValue? = nil) {
-            self.allowedOktaApps = allowedOktaApps
-            self.type = type
+        public init(phoneNumber: String) {
+            self.phoneNumber = phoneNumber
         }
     }
 }
 
-extension Okta.TrustedOriginScope.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "CORS": .cors
-            case "IFRAME_EMBED": .iframeEmbed
-            case "REDIRECT": .redirect
-            default: .other(rawValue)
-            }
-    }
+extension Okta {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AuthenticatorProfileTacRequest: Hashable, Sendable, JSON.Coded {
+        @Named("multiUse")
+        public var multiUse: Bool?
+        public var ttl: String?
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .cors: "CORS"
-        case .iframeEmbed: "IFRAME_EMBED"
-        case .redirect: "REDIRECT"
-        case .other(let value): value
+        public init(multiUse: Bool? = nil, ttl: String? = nil) {
+            self.multiUse = multiUse
+            self.ttl = ttl
         }
-    }
-}
-
-extension Okta.TrustedOriginScope {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case cors
-        case iframeEmbed
-        case redirect
-        case other(String)
     }
 }

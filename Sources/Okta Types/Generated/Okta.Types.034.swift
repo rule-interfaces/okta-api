@@ -1,79 +1,34 @@
-public import Coder
 import Coder_Macros
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Okta_Types_1
-public import Okta_Types_2
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OSAccountMacOS: Hashable, Sendable, JSON.Coded {
-        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        @Named("deviceId")
-        public var deviceId: String
-        public var id: String
-        @Named("lastUpdated")
-        public var lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var platform: Okta.OSAccountMacOS.Platform
-        public var status: Okta.OSAccountMacOS.Status
-        @Named("_links")
-        public var links: Okta.OSAccountLinks
-        public var profile: Okta.MacOSAccountProfile
-        @Named("lastSeenAt")
-        public var lastSeenAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("resourceAlternateId")
-        public var resourceAlternateId: String?
-        @Named("resourceDisplayName")
-        public var resourceDisplayName: Okta.OSAccountDisplayName?
-        @Named("resourceId")
-        public var resourceId: String?
-        @Named("resourceType")
-        public var resourceType: String?
-        @Named("_embedded")
-        public var embedded: Okta.OSAccountEmbedded?
+    public struct DeviceUser: Hashable, Sendable, JSON.Coded {
+        public var created: String?
+        @Named("managementStatus")
+        public var managementStatus: Okta.DeviceUser.ManagementStatus?
+        @Named("screenLockType")
+        public var screenLockType: Okta.DeviceUser.ScreenLockType?
+        public var user: Okta.User?
 
-        public init(
-            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            deviceId: String,
-            id: String,
-            lastUpdated: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            platform: Okta.OSAccountMacOS.Platform,
-            status: Okta.OSAccountMacOS.Status,
-            links: Okta.OSAccountLinks,
-            profile: Okta.MacOSAccountProfile,
-            lastSeenAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            resourceAlternateId: String? = nil,
-            resourceDisplayName: Okta.OSAccountDisplayName? = nil,
-            resourceId: String? = nil,
-            resourceType: String? = nil,
-            embedded: Okta.OSAccountEmbedded? = nil
-        ) {
+        @inline(never)
+        public init(created: String? = nil, managementStatus: Okta.DeviceUser.ManagementStatus? = nil, screenLockType: Okta.DeviceUser.ScreenLockType? = nil, user: Okta.User? = nil) {
             self.created = created
-            self.deviceId = deviceId
-            self.id = id
-            self.lastUpdated = lastUpdated
-            self.platform = platform
-            self.status = status
-            self.links = links
-            self.profile = profile
-            self.lastSeenAt = lastSeenAt
-            self.resourceAlternateId = resourceAlternateId
-            self.resourceDisplayName = resourceDisplayName
-            self.resourceId = resourceId
-            self.resourceType = resourceType
-            self.embedded = embedded
+            self.managementStatus = managementStatus
+            self.screenLockType = screenLockType
+            self.user = user
         }
     }
 }
 
-extension Okta.OSAccountMacOS.Platform {
+extension Okta.DeviceUser.ManagementStatus {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "MACOS": .macos
-            case "WINDOWS": .windows
+            case "MANAGED": .managed
+            case "NOT_MANAGED": .notManaged
             default: .other(rawValue)
             }
     }
@@ -82,19 +37,20 @@ extension Okta.OSAccountMacOS.Platform {
 
     public var description: String {
         switch self {
-        case .macos: "MACOS"
-        case .windows: "WINDOWS"
+        case .managed: "MANAGED"
+        case .notManaged: "NOT_MANAGED"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.OSAccountMacOS.Status {
+extension Okta.DeviceUser.ScreenLockType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ACTIVE": .active
-            case "DELETED": .deleted
+            case "NONE": .none
+            case "PASSCODE": .passcode
+            case "BIOMETRIC": .biometric
             default: .other(rawValue)
             }
     }
@@ -103,25 +59,27 @@ extension Okta.OSAccountMacOS.Status {
 
     public var description: String {
         switch self {
-        case .active: "ACTIVE"
-        case .deleted: "DELETED"
+        case .none: "NONE"
+        case .passcode: "PASSCODE"
+        case .biometric: "BIOMETRIC"
         case .other(let value): value
         }
     }
 }
 
-extension Okta.OSAccountMacOS {
-    public enum Platform: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case macos
-        case windows
+extension Okta.DeviceUser {
+    public enum ManagementStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case managed
+        case notManaged
         case other(String)
     }
 }
 
-extension Okta.OSAccountMacOS {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case active
-        case deleted
+extension Okta.DeviceUser {
+    public enum ScreenLockType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case none
+        case passcode
+        case biometric
         case other(String)
     }
 }

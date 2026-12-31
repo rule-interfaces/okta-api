@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_3339
 public import Okta_Contracts_4
-public import Okta_Types
 public import Okta_Types_1
 
 extension Okta.Path.Api.V1 {

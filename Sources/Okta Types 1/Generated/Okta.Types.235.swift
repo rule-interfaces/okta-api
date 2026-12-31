@@ -4,14 +4,11 @@ public import JSON_Macros
 
 extension Okta {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserFactorTokenVerifySymantec: Hashable, Sendable, JSON.Coded {
-        @Named("nextPassCode")
-        public var nextPassCode: Int64?
+    public struct UserFactorTokenVerifyRSA: Hashable, Sendable, JSON.Coded {
         @Named("passCode")
         public var passCode: String?
 
-        public init(nextPassCode: Int64? = nil, passCode: String? = nil) {
-            self.nextPassCode = nextPassCode
+        public init(passCode: String? = nil) {
             self.passCode = passCode
         }
     }
