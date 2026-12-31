@@ -1,7 +1,7 @@
 public import Okta_Types_1
 
 extension Okta.Access {
-    @frozen public struct Token: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Token: RawRepresentable, Hashable {
         public let rawValue: Swift.String
 
         public init(rawValue: Swift.String) {
