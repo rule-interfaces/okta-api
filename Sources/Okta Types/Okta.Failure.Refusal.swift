@@ -40,13 +40,13 @@ extension Okta.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Okta.Failure.Explanation.coder.serialize(Okta.Failure.Explanation(code: code, summary: reason), into: &text)
+            text = try Okta.Failure.Explanation.coder.serialize(Okta.Failure.Explanation(code: code, summary: reason))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
