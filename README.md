@@ -39,6 +39,10 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 `.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
+## Start
+
+`swift run --traits Generator "Okta Generator" generate --description Tests/Fixtures/openapi.yaml` writes the code again, and `coverage` in the place of `generate` lists what is missing.
+
 ## Products
 
 - `Okta` (library)
@@ -2025,4 +2029,4 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 `Tests/Fixtures/openapi.yaml` is Okta's own description, copied unchanged each week from [okta/okta-management-openapi-spec](https://github.com/okta/okta-management-openapi-spec/blob/master/dist/current/management-oneOfInheritance.yaml). It keeps its own licence, the Apache License 2.0 in `Tests/Fixtures/LICENSE`; the licences of this package cover only what we add. This package is independent of Okta, which neither makes nor endorses it.
 
-The generated code differs from the description where the corrections in `Tests/Fixtures/profile.json` say: one name for one path parameter, and the SAML metadata of an app as the bytes it is. `swift run --traits Generator "Okta Generator" generate --description Tests/Fixtures/openapi.yaml` writes the code again, and `coverage` in the place of `generate` lists what is missing.
+The generated code differs from the description where the corrections in `Tests/Fixtures/profile.json` say: one name for one path parameter, and the SAML metadata of an app as the bytes it is.
