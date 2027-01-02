@@ -14,7 +14,7 @@ extension `Okta.API Tests` {
     static func answering(_ status: IETF.RFC.`9110`.Status, _ body: Swift.String) -> Okta.Path {
         Okta.Path(
             Okta.API(sending: { _ in
-                var response = HTTP.Router.Response(status: status, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                var response = HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: body))
                 response.headers.append(IETF.RFC.`9110`.Field(name: .contentType, value: .init(unchecked: "application/json")))
                 return response
             })

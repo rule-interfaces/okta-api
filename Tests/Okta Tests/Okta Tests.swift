@@ -22,7 +22,7 @@
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
                 let reply = #"{"id":"00g1","type":"OKTA_GROUP","profile":{"name":"West","description":"Users"}}"#
-                return HTTP.Router.Response(status: .ok, headers: [], content: reply.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: reply))
             }
             let token: Okta.Token = "token"
             let client = try Okta.client(at: Okta.origin(of: Domain("example.okta.com")), token: token, over: network)
@@ -34,7 +34,7 @@
             #expect(request.headers[.authorization].map(\.text) == ["SSWS token"])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
             #expect(
-                Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                Swift::String(decoding: request.content ?? [], as: UTF8.self)
                     == #"{"profile":{"description":"Users","name":"West"}}"#
             )
         }
@@ -45,7 +45,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"id":"00g1"}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"id":"00g1"}"#))
             }
             let token: Okta.Access.Token = "token"
             let client = try Okta.client(at: Okta.origin(of: Domain("example.okta.com")), token: token, over: network)

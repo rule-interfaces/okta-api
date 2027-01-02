@@ -10,7 +10,7 @@ extension `Okta.API.Laws Tests` {
         let call: Okta.API.Call = .api(.v1(.groups(.get(groupId: "00g1"))))
         let api = Okta.API(sending: { request in
             guard request.target.reference == "/api/v1/groups/00g1" else { return HTTP.Router.Response(status: .notFound) }
-            return HTTP.Router.Response(status: .ok, headers: [], content: #"{"id":"00g1"}"#.utf8.map(Byte.init(bitPattern:)))
+            return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"id":"00g1"}"#))
         })
 
         #expect(try Okta.API.router.request(for: call).target.reference == "/api/v1/groups/00g1")
